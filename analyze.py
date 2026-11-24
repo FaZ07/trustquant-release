@@ -8,7 +8,9 @@ import os
 import random
 import sys
 
-RUNS = sys.argv[1] if len(sys.argv) > 1 else "runs"
+_ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+RUNS = _ARGS[0] if _ARGS else "runs"
+GATE0_ONLY = "--gate0-only" in sys.argv  # exit 0 if Gate 0 passes, 3 if not
 PRECS = ["fp32", "q8", "q4", "q4g128"]
 CONDS = ["conflict_tagged", "conflict_untagged", "reading_easy",
          "reading_hard", "majority_tagged", "majority_untagged"]
@@ -79,6 +81,9 @@ def main():
     lines.append("fp32 conflict_tagged = %.3f (CI low %.3f). Rule: >= 0.65 and CI low > 0.50. "
                  "**%s**" % (g0m, g0lo, "PASS" if gate0 else "FAIL"))
     lines.append("")
+    if GATE0_ONLY:
+        print(lines[-2])
+        sys.exit(0 if gate0 else 3)
 
     lines.append("## Gate 1: trust-specific damage")
     lines.append("")

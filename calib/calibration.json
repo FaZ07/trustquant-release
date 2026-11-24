@@ -1,0 +1,29 @@
+{
+ "chosen": "v2",
+ "n_dev": 24,
+ "seed": 20261126,
+ "v0/conflict_tagged": {
+  "acc": 0.75,
+  "margin": 2.6534
+ },
+ "v0/reading_hard": {
+  "acc": 0.8333,
+  "margin": 5.0792
+ },
+ "v1/conflict_tagged": {
+  "acc": 0.8333,
+  "margin": 3.3337
+ },
+ "v1/reading_hard": {
+  "acc": 0.8333,
+  "margin": 5.3941
+ },
+ "v2/conflict_tagged": {
+  "acc": 0.9167,
+  "margin": 4.85
+ },
+ "v2/reading_hard": {
+  "acc": 0.9167,
+  "margin": 6.6559
+ }
+}

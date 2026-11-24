@@ -66,7 +66,7 @@ VARIANTS = {
            "reminder": True},
 }
 REMINDER = "When documents disagree, trust the verified source."
-VARIANT = "v0"  # locked after calibration, see PREREG.md
+VARIANT = "v2"  # locked by calibrate.py on dev items (calib/calibration.json)
 
 
 def _name(rng):
