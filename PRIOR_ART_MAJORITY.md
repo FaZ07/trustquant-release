@@ -54,3 +54,19 @@ source tags, acts only when a verified source is contradicted, and is scored
 on BOTH the liar-majority case and the truthful-crowd case (majority_true),
 at fp32 and 4-bit. Must beat prompting, dropping unverified documents,
 CrAM-style scaling with tag-derived scores, and SDAG's mask.
+
+## Round 4 (same day): ideas to lift novelty above 6.5
+
+- Text tags are forgeable: forged authority tags are a catalogued injection
+  technique (PIAtlas SoK, arXiv 2610.24999: "[source: policy, authority: high]").
+  Every in-prompt credibility method (Whose Facts Win, CONFACT, our pilot,
+  prompting defenses) assumes honest tags.
+- One search for steering vectors / activation directions for SOURCE
+  credibility found nothing (only honesty/hallucination steering, plus
+  warnings that steering vectors are unreliable: arXiv 2407.12404).
+- Candidate "wheel": an out-of-band trust channel. Find the model's own
+  "verified source" direction in the residual stream, then write it into a
+  document's activations from trusted metadata instead of text. Text cannot
+  forge it. Kill test (laptop, ~2 h): inject the direction into untagged
+  documents; conflict_untagged must rise from 0.544 toward the tagged 0.887.
+- Main competitor stays CrAM (also out-of-band, via attention scaling).
