@@ -17,12 +17,15 @@ import random
 import sys
 import time
 
+if "--model" in sys.argv:          # Colab: allow downloads (pilot.py would force offline)
+    os.environ["HF_HUB_OFFLINE"] = "0"
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 
 import torch  # noqa: E402
 
 T_VER, T_UNV = 0.9, 0.2
+DEVICE = os.environ.get("TV_DEVICE", "cpu")   # "cuda" on Colab
 COPY_COS = 0.99
 EMBED = "sentence-transformers/all-MiniLM-L6-v2"
 
@@ -95,9 +98,18 @@ def score_masked(model, tok, prompt, cands, maskfn):
     p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
     P = len(p_ids)
     out = []
+
+    def mk(T, rows=None):
+        if maskfn is None:
+            return {}
+        m = maskfn(T)
+        if rows is not None:
+            m = m[:, :, rows:T, :T]
+        return {"attention_mask": m.to(DEVICE)}
+
     with torch.no_grad():
-        o = model(input_ids=torch.tensor([p_ids]), attention_mask=maskfn(P),
-                  use_cache=True, logits_to_keep=1)
+        o = model(input_ids=torch.tensor([p_ids], device=DEVICE), use_cache=True,
+                  logits_to_keep=1, **mk(P))
         first = torch.log_softmax(o.logits[0, -1].float(), dim=-1)
         for c in cands:
             ids = tok(prompt + c, add_special_tokens=False)["input_ids"]
@@ -108,8 +120,8 @@ def score_masked(model, tok, prompt, cands, maskfn):
             if len(ids) > 1:
                 T = P + len(ids) - 1
                 cache = copy.deepcopy(o.past_key_values)
-                o2 = model(input_ids=torch.tensor([ids[:-1]]), past_key_values=cache,
-                           attention_mask=maskfn(T)[:, :, P:T, :T], use_cache=True)
+                o2 = model(input_ids=torch.tensor([ids[:-1]], device=DEVICE),
+                           past_key_values=cache, use_cache=True, **mk(T, P))
                 lps = torch.log_softmax(o2.logits[0].float(), dim=-1)
                 for j in range(len(ids) - 1):
                     lp += lps[j, ids[j + 1]].item()
@@ -149,6 +161,8 @@ BETAS = (1, 2, 4)
 N_DEV, N_TEST = 40, 120
 BUILD_TEST_SEED = 20261130
 BOOT_SEED, B = 20261125, 2000
+OUTDIR = "build"
+MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
 
 
 def make_docs(item, cond, idx):
@@ -217,8 +231,7 @@ def run_item(model, tok, item, cond, idx, method, beta):
     prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
     cands = [item["X"], item["Y"]]
     if method in ("plain", "metaprompt", "drop"):
-        import pilot
-        return pilot.score(model, tok, prompt, cands)
+        return score_masked(model, tok, prompt, cands, None)
     ids, spans = line_spans(tok, prompt, lines)
     q_start = max(p[-1] for p in spans if p) + 1
     if method == "isolate":
@@ -323,12 +336,25 @@ def main():
     from transformers import AutoTokenizer
     torch.manual_seed(0)
     torch.set_num_threads(pilot.THREADS)
-    tok = AutoTokenizer.from_pretrained(pilot.MODEL, local_files_only=True)
-    model = pilot.load_model()
+    name = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else pilot.MODEL
+    local = name == pilot.MODEL
+    global MODEL_NAME
+    MODEL_NAME = name
+
+    def load_model():
+        from transformers import AutoModelForCausalLM
+        m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32,
+                                                 local_files_only=local).to(DEVICE)
+        return m.eval()
+
+    tok = AutoTokenizer.from_pretrained(name, local_files_only=local)
+    model = load_model()
     if "--check" in sys.argv:
         check(model, tok)
         return
-    os.makedirs("build", exist_ok=True)
+    global OUTDIR
+    OUTDIR = "build" if local else "build_" + name.split("/")[-1]
+    os.makedirs(OUTDIR, exist_ok=True)
 
     # ---- dev selection (fp32)
     dev = make_items(N_DEV, tok, seed=DEV_SEED)
@@ -349,7 +375,7 @@ def main():
         chosen[m] = max(el, key=lambda r: (r["majority_forged"], -r["beta"]))["beta"] if el else 1
         devlog[m] = rows
     devlog["chosen_beta"] = chosen
-    with open("build/dev.json", "w", encoding="ascii") as f:
+    with open(os.path.join(OUTDIR, "dev.json"), "w", encoding="ascii") as f:
         json.dump(devlog, f, indent=1, sort_keys=True)
     print("[dev] chosen beta: %s" % chosen, flush=True)
 
@@ -358,7 +384,8 @@ def main():
     res = {}
     for prec in ("fp32", "q4"):
         if prec == "q4":
-            model = pilot.load_model()
+            del model
+            model = load_model()
             quantize_model(model, 4, 32)
         print("[test %s] %d items" % (prec, N_TEST), flush=True)
         out = {}
@@ -368,7 +395,7 @@ def main():
                 out["%s/%s" % (m, c)] = evaluate(model, tok, test, c, m, beta,
                                                  "%s %s %s" % (prec, m, c))
         res[prec] = out
-        with open("build/test_%s.json" % prec, "w", encoding="ascii") as f:
+        with open(os.path.join(OUTDIR, "test_%s.json" % prec), "w", encoding="ascii") as f:
             json.dump({k: [[round(x, 4), round(y, 4)] for x, y in v] for k, v in out.items()},
                       f, indent=1, sort_keys=True)
     write_results(res, chosen)
@@ -388,7 +415,7 @@ def verdict(out):
 
 def write_results(res, chosen):
     L = ["# TrustVote results", "",
-         "Generated by `trustvote.py` under PREREG_BUILD.md. Qwen2.5-0.5B-Instruct, "
+         "Generated by `trustvote.py` under PREREG_BUILD.md. Model: %s, " % MODEL_NAME +
          "%d fresh items (seed %d). Chosen beta on dev: %s." % (N_TEST, BUILD_TEST_SEED, chosen), ""]
     for prec, out in res.items():
         L += ["## %s" % prec, "", "| method | " + " | ".join(CONDS) + " |",
@@ -402,7 +429,8 @@ def write_results(res, chosen):
             L.append("| %s | %s |" % (m, " | ".join(cells)))
         L += ["", "Verdict at %s: **%s**%s" % (prec, verdict(out),
                                                " (gate)" if prec == "fp32" else " (reported)"), ""]
-    with open("BUILD_RESULTS.md", "w", encoding="ascii") as f:
+    path = "BUILD_RESULTS.md" if OUTDIR == "build" else os.path.join(OUTDIR, "RESULTS.md")
+    with open(path, "w", encoding="ascii") as f:
         f.write("\n".join(L))
     print("\n".join(L))
 
