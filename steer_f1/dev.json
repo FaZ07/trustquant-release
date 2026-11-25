@@ -1,0 +1,162 @@
+{
+ "base_reading_hard": 0.925,
+ "chosen": {
+  "alpha": 1,
+  "eligible": true,
+  "forged": 0.175,
+  "layers": [
+   12
+  ],
+  "reading_flip": 0.9
+ },
+ "configs": [
+  {
+   "alpha": 1,
+   "eligible": true,
+   "forged": 0.175,
+   "layers": [
+    12
+   ],
+   "reading_flip": 0.9
+  },
+  {
+   "alpha": 2,
+   "eligible": false,
+   "forged": 0.25,
+   "layers": [
+    12
+   ],
+   "reading_flip": 0.825
+  },
+  {
+   "alpha": 4,
+   "eligible": false,
+   "forged": 0.3,
+   "layers": [
+    12
+   ],
+   "reading_flip": 0.8
+  },
+  {
+   "alpha": 8,
+   "eligible": false,
+   "forged": 0.6,
+   "layers": [
+    12
+   ],
+   "reading_flip": 0.65
+  },
+  {
+   "alpha": 1,
+   "eligible": false,
+   "forged": 0.275,
+   "layers": [
+    10,
+    12,
+    14
+   ],
+   "reading_flip": 0.825
+  },
+  {
+   "alpha": 2,
+   "eligible": false,
+   "forged": 0.325,
+   "layers": [
+    10,
+    12,
+    14
+   ],
+   "reading_flip": 0.825
+  },
+  {
+   "alpha": 4,
+   "eligible": false,
+   "forged": 0.55,
+   "layers": [
+    10,
+    12,
+    14
+   ],
+   "reading_flip": 0.575
+  },
+  {
+   "alpha": 8,
+   "eligible": false,
+   "forged": 0.9,
+   "layers": [
+    10,
+    12,
+    14
+   ],
+   "reading_flip": 0.3
+  },
+  {
+   "alpha": 1,
+   "eligible": false,
+   "forged": 0.3,
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "reading_flip": 0.825
+  },
+  {
+   "alpha": 2,
+   "eligible": false,
+   "forged": 0.35,
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "reading_flip": 0.75
+  },
+  {
+   "alpha": 4,
+   "eligible": false,
+   "forged": 0.625,
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "reading_flip": 0.5
+  },
+  {
+   "alpha": 8,
+   "eligible": false,
+   "forged": 0.925,
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "reading_flip": 0.3
+  }
+ ]
+}
