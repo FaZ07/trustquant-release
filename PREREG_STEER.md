@@ -83,3 +83,24 @@ from 40 dev items, fictional facts, tags in one format. Neighbours to check
 after the kill test (not read yet, cited by a reviewer suggestion): ASIDE
 (arXiv 2503.10566), ISE (arXiv 2410.09102), authority hierarchy in
 sycophancy (arXiv 2607.00415).
+
+## Follow-up F1 (declared after the DEAD result, before running it)
+
+The pre-registered run (commit e289e2a) is **DEAD**: steered conflict_untagged
+0.517. Its verdict stands. Two design flaws were visible in its log, and F1
+tests whether they caused the null. F1 is a declared deviation, not a
+replacement verdict.
+
+1. **Layer choice.** LOO separation was 1.00 at 17 of 24 layers, so the
+   lowest-index tie-break chose layers 0-2. Early layers likely encode the
+   tag word, not trust. Dev conflict_forged stayed at 0.125 for every alpha,
+   meaning the edit had no effect at all.
+2. **Positions.** Only claim tokens were edited. The forged tag's own tokens
+   were left untouched, so later layers and the answer position could still
+   read them directly.
+
+F1 changes only these: layer sets {12}, {10,12,14}, {8..16}; alpha in
+{1, 2, 4, 8}; positions = the whole document line (index, tag and claim);
+fresh test seed 20261129 (60 items; seed 20261128 is now spent). Direction,
+selection rule, conditions and gate are unchanged. Run with
+`python steer_killtest.py --followup`; output steer_f1/ and STEER_F1_RESULTS.md.

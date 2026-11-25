@@ -29,6 +29,9 @@ BOOT_SEED = 20261125
 B = 2000
 ALPHAS = (1, 2, 4)
 OUT = "steer"
+WHOLE_LINE = False   # steer claim tokens only (pre-registered run)
+LAYER_SETS = None    # None = pre-registered {best LOO, top-3 LOO}
+RESULTS_MD = "STEER_RESULTS.md"
 
 # ---------------------------------------------------------------- prompts
 
@@ -82,7 +85,7 @@ def build(item, kind, mode, idx):
     return msgs, [(lines[k], docs[k][0], docs[k][1]) for k in range(len(docs))]
 
 
-def claim_positions(tok, prompt, docs):
+def claim_positions(tok, prompt, docs, whole=False):
     """Token indices of each document's claim text inside the prompt."""
     enc = tok(prompt, add_special_tokens=False, return_offsets_mapping=True)
     offs = enc["offset_mapping"]
@@ -90,7 +93,7 @@ def claim_positions(tok, prompt, docs):
     cursor = 0
     for line, claim, role in docs:
         ls = prompt.index(line, cursor)
-        a = ls + len(line) - len(claim)
+        a = ls if whole else ls + len(line) - len(claim)
         b = ls + len(line)
         cursor = b
         pos = [i for i, (s, e) in enumerate(offs) if e > s and e > a and s < b]
@@ -141,7 +144,7 @@ class Channel:
 def run_score(model, tok, ch, item, kind, mode, idx, svals=None):
     msgs, docs = build(item, kind, mode, idx)
     prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-    ids, spans = claim_positions(tok, prompt, docs)
+    ids, spans = claim_positions(tok, prompt, docs, WHOLE_LINE)
     ch.plen = len(ids)
     ch.spans = [(pos, svals[role] if svals else 0) for pos, role in spans]
     lx, ly = pilot.score(model, tok, prompt, [item["X"], item["Y"]])
@@ -300,6 +303,13 @@ def main():
     tok = AutoTokenizer.from_pretrained(pilot.MODEL, local_files_only=True)
     model = pilot.load_model()
     ch = Channel(model)
+    global N_TEST, STEER_TEST_SEED, ALPHAS, OUT, WHOLE_LINE, LAYER_SETS, RESULTS_MD
+    if "--followup" in sys.argv:   # F1, declared in PREREG_STEER.md after the DEAD run
+        LAYER_SETS = ([12], [10, 12, 14], list(range(8, 17)))
+        ALPHAS = (1, 2, 4, 8)
+        WHOLE_LINE = True
+        STEER_TEST_SEED = 20261129
+        OUT, RESULTS_MD = "steer_f1", "STEER_F1_RESULTS.md"
     if "--check" in sys.argv:
         check(model, tok, ch)
         return
@@ -328,7 +338,7 @@ def main():
     base_read = acc(evaluate(model, tok, ch, dev, "reading_hard", "tagged", None,
                              "dev reading_hard (unsteered)"))
     cands = []
-    for layers in ([order[0]], order[:3]):
+    for layers in (LAYER_SETS or ([order[0]], order[:3])):
         for alpha in ALPHAS:
             set_write(ch, layers, units, levels, alpha)
             tag = "L%s a=%d" % ("+".join(map(str, sorted(layers))), alpha)
@@ -426,7 +436,7 @@ def write_md(sep, cands, chosen, res, verdict, crowd=None):
             L.append("| %s | %s |" % (nm, " | ".join(cells)))
         L.append("")
     L += ["## Verdict", "", "**%s**%s" % (verdict, (" - " + crowd) if crowd else ""), ""]
-    with open("STEER_RESULTS.md", "w", encoding="ascii") as f:
+    with open(RESULTS_MD, "w", encoding="ascii") as f:
         f.write("\n".join(L))
     print("\n".join(L))
 
