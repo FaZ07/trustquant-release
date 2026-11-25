@@ -38,3 +38,19 @@ without hurting reading. Differences from each neighbour:
 
 ## Method details read via web-fetch summaries; middle sections of
 2601.03746, 2610.36524 and 2605.09314 were summarised, not read verbatim.
+
+## Round 3 (same day): training-free, conflict-aware fixes
+
+| paper | relevant part | gap left |
+|---|---|---|
+| SDAG, Sparse Document Attention (arXiv 2602.04711) | Training-free attention-mask change: blocks cross-document attention; Llama/Qwen/Mistral 7-8B | No credibility labels; at most 2-3 poisoned of 5-10 docs, the 3-of-5 majority case reportedly excluded; no no-attack accuracy in main results |
+| ProbeRAG (arXiv 2510.12460) | Detects conflicts, reweights attention | Trained (auxiliary attention loss), not training-free |
+| To Trust or Not to Trust? (arXiv 2410.14675) | Names "situated faithfulness" | Internal vs external knowledge, not source labels vs headcount |
+| MACR (arXiv 2606.20245) | Explicit conflict analysis; argues one-source selection avoids conflict | Not attention-level |
+| Trust, but Don't Verify (arXiv 2606.05403) | Even oracle prompts give "blanket skepticism rather than selective discernment" | No fix: this is the open problem we target |
+
+Open claim after round 3: a training-free fix that uses the model's own
+source tags, acts only when a verified source is contradicted, and is scored
+on BOTH the liar-majority case and the truthful-crowd case (majority_true),
+at fp32 and 4-bit. Must beat prompting, dropping unverified documents,
+CrAM-style scaling with tag-derived scores, and SDAG's mask.

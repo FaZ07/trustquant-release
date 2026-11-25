@@ -293,6 +293,11 @@ def build():
         ["CrAM (arXiv 2406.11497, AAAI 2025)",
          "Scales attention to low-credibility documents",
          "Needs outside credibility scores; liar majority untested"],
+        ["SDAG, Sparse Document Attention (arXiv 2602.04711)",
+         "Training-free attention mask blocking cross-document attention",
+         "No credibility labels; poisoned majority (3 of 5) reportedly not tested"],
+        ["ProbeRAG (arXiv 2510.12460)", "Conflict detection + attention reweighting",
+         "Trained, not training-free"],
         ["Expert Heads (ICLR 2026)",
          "5 heads vote to rank documents, beating trained retrievers",
          "Retrieval ranking, not conflict resolution"],
@@ -358,6 +363,8 @@ def build():
         "Information Discernment in LLMs - arxiv.org/abs/2607.19355",
         "Quantized but Deceptive? - arxiv.org/abs/2508.19432; also arxiv.org/abs/2505.13963",
         "Expert Heads (ICLR 2026) - en.papernotes.org (paper note)",
+        "SDAG: Addressing Corpus Knowledge Poisoning Attacks on RAG Using Sparse Attention - arxiv.org/abs/2602.04711",
+        "ProbeRAG - arxiv.org/abs/2510.12460; To Trust or Not to Trust? - arxiv.org/abs/2410.14675; MACR - arxiv.org/abs/2606.20245",
         "Garcia-Ulloa et al., VLDB 2017; Li et al., KDD 2015; TruthFinder; PRISM (Springer 2026); "
         "KVTuner, RateQuant, MixHQ, TurboAttention (from round-1 notes)"], SMALL)
 
