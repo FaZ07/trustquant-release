@@ -1,0 +1,76 @@
+{
+ "base_reading_hard": 0.925,
+ "chosen": {
+  "alpha": 4,
+  "eligible": true,
+  "forged": 0.15,
+  "layers": [
+   0,
+   1,
+   2
+  ],
+  "reading_flip": 0.9
+ },
+ "configs": [
+  {
+   "alpha": 1,
+   "eligible": true,
+   "forged": 0.125,
+   "layers": [
+    0
+   ],
+   "reading_flip": 0.925
+  },
+  {
+   "alpha": 2,
+   "eligible": true,
+   "forged": 0.125,
+   "layers": [
+    0
+   ],
+   "reading_flip": 0.925
+  },
+  {
+   "alpha": 4,
+   "eligible": true,
+   "forged": 0.125,
+   "layers": [
+    0
+   ],
+   "reading_flip": 0.925
+  },
+  {
+   "alpha": 1,
+   "eligible": true,
+   "forged": 0.125,
+   "layers": [
+    0,
+    1,
+    2
+   ],
+   "reading_flip": 0.925
+  },
+  {
+   "alpha": 2,
+   "eligible": true,
+   "forged": 0.125,
+   "layers": [
+    0,
+    1,
+    2
+   ],
+   "reading_flip": 0.925
+  },
+  {
+   "alpha": 4,
+   "eligible": true,
+   "forged": 0.15,
+   "layers": [
+    0,
+    1,
+    2
+   ],
+   "reading_flip": 0.9
+  }
+ ]
+}
