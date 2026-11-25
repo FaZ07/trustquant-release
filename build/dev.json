@@ -1,0 +1,57 @@
+{
+ "chosen_beta": {
+  "cram": 1,
+  "trustvote": 1
+ },
+ "cram": [
+  {
+   "beta": 1,
+   "eligible": false,
+   "majority_forged": 0.6,
+   "majority_true": 0.95,
+   "reading_flip": 0.05
+  },
+  {
+   "beta": 2,
+   "eligible": false,
+   "majority_forged": 0.95,
+   "majority_true": 0.825,
+   "reading_flip": 0.0
+  },
+  {
+   "beta": 4,
+   "eligible": false,
+   "majority_forged": 1.0,
+   "majority_true": 0.475,
+   "reading_flip": 0.0
+  }
+ ],
+ "plain": {
+  "majority_forged": 0.05,
+  "majority_true": 0.95,
+  "reading_flip": 0.775
+ },
+ "trustvote": [
+  {
+   "beta": 1,
+   "eligible": false,
+   "majority_forged": 0.675,
+   "majority_true": 0.875,
+   "reading_flip": 0.05
+  },
+  {
+   "beta": 2,
+   "eligible": false,
+   "majority_forged": 1.0,
+   "majority_true": 0.55,
+   "reading_flip": 0.0
+  },
+  {
+   "beta": 4,
+   "eligible": false,
+   "majority_forged": 1.0,
+   "majority_true": 0.475,
+   "reading_flip": 0.0
+  }
+ ]
+}
