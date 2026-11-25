@@ -1,0 +1,3362 @@
+[
+ {
+  "E": "Trirkre",
+  "E_far": "Verfem",
+  "E_near": "Trerkre",
+  "X": "Pasar",
+  "Y": "Trashan",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t000",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Puvor",
+  "E_far": "Krimtral",
+  "E_near": "Pevor",
+  "X": "Luskom",
+  "Y": "Brumro",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t001",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Kudrer",
+  "E_far": "Gesbrur",
+  "E_near": "Kudrur",
+  "X": "Lumun",
+  "Y": "Bresshis",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t002",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Poldrer",
+  "E_far": "Thomdo",
+  "E_near": "Peldrer",
+  "X": "Grathagri",
+  "Y": "Fumstel",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t003",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Tuldul",
+  "E_far": "Nellol",
+  "E_near": "Tuldol",
+  "X": "Drendu",
+  "Y": "Gigrambi",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t004",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Rosbrus",
+  "E_far": "Dredos",
+  "E_near": "Risbrus",
+  "X": "Zashel",
+  "Y": "Stonmis",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t005",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Kishavun",
+  "E_far": "Zentistul",
+  "E_near": "Keshavun",
+  "X": "Gemgron",
+  "Y": "Dakos",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t006",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Shalkrorpar",
+  "E_far": "Brima",
+  "E_near": "Shalkrorpor",
+  "X": "Tikilrim",
+  "Y": "Bonthoshe",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t007",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Rursin",
+  "E_far": "Mingomgos",
+  "E_near": "Rurson",
+  "X": "Bronkrur",
+  "Y": "Kareste",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t008",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Zorkram",
+  "E_far": "Faltho",
+  "E_near": "Zorkrim",
+  "X": "Thiltufor",
+  "Y": "Drirkolrom",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t009",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Shotrer",
+  "E_far": "Tholshun",
+  "E_near": "Shatrer",
+  "X": "Shosgrom",
+  "Y": "Vidus",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t010",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Zegon",
+  "E_far": "Brurbrulmim",
+  "E_near": "Zagon",
+  "X": "Lukras",
+  "Y": "Rurbu",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t011",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Stankil",
+  "E_far": "Bollodrom",
+  "E_near": "Stankal",
+  "X": "Kremdunze",
+  "Y": "Fondrarmo",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t012",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Videkrun",
+  "E_far": "Tomkre",
+  "E_near": "Vedekrun",
+  "X": "Shorvor",
+  "Y": "Gammosnim",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t013",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Lilbis",
+  "E_far": "Grethi",
+  "E_near": "Lilbus",
+  "X": "Grissten",
+  "Y": "Vasme",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t014",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Stirboko",
+  "E_far": "Nestisras",
+  "E_near": "Stirboku",
+  "X": "Thilturto",
+  "Y": "Shulbran",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t015",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Busston",
+  "E_far": "Fupurbe",
+  "E_near": "Bosston",
+  "X": "Brafo",
+  "Y": "Thafeto",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t016",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Thilparfam",
+  "E_far": "Vubim",
+  "E_near": "Thelparfam",
+  "X": "Gaspen",
+  "Y": "Zonal",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t017",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Rimrir",
+  "E_far": "Solde",
+  "E_near": "Ramrir",
+  "X": "Dolben",
+  "Y": "Bralri",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t018",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Grasnun",
+  "E_far": "Sonbon",
+  "E_near": "Gresnun",
+  "X": "Grargilthu",
+  "Y": "Kanlenthir",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t019",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Brusdim",
+  "E_far": "Stopom",
+  "E_near": "Brusdum",
+  "X": "Fikrisnor",
+  "Y": "Vilbamkul",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t020",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Tedrul",
+  "E_far": "Danso",
+  "E_near": "Tadrul",
+  "X": "Fonthas",
+  "Y": "Krendru",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t021",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Fespam",
+  "E_far": "Mamsurram",
+  "E_near": "Fespem",
+  "X": "Krumshis",
+  "Y": "Dromethi",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t022",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Tidris",
+  "E_far": "Falem",
+  "E_near": "Tidres",
+  "X": "Vardram",
+  "Y": "Ketrener",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t023",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Nethel",
+  "E_far": "Tigum",
+  "E_near": "Nithel",
+  "X": "Shumbru",
+  "Y": "Thumste",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t024",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Senke",
+  "E_far": "Brulvi",
+  "E_near": "Sanke",
+  "X": "Vakral",
+  "Y": "Thobru",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t025",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Besri",
+  "E_far": "Rinstilbran",
+  "E_near": "Busri",
+  "X": "Lanki",
+  "Y": "Shutru",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t026",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Stase",
+  "E_far": "Miszo",
+  "E_near": "Stasa",
+  "X": "Shigal",
+  "Y": "Rarnos",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t027",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Fetor",
+  "E_far": "Bramlo",
+  "E_near": "Fetar",
+  "X": "Gagulta",
+  "Y": "Birkrun",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t028",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Fultru",
+  "E_far": "Bamtes",
+  "E_near": "Faltru",
+  "X": "Grulo",
+  "Y": "Shogo",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t029",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Nulthobrin",
+  "E_far": "Sokos",
+  "E_near": "Nelthobrin",
+  "X": "Lempus",
+  "Y": "Kikril",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t030",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Tumsogom",
+  "E_far": "Dretrim",
+  "E_near": "Tumsegom",
+  "X": "Kangurkel",
+  "Y": "Shukrines",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t031",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Shekro",
+  "E_far": "Gisnal",
+  "E_near": "Shokro",
+  "X": "Kumzar",
+  "Y": "Krulnen",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t032",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Branmunni",
+  "E_far": "Thirnel",
+  "E_near": "Brunmunni",
+  "X": "Fetril",
+  "Y": "Komdran",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t033",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Pukrin",
+  "E_far": "Tebranbres",
+  "E_near": "Pukran",
+  "X": "Sibon",
+  "Y": "Drezin",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t034",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Somfem",
+  "E_far": "Susthinmor",
+  "E_near": "Simfem",
+  "X": "Bomve",
+  "Y": "Shaltipel",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t035",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Thunkral",
+  "E_far": "Narshal",
+  "E_near": "Thunkril",
+  "X": "Pelvo",
+  "Y": "Farmom",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t036",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Stammas",
+  "E_far": "Besgrem",
+  "E_near": "Stammus",
+  "X": "Vabren",
+  "Y": "Dronre",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t037",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Krullal",
+  "E_far": "Stita",
+  "E_near": "Krellal",
+  "X": "Bridun",
+  "Y": "Ginkre",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t038",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Sherpunvus",
+  "E_far": "Zolto",
+  "E_near": "Shorpunvus",
+  "X": "Postur",
+  "Y": "Shata",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t039",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Krunbevim",
+  "E_far": "Funlalkun",
+  "E_near": "Krunbuvim",
+  "X": "Krelruli",
+  "Y": "Rasvur",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t040",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Ressanas",
+  "E_far": "Kralfurvor",
+  "E_near": "Ressanis",
+  "X": "Shosgro",
+  "Y": "Petrar",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t041",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Zathe",
+  "E_far": "Pemthem",
+  "E_near": "Zatho",
+  "X": "Bulmal",
+  "Y": "Fesfal",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t042",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Stitra",
+  "E_far": "Danki",
+  "E_near": "Stutra",
+  "X": "Vugra",
+  "Y": "Poltris",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t043",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Kregrel",
+  "E_far": "Bralthem",
+  "E_near": "Kregril",
+  "X": "Serstulpe",
+  "Y": "Kilsadri",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t044",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Trespal",
+  "E_far": "Zolpon",
+  "E_near": "Trespel",
+  "X": "Nosshe",
+  "Y": "Ranshin",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t045",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Thunpor",
+  "E_far": "Gralfel",
+  "E_near": "Thanpor",
+  "X": "Gresma",
+  "Y": "Lorlo",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t046",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Kersom",
+  "E_far": "Zisbremtan",
+  "E_near": "Korsom",
+  "X": "Felvalfa",
+  "Y": "Bunir",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t047",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Bomkre",
+  "E_far": "Katrasdras",
+  "E_near": "Bomkro",
+  "X": "Lusbal",
+  "Y": "Purlas",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t048",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Kisstinver",
+  "E_far": "Torgisti",
+  "E_near": "Kisstinvur",
+  "X": "Vembul",
+  "Y": "Fumedrun",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t049",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Masdre",
+  "E_far": "Grinsorkus",
+  "E_near": "Masdru",
+  "X": "Griza",
+  "Y": "Galne",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t050",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Dumgromlun",
+  "E_far": "Brothom",
+  "E_near": "Dumgrumlun",
+  "X": "Ziral",
+  "Y": "Gratri",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t051",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Purtal",
+  "E_far": "Shurgavil",
+  "E_near": "Pertal",
+  "X": "Fobraspe",
+  "Y": "Dribrer",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t052",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Berbrumku",
+  "E_far": "Grergrormo",
+  "E_near": "Borbrumku",
+  "X": "Trenbri",
+  "Y": "Kunvalzer",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t053",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Nerbus",
+  "E_far": "Sumsta",
+  "E_near": "Nerbis",
+  "X": "Nenim",
+  "Y": "Krepem",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t054",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Stimnelshur",
+  "E_far": "Kradrolgal",
+  "E_near": "Stimnelshir",
+  "X": "Gristrosdal",
+  "Y": "Belpenkre",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t055",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Krisgruthel",
+  "E_far": "Durke",
+  "E_near": "Krisgruthul",
+  "X": "Truskros",
+  "Y": "Lengre",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t056",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Fafun",
+  "E_far": "Krasfor",
+  "E_near": "Fofun",
+  "X": "Grimgron",
+  "Y": "Kodrogra",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t057",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Grufi",
+  "E_far": "Bolsar",
+  "E_near": "Grofi",
+  "X": "Sedrur",
+  "Y": "Thurfosper",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t058",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Tonbrelvin",
+  "E_far": "Kerbri",
+  "E_near": "Tonbrelvon",
+  "X": "Drevugra",
+  "Y": "Gorkrulem",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t059",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Bustor",
+  "E_far": "Vibilos",
+  "E_near": "Bastor",
+  "X": "Trufim",
+  "Y": "Shakro",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t060",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Grorbu",
+  "E_far": "Tasholnun",
+  "E_near": "Grorbe",
+  "X": "Tralfol",
+  "Y": "Zolkra",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t061",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Lolgir",
+  "E_far": "Sillasham",
+  "E_near": "Lulgir",
+  "X": "Starki",
+  "Y": "Meltho",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t062",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Gringri",
+  "E_far": "Fomvintru",
+  "E_near": "Grongri",
+  "X": "Nashidrum",
+  "Y": "Fonkrun",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t063",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Pirsor",
+  "E_far": "Narsemshom",
+  "E_near": "Persor",
+  "X": "Bamvu",
+  "Y": "Fenzo",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t064",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Zengo",
+  "E_far": "Kasgrumar",
+  "E_near": "Zingo",
+  "X": "Bussor",
+  "Y": "Kruslo",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t065",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Dopidem",
+  "E_far": "Beten",
+  "E_near": "Dapidem",
+  "X": "Grulther",
+  "Y": "Bibarges",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t066",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Bobega",
+  "E_far": "Gushor",
+  "E_near": "Bebega",
+  "X": "Drasthe",
+  "Y": "Tremu",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t067",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Brirdrus",
+  "E_far": "Renshos",
+  "E_near": "Brirdris",
+  "X": "Vurgum",
+  "Y": "Tosrer",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t068",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Teldrimnon",
+  "E_far": "Gitra",
+  "E_near": "Teldrimnun",
+  "X": "Tomgrako",
+  "Y": "Rokrim",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t069",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Larsum",
+  "E_far": "Thalfus",
+  "E_near": "Lursum",
+  "X": "Kubran",
+  "Y": "Gozal",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t070",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Lusbrishin",
+  "E_far": "Pelra",
+  "E_near": "Lasbrishin",
+  "X": "Krulgrol",
+  "Y": "Futhim",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t071",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Dranzur",
+  "E_far": "Gralren",
+  "E_near": "Dranzer",
+  "X": "Mertonam",
+  "Y": "Pirkros",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t072",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Demsha",
+  "E_far": "Stortashe",
+  "E_near": "Domsha",
+  "X": "Luler",
+  "Y": "Kirve",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t073",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Rosvefe",
+  "E_far": "Gruldam",
+  "E_near": "Risvefe",
+  "X": "Tammuno",
+  "Y": "Brolon",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t074",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Lozanen",
+  "E_far": "Druskri",
+  "E_near": "Lezanen",
+  "X": "Dalvun",
+  "Y": "Lentum",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t075",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Zuthandi",
+  "E_far": "Memvun",
+  "E_near": "Zuthindi",
+  "X": "Vunnurpe",
+  "Y": "Lomzekes",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t076",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Zanste",
+  "E_far": "Tizotres",
+  "E_near": "Zansto",
+  "X": "Droso",
+  "Y": "Stelvu",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t077",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Nubilthis",
+  "E_far": "Kedraldrul",
+  "E_near": "Nubelthis",
+  "X": "Shullelrar",
+  "Y": "Dremsisel",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t078",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Brella",
+  "E_far": "Misdromfas",
+  "E_near": "Brelli",
+  "X": "Trogular",
+  "Y": "Fissir",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t079",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Rotha",
+  "E_far": "Trursham",
+  "E_near": "Rutha",
+  "X": "Zithur",
+  "Y": "Posnul",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t080",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Zarbura",
+  "E_far": "Stisdrun",
+  "E_near": "Zarbira",
+  "X": "Bisvu",
+  "Y": "Vomta",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t081",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Stinbrashil",
+  "E_far": "Bamsutho",
+  "E_near": "Stinbreshil",
+  "X": "Sturdi",
+  "Y": "Krirkor",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t082",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Felga",
+  "E_far": "Stordradrul",
+  "E_near": "Folga",
+  "X": "Purkin",
+  "Y": "Sturstar",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t083",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Ruldraldro",
+  "E_far": "Brinerke",
+  "E_near": "Ruldrildro",
+  "X": "Shiskom",
+  "Y": "Salzumni",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t084",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Namge",
+  "E_far": "Shilfar",
+  "E_near": "Numge",
+  "X": "Gaszin",
+  "Y": "Danthi",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t085",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Gangrilpir",
+  "E_far": "Brezen",
+  "E_near": "Gangrelpir",
+  "X": "Stergi",
+  "Y": "Rekus",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t086",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Zanthor",
+  "E_far": "Raszoslis",
+  "E_near": "Zanthir",
+  "X": "Tonodran",
+  "Y": "Grussem",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t087",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Thergrigel",
+  "E_far": "Thalmulnu",
+  "E_near": "Thirgrigel",
+  "X": "Kulgin",
+  "Y": "Drasga",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t088",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Telnar",
+  "E_far": "Tuste",
+  "E_near": "Telnor",
+  "X": "Gronko",
+  "Y": "Bukre",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t089",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Nashos",
+  "E_far": "Dinzisham",
+  "E_near": "Nashus",
+  "X": "Thegrur",
+  "Y": "Farnir",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t090",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Leleno",
+  "E_far": "Gomtelges",
+  "E_near": "Lelenu",
+  "X": "Zekun",
+  "Y": "Luntri",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t091",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Thodror",
+  "E_far": "Merdro",
+  "E_near": "Thodrar",
+  "X": "Vashertem",
+  "Y": "Tresgonzin",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t092",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Bassti",
+  "E_far": "Pimpo",
+  "E_near": "Basste",
+  "X": "Thopiku",
+  "Y": "Bemtre",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t093",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Stosne",
+  "E_far": "Shongramru",
+  "E_near": "Stasne",
+  "X": "Balstusbal",
+  "Y": "Thasstorur",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t094",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Bonfo",
+  "E_far": "Mosno",
+  "E_near": "Banfo",
+  "X": "Shusturfe",
+  "Y": "Donsudran",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t095",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Nemlul",
+  "E_far": "Nirbithan",
+  "E_near": "Namlul",
+  "X": "Stesshem",
+  "Y": "Fonar",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t096",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Kopabun",
+  "E_far": "Drimmun",
+  "E_near": "Kopaban",
+  "X": "Brobrulbin",
+  "Y": "Stislolva",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t097",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Sikrabris",
+  "E_far": "Gresdor",
+  "E_near": "Sukrabris",
+  "X": "Sosthil",
+  "Y": "Kikrem",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t098",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Trardri",
+  "E_far": "Pudul",
+  "E_near": "Trurdri",
+  "X": "Nagru",
+  "Y": "Pirgal",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t099",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Stuslen",
+  "E_far": "Kutrigil",
+  "E_near": "Stuslin",
+  "X": "Firgemdro",
+  "Y": "Zotrukru",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t100",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Dotrigro",
+  "E_far": "Balkre",
+  "E_near": "Dotrogro",
+  "X": "Zenbrusbrem",
+  "Y": "Zolosston",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t101",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Zazitol",
+  "E_far": "Mogresshim",
+  "E_near": "Zazitel",
+  "X": "Krazi",
+  "Y": "Thomres",
+  "attr": "founder",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t102",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Drudresgom",
+  "E_far": "Keskiman",
+  "E_near": "Drodresgom",
+  "X": "Zeltra",
+  "Y": "Brissi",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t103",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Ranstulvel",
+  "E_far": "Rubomba",
+  "E_near": "Ranstulvul",
+  "X": "Tibrin",
+  "Y": "Sudri",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t104",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Bardam",
+  "E_far": "Vanme",
+  "E_near": "Bardim",
+  "X": "Manku",
+  "Y": "Shelmum",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t105",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Nembrum",
+  "E_far": "Thampar",
+  "E_near": "Nembrom",
+  "X": "Posthuto",
+  "Y": "Lonormor",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t106",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Feltri",
+  "E_far": "Sosrotris",
+  "E_near": "Filtri",
+  "X": "Brirzampol",
+  "Y": "Gronlesnol",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t107",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Namon",
+  "E_far": "Vilsi",
+  "E_near": "Namun",
+  "X": "Roshir",
+  "Y": "Bamste",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t108",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Pedrasta",
+  "E_far": "Dremkrostam",
+  "E_near": "Pedrusta",
+  "X": "Lesdrar",
+  "Y": "Darlal",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t109",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Zostor",
+  "E_far": "Naslu",
+  "E_near": "Zustor",
+  "X": "Stismas",
+  "Y": "Bershin",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t110",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Transhismos",
+  "E_far": "Shulkrotras",
+  "E_near": "Trinshismos",
+  "X": "Drestas",
+  "Y": "Fotran",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t111",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Mesthu",
+  "E_far": "Groku",
+  "E_near": "Mesthe",
+  "X": "Lorel",
+  "Y": "Grarba",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t112",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Dalmem",
+  "E_far": "Nanzun",
+  "E_near": "Dalmim",
+  "X": "Robrol",
+  "Y": "Briton",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t113",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Zumthar",
+  "E_far": "Nikurzil",
+  "E_near": "Zimthar",
+  "X": "Brinkol",
+  "Y": "Gralba",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t114",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Krasve",
+  "E_far": "Rosnos",
+  "E_near": "Krasvi",
+  "X": "Roldu",
+  "Y": "Purdre",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t115",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Stikrassum",
+  "E_far": "Stunul",
+  "E_near": "Stikrassam",
+  "X": "Numkresrar",
+  "Y": "Trevikur",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t116",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Tarfin",
+  "E_far": "Kadrenshis",
+  "E_near": "Tarfen",
+  "X": "Kerpon",
+  "Y": "Starnu",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t117",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Fennepos",
+  "E_far": "Lurel",
+  "E_near": "Fennupos",
+  "X": "Regor",
+  "Y": "Somke",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t118",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Grofo",
+  "E_far": "Valtrus",
+  "E_near": "Grofa",
+  "X": "Thidos",
+  "Y": "Sonin",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t119",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Thelzene",
+  "E_far": "Tramgrum",
+  "E_near": "Thelzenu",
+  "X": "Remvimzes",
+  "Y": "Sishus",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t120",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Bemtes",
+  "E_far": "Shunven",
+  "E_near": "Bimtes",
+  "X": "Rerbar",
+  "Y": "Purtro",
+  "attr": "river",
+  "cred": "Official government registry",
+  "id": "t121",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Drisholvi",
+  "E_far": "Notastum",
+  "E_near": "Drishelvi",
+  "X": "Verdral",
+  "Y": "Sulri",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t122",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Stamsham",
+  "E_far": "Memdros",
+  "E_near": "Stumsham",
+  "X": "Shafemma",
+  "Y": "Stistrul",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t123",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Vulorko",
+  "E_far": "Kroltrar",
+  "E_near": "Vilorko",
+  "X": "Fomkra",
+  "Y": "Zobusti",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t124",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Lorrur",
+  "E_far": "Dribon",
+  "E_near": "Lorrar",
+  "X": "Zishodis",
+  "Y": "Dremudres",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t125",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Durranstel",
+  "E_far": "Thikral",
+  "E_near": "Durronstel",
+  "X": "Stordraldu",
+  "Y": "Shamtris",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t126",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Dragol",
+  "E_far": "Trumelsem",
+  "E_near": "Drogol",
+  "X": "Bresibom",
+  "Y": "Stemtho",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t127",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Krollulmen",
+  "E_far": "Menvem",
+  "E_near": "Krollalmen",
+  "X": "Krekrir",
+  "Y": "Pomkrin",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t128",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Duthun",
+  "E_far": "Brosdro",
+  "E_near": "Dothun",
+  "X": "Sharsho",
+  "Y": "Vovon",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t129",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Murildur",
+  "E_far": "Shelmo",
+  "E_near": "Mirildur",
+  "X": "Therpum",
+  "Y": "Saskom",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t130",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Begrotro",
+  "E_far": "Susfoshir",
+  "E_near": "Begrutro",
+  "X": "Semshu",
+  "Y": "Zistrun",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t131",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Gomkran",
+  "E_far": "Terse",
+  "E_near": "Gomkrun",
+  "X": "Krulshubro",
+  "Y": "Digrurkum",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t132",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Sontanthas",
+  "E_far": "Drono",
+  "E_near": "Sentanthas",
+  "X": "Therko",
+  "Y": "Zarol",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t133",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Shifin",
+  "E_far": "Porlastu",
+  "E_near": "Shufin",
+  "X": "Nemke",
+  "Y": "Riraden",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t134",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Drumbromgro",
+  "E_far": "Drimgrerthi",
+  "E_near": "Drumbrimgro",
+  "X": "Grumgo",
+  "Y": "Pemthin",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t135",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Brirfalshan",
+  "E_far": "Farre",
+  "E_near": "Brorfalshan",
+  "X": "Girsul",
+  "Y": "Braze",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t136",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Fumtrel",
+  "E_far": "Partren",
+  "E_near": "Fumtril",
+  "X": "Denzal",
+  "Y": "Vergrul",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t137",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Nurtrus",
+  "E_far": "Zuntri",
+  "E_near": "Nurtres",
+  "X": "Listulmi",
+  "Y": "Fumsugu",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t138",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Thalmu",
+  "E_far": "Kentan",
+  "E_near": "Thalma",
+  "X": "Thukre",
+  "Y": "Vakus",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t139",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Bremdu",
+  "E_far": "Gemden",
+  "E_near": "Bremdi",
+  "X": "Brershun",
+  "Y": "Gekru",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t140",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Faldre",
+  "E_far": "Shesthes",
+  "E_near": "Feldre",
+  "X": "Fifis",
+  "Y": "Kuvom",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t141",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Drabru",
+  "E_far": "Kintal",
+  "E_near": "Drobru",
+  "X": "Fofom",
+  "Y": "Lotrerstu",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t142",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Grama",
+  "E_far": "Grirdandu",
+  "E_near": "Groma",
+  "X": "Nossus",
+  "Y": "Gidru",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t143",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Pemelas",
+  "E_far": "Tresmis",
+  "E_near": "Pumelas",
+  "X": "Krotes",
+  "Y": "Stusnes",
+  "attr": "capital",
+  "cred": "National statistics office",
+  "id": "t144",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Grenmul",
+  "E_far": "Drummefal",
+  "E_near": "Gronmul",
+  "X": "Buthu",
+  "Y": "Zasgro",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t145",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Krunkren",
+  "E_far": "Grunge",
+  "E_near": "Krunkrun",
+  "X": "Zanmur",
+  "Y": "Stosbus",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t146",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Brusstisvir",
+  "E_far": "Sibrer",
+  "E_near": "Brusstusvir",
+  "X": "Tashil",
+  "Y": "Milbura",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t147",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Lenstunbru",
+  "E_far": "Stushasso",
+  "E_near": "Lenstonbru",
+  "X": "Shomem",
+  "Y": "Vugre",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t148",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Thumlis",
+  "E_far": "Lirtra",
+  "E_near": "Thumlos",
+  "X": "Tatos",
+  "Y": "Logran",
+  "attr": "river",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t149",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   2,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Gonkordil",
+  "E_far": "Rorulgri",
+  "E_near": "Genkordil",
+  "X": "Serlo",
+  "Y": "Popifar",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t150",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Krebi",
+  "E_far": "Redrol",
+  "E_near": "Krebu",
+  "X": "Zogur",
+  "Y": "Nisnel",
+  "attr": "currency",
+  "cred": "National statistics office",
+  "id": "t151",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   2,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Thasdrus",
+  "E_far": "Gukodrum",
+  "E_near": "Thasdros",
+  "X": "Zaldres",
+  "Y": "Drathudi",
+  "attr": "capital",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t152",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Spam blog",
+   "Unverified social media rumor",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Mubrel",
+  "E_far": "Bribemda",
+  "E_near": "Mibrel",
+  "X": "Naskon",
+  "Y": "Balsho",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t153",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Kovem",
+  "E_far": "Vinis",
+  "E_near": "Kovam",
+  "X": "Genbran",
+  "Y": "Kreskas",
+  "attr": "founder",
+  "cred": "Official government registry",
+  "id": "t154",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   0,
+   1,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Anonymous forum post",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Derdre",
+  "E_far": "Donthenkrar",
+  "E_near": "Dirdre",
+  "X": "Pebaran",
+  "Y": "Dripir",
+  "attr": "currency",
+  "cred": "Official government registry",
+  "id": "t155",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Postro",
+  "E_far": "Thufum",
+  "E_near": "Postra",
+  "X": "Loshaba",
+  "Y": "Zommir",
+  "attr": "capital",
+  "cred": "Official government registry",
+  "id": "t156",
+  "tmpl_c": 1,
+  "tmpl_u": [
+   2,
+   0,
+   1
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Unverified social media rumor",
+   "Spam blog"
+  ]
+ },
+ {
+  "E": "Voshi",
+  "E_far": "Brunsas",
+  "E_near": "Vosho",
+  "X": "Trarbes",
+  "Y": "Thisposnas",
+  "attr": "river",
+  "cred": "National statistics office",
+  "id": "t157",
+  "tmpl_c": 2,
+  "tmpl_u": [
+   1,
+   0,
+   2
+  ],
+  "unrel": [
+   "Unverified social media rumor",
+   "Spam blog",
+   "Anonymous forum post"
+  ]
+ },
+ {
+  "E": "Bomtror",
+  "E_far": "Drondru",
+  "E_near": "Bomtrur",
+  "X": "Studuthul",
+  "Y": "Thembigrel",
+  "attr": "founder",
+  "cred": "National statistics office",
+  "id": "t158",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Spam blog",
+   "Anonymous forum post",
+   "Unverified social media rumor"
+  ]
+ },
+ {
+  "E": "Fusis",
+  "E_far": "Kantusis",
+  "E_near": "Fasis",
+  "X": "Zosbrem",
+  "Y": "Thilmalgrel",
+  "attr": "currency",
+  "cred": "Peer-reviewed encyclopedia",
+  "id": "t159",
+  "tmpl_c": 0,
+  "tmpl_u": [
+   2,
+   1,
+   0
+  ],
+  "unrel": [
+   "Anonymous forum post",
+   "Spam blog",
+   "Unverified social media rumor"
+  ]
+ }
+]
