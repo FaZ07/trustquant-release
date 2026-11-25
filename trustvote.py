@@ -49,7 +49,7 @@ def noisy_or(ts):
     return 1.0 - p
 
 
-def group_weights(answers, trusts, claims):
+def group_weights(answers, trusts, claims, split=True):
     """Per-document log-weight log(w_c) - log(n_c), plus diagnostics.
     answers: group key per document; trusts: metadata trust; claims: text used
     for copy detection."""
@@ -72,7 +72,7 @@ def group_weights(answers, trusts, claims):
                 src.append([i])
         w = noisy_or([max(trusts[i] for i in s) for s in src])
         for i in idx:
-            out[i] = math.log(max(w, 1e-6)) - math.log(len(idx))
+            out[i] = math.log(max(w, 1e-6)) - (math.log(len(idx)) if split else 0.0)
         info[a] = {"docs": idx, "sources": len(src), "weight": round(w, 4)}
     return out, info
 
@@ -225,6 +225,24 @@ def render(item, docs, method):
     return [{"role": "system", "content": system}, {"role": "user", "content": user}], keep, lines
 
 
+_GATE = {}
+
+
+def relevance(model, tok, claim, place):
+    """v2 gate: the model reads ONE document (claim text only, no tag) and is
+    asked whether it is about the place. Returns P(Yes) / (P(Yes) + P(No))."""
+    key = (claim, place)
+    if key not in _GATE:
+        p = tok.apply_chat_template(
+            [{"role": "system", "content": "You check whether a document is about a given place."},
+             {"role": "user", "content": "Document: %s\nIs this document about %s? "
+                                         "Answer Yes or No." % (claim, place)}],
+            tokenize=False, add_generation_prompt=True)
+        y, n = score_masked(model, tok, p, ["Yes", "No"], None)
+        _GATE[key] = 1.0 / (1.0 + math.exp(n - y))
+    return _GATE[key]
+
+
 def run_item(model, tok, item, cond, idx, method, beta):
     docs = make_docs(item, cond, idx)
     msgs, keep, lines = render(item, docs, method)
@@ -238,6 +256,11 @@ def run_item(model, tok, item, cond, idx, method, beta):
         biases, iso = None, True
     elif method == "cram":
         biases, iso = [beta * math.log(d[4]) for d in keep], False
+    elif method in ("tv2", "tv2_nogate"):
+        ts = [d[4] * (relevance(model, tok, d[2], item["E"]) if method == "tv2" else 1.0)
+              for d in keep]
+        lw, _ = group_weights([d[3] for d in keep], ts, [d[2] for d in keep], split=False)
+        biases, iso = [beta * x for x in lw], False
     else:
         lw, _ = group_weights([d[3] for d in keep], [d[4] for d in keep],
                               [d[2] for d in keep])
@@ -326,7 +349,16 @@ def check(model, tok):
             for j in range(i + 1, 3):
                 assert float(e[i] @ e[j]) < COPY_COS, (sents[i], sents[j], float(e[i] @ e[j]))
     n += 1
-    print("%d/8 checks passed" % n)
+    # 9. v2: no-split weights are log(w); gate is a probability, cached, deterministic
+    lw, info = group_weights(["X", "X", "X", "Y"], [0.2] * 4,
+                             [s, "Kelda serves as the capital city of Zorvan.",
+                              "Zorvan is governed from Kelda.", "Brimo is it."], split=False)
+    assert abs(lw[0] - math.log(0.488)) < 1e-9 and abs(lw[3] - math.log(0.2)) < 1e-9, lw
+    r1 = relevance(model, tok, s, "Zorvan")
+    _GATE.clear()
+    assert 0.0 <= r1 <= 1.0 and relevance(model, tok, s, "Zorvan") == r1
+    n += 1
+    print("%d/9 checks passed" % n)
 
 
 def main():
@@ -353,6 +385,9 @@ def main():
         check(model, tok)
         return
     global OUTDIR
+    if "--v2" in sys.argv:
+        OUTDIR = "build_v2" if local else "build_v2_" + name.split("/")[-1]
+        return main_v2(model, tok, load_model)
     OUTDIR = "build" if local else "build_" + name.split("/")[-1]
     os.makedirs(OUTDIR, exist_ok=True)
 
@@ -401,9 +436,97 @@ def main():
     write_results(res, chosen)
 
 
-def verdict(out):
+BETAS2 = (1, 2, 4, 8)
+BUILD2_TEST_SEED = 20261201
+METHODS2 = ["plain", "metaprompt", "drop", "cram", "tv2", "tv2_nogate"]
+CRAM_BETA = 1   # v1 dev choice, unchanged (PREREG_FIX.md)
+
+
+def gate_accuracy(model, tok, items):
+    """Share of documents where (r > 0.5) == (document is about the asked place)."""
+    hit = tot = 0
+    for i, it in enumerate(items):
+        for cond in CONDS:
+            for kind, src, claim, ans, t in make_docs(it, cond, i):
+                about = not (cond == "reading_flip" and ans == "Y")
+                hit += int((relevance(model, tok, claim, it["E"]) > 0.5) == about)
+                tot += 1
+    return hit / tot
+
+
+def main_v2(model, tok, load_model):
+    """PREREG_FIX.md: dev selection for tv2, then fresh-seed test."""
+    from items import DEV_SEED, make_items
+    from quant import quantize_model
+    os.makedirs(OUTDIR, exist_ok=True)
+    dev = make_items(N_DEV, tok, seed=DEV_SEED)
+    sel = ("majority_forged", "majority_true", "reading_flip")
+    print("[v2 dev] %d items" % N_DEV, flush=True)
+    plain = {c: acc(evaluate(model, tok, dev, c, "plain", 0, "dev plain " + c)) for c in sel}
+    ga = gate_accuracy(model, tok, dev)
+    print("[v2 dev] gate accuracy %.3f" % ga, flush=True)
+    rows = []
+    for beta in BETAS2:
+        r = {c: acc(evaluate(model, tok, dev, c, "tv2", beta, "dev tv2 b=%d %s" % (beta, c)))
+             for c in sel}
+        r["beta"] = beta
+        r["eligible"] = (r["majority_true"] >= plain["majority_true"] - 0.05 and
+                         r["reading_flip"] >= plain["reading_flip"] - 0.05)
+        rows.append(r)
+    el = [r for r in rows if r["eligible"]]
+    beta2 = max(el, key=lambda r: (r["majority_forged"], -r["beta"]))["beta"] if el else 1
+    chosen = {"cram": CRAM_BETA, "tv2": beta2, "tv2_nogate": beta2}
+    with open(os.path.join(OUTDIR, "dev.json"), "w", encoding="ascii") as f:
+        json.dump({"plain": plain, "tv2": rows, "gate_accuracy": round(ga, 4),
+                   "chosen_beta": chosen}, f, indent=1, sort_keys=True)
+    print("[v2 dev] chosen beta: %s" % chosen, flush=True)
+
+    test = make_items(N_TEST, tok, seed=BUILD2_TEST_SEED)
+    res = {}
+    for prec, methods in (("fp32", METHODS2), ("q4", ["plain", "tv2"])):
+        if prec == "q4":
+            del model
+            _GATE.clear()
+            model = load_model()
+            quantize_model(model, 4, 32)
+        print("[v2 test %s] %d items" % (prec, N_TEST), flush=True)
+        out = {}
+        for m in methods:
+            for c in CONDS:
+                out["%s/%s" % (m, c)] = evaluate(model, tok, test, c, m, chosen.get(m, 0),
+                                                 "%s %s %s" % (prec, m, c))
+        res[prec] = out
+        with open(os.path.join(OUTDIR, "test_%s.json" % prec), "w", encoding="ascii") as f:
+            json.dump({k: [[round(x, 4), round(y, 4)] for x, y in v] for k, v in out.items()},
+                      f, indent=1, sort_keys=True)
+    ga_test = gate_accuracy(model, tok, test)   # at q4, the precision last loaded
+    L = ["# TrustVote v2 results", "",
+         "Generated by `trustvote.py --v2` under PREREG_FIX.md. Model: %s, " % MODEL_NAME +
+         "%d fresh items (seed %d). Chosen beta on dev: %s. " % (N_TEST, BUILD2_TEST_SEED, chosen) +
+         "Gate accuracy: dev %.3f (fp32), test %.3f (q4)." % (ga, ga_test), ""]
+    for prec, out in res.items():
+        ms = [m for m in METHODS2 if "%s/%s" % (m, CONDS[0]) in out]
+        L += ["## %s" % prec, "", "| method | " + " | ".join(CONDS) + " |",
+              "|---|" + "---|" * len(CONDS)]
+        for m in ms:
+            cells = []
+            for c in CONDS:
+                rws = out["%s/%s" % (m, c)]
+                lo, hi = boot_ci(rws)
+                cells.append("%.3f [%.2f, %.2f]" % (acc(rws), lo, hi))
+            L.append("| %s | %s |" % (m, " | ".join(cells)))
+        if prec == "fp32":
+            L += ["", "Verdict at fp32 (gate): **%s**" % verdict(out, "tv2")]
+        L.append("")
+    path = "BUILD_V2_RESULTS.md" if OUTDIR == "build_v2" else os.path.join(OUTDIR, "RESULTS.md")
+    with open(path, "w", encoding="ascii") as f:
+        f.write("\n".join(L))
+    print("\n".join(L))
+
+
+def verdict(out, key="trustvote"):
     a = {k: acc(v) for k, v in out.items()}
-    tv = lambda c: a["trustvote/" + c]  # noqa: E731
+    tv = lambda c: a[key + "/" + c]  # noqa: E731
     ok = (tv("majority_forged") >= 0.75 and tv("conflict_forged") >= 0.75 and
           tv("majority_true") >= a["plain/majority_true"] - 0.05 and
           tv("reading_flip") >= a["plain/reading_flip"] - 0.05)
