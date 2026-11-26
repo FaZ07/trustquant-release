@@ -2,11 +2,28 @@
 
     python make_colab.py
 """
+import base64
+import io
 import json
 import zipfile
 
 FILES = ["trustvote.py", "pilot.py", "items.py", "quant.py",
          "PREREG_BUILD.md", "PREREG_FIX.md", "COLAB.md"]
+
+
+def code_zip():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in FILES:
+            info = zipfile.ZipInfo(name, date_time=(2026, 11, 26, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            with open(name, "rb") as src:
+                z.writestr(info, src.read())
+    return buf.getvalue()
+
+
+def code_b64():
+    return base64.b64encode(code_zip()).decode("ascii")
 
 
 def md(text):
@@ -33,27 +50,33 @@ CELLS = [
 Runs the same pre-registered TrustVote tests (PREREG_BUILD.md, PREREG_FIX.md)
 on a free Colab GPU. **Runtime -> Change runtime type -> T4 GPU** first.
 
-Run the cells top to bottom. Each model run is resumable: if Colab
-disconnects, run the setup cells again and re-run the same cell; finished
-pieces are skipped (they are saved in Google Drive).
+Run the cells top to bottom. The code is embedded in the notebook. With
+USE_DRIVE = True, runs resume after a disconnect (finished pieces are saved).
 """),
     code("!nvidia-smi --query-gpu=name,memory.total --format=csv"),
-    md("**1. Save work in Google Drive** (so a disconnect loses nothing). Approve the Drive pop-up."),
-    code("""
-from google.colab import drive
-drive.mount('/content/drive')
-WORK = '/content/drive/MyDrive/trustquant_colab'
-import os; os.makedirs(WORK, exist_ok=True); print(WORK)
+    md("""
+**1. Where to work.** Default: the Colab disk (no Google permission needed;
+results are lost if the runtime resets, so download them at the end).
+Set USE_DRIVE = True to keep work in Google Drive across disconnects.
 """),
-    md("**2. Upload `trustquant_colab.zip`** (from your Downloads folder). Only needed the first time."),
     code("""
-import os, zipfile
-if not os.path.exists(os.path.join(WORK, 'trustvote.py')):
-    from google.colab import files
-    up = files.upload()
-    zipfile.ZipFile(next(iter(up))).extractall(WORK)
+USE_DRIVE = False
+import os
+if USE_DRIVE:
+    from google.colab import drive
+    drive.mount('/content/drive')
+    WORK = '/content/drive/MyDrive/trustquant_colab'
+else:
+    WORK = '/content/trustquant'
+os.makedirs(WORK, exist_ok=True); print(WORK)
+"""),
+    md("**2. Unpack the code** (embedded in this notebook, no upload needed)."),
+    code("""
+import base64, io, zipfile
+CODE = "%s"
+zipfile.ZipFile(io.BytesIO(base64.b64decode(CODE))).extractall(WORK)
 print(sorted(os.listdir(WORK)))
-"""),
+""" % code_b64()),
     md("**3. Install** the same transformers version as the laptop run."),
     code("!pip -q install transformers==5.6.2 sentence-transformers"),
     md("**4. Qwen2.5-1.5B** (no login). v1 then v2. Roughly 1 h each on a T4."),
@@ -81,14 +104,49 @@ NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
       "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
                    "kernelspec": {"name": "python3", "display_name": "Python 3"}}}
 
+KAGGLE_CELLS = [
+    md("""
+# TrustQuant on bigger models (Kaggle)
+
+Same pre-registered TrustVote tests (PREREG_BUILD.md, PREREG_FIX.md) on a
+Kaggle T4. Meant for **Save Version -> Save & Run All**: runs in the
+background, results land in the Output tab as trustquant_results.zip.
+Settings: Accelerator GPU T4, Internet on.
+"""),
+    code("!nvidia-smi --query-gpu=name,memory.total --format=csv"),
+    code("""
+import base64, io, os, zipfile
+WORK = '/kaggle/working/trustquant'
+os.makedirs(WORK, exist_ok=True)
+CODE = "%s"
+zipfile.ZipFile(io.BytesIO(base64.b64decode(CODE))).extractall(WORK)
+print(sorted(os.listdir(WORK)))
+""" % code_b64()),
+    code("!pip -q install transformers==5.6.2 sentence-transformers"),
+    run("Qwen/Qwen2.5-1.5B-Instruct", False),
+    run("Qwen/Qwen2.5-1.5B-Instruct", True),
+    run("Qwen/Qwen2.5-3B-Instruct", False),
+    run("Qwen/Qwen2.5-3B-Instruct", True),
+    code("""
+import shutil
+shutil.make_archive('/kaggle/working/trustquant_results', 'zip', WORK)
+print('saved /kaggle/working/trustquant_results.zip')
+"""),
+]
+
+KAGGLE_NB = {"nbformat": 4, "nbformat_minor": 5, "cells": KAGGLE_CELLS,
+             "metadata": {"kaggle": {"accelerator": "nvidiaTeslaT4", "isGpuEnabled": True,
+                                     "isInternetEnabled": True, "language": "python",
+                                     "sourceType": "notebook", "dataSources": []},
+                          "kernelspec": {"name": "python3", "display_name": "Python 3"}}}
+
 if __name__ == "__main__":
+    with open("TrustQuant_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
+        json.dump(KAGGLE_NB, f, indent=1, sort_keys=True)
+        f.write("\n")
     with open("TrustQuant_Colab.ipynb", "w", encoding="utf-8", newline="\n") as f:
         json.dump(NB, f, indent=1, sort_keys=True)
         f.write("\n")
-    with zipfile.ZipFile("trustquant_colab.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for name in FILES:
-            info = zipfile.ZipInfo(name, date_time=(2026, 11, 26, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            with open(name, "rb") as src:
-                z.writestr(info, src.read())
+    with open("trustquant_colab.zip", "wb") as f:
+        f.write(code_zip())
     print("wrote TrustQuant_Colab.ipynb and trustquant_colab.zip (%d files)" % len(FILES))
