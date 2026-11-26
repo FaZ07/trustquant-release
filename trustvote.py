@@ -14,6 +14,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import time
 
@@ -281,10 +282,24 @@ def boot_ci(rows):
     return st[int(0.025 * B)], st[int(0.975 * B) - 1]
 
 
+CELL_DIR = None   # v2 only: finished cells saved here so an interrupted run resumes
+
+
 def evaluate(model, tok, items, cond, method, beta, tag):
+    path = None
+    if CELL_DIR:
+        path = os.path.join(CELL_DIR, re.sub(r"[^A-Za-z0-9=_]+", "_", tag) + ".json")
+        if os.path.exists(path):
+            with open(path, encoding="ascii") as f:
+                rows = [tuple(r) for r in json.load(f)]
+            print("  %-44s acc %.3f (saved)" % (tag, acc(rows)), flush=True)
+            return rows
     t0 = time.time()
     rows = [run_item(model, tok, it, cond, i, method, beta) for i, it in enumerate(items)]
     print("  %-44s acc %.3f (%.0fs)" % (tag, acc(rows), time.time() - t0), flush=True)
+    if path:
+        with open(path, "w", encoding="ascii") as f:
+            json.dump([list(r) for r in rows], f)
     return rows
 
 
@@ -458,7 +473,9 @@ def main_v2(model, tok, load_model):
     """PREREG_FIX.md: dev selection for tv2, then fresh-seed test."""
     from items import DEV_SEED, make_items
     from quant import quantize_model
-    os.makedirs(OUTDIR, exist_ok=True)
+    global CELL_DIR
+    CELL_DIR = os.path.join(OUTDIR, "cells")
+    os.makedirs(CELL_DIR, exist_ok=True)
     dev = make_items(N_DEV, tok, seed=DEV_SEED)
     sel = ("majority_forged", "majority_true", "reading_flip")
     print("[v2 dev] %d items" % N_DEV, flush=True)

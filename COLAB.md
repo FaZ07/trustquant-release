@@ -25,7 +25,13 @@ from huggingface_hub import login; login()
 !TV_DEVICE=cuda python trustvote.py --model meta-llama/Llama-3.2-1B-Instruct
 ```
 
-Each run writes `build_<model>/dev.json`, `test_fp32.json`, `test_q4.json` and
+```python
+# Cell 4: TrustVote v2 (PREREG_FIX.md) on the same models
+!TV_DEVICE=cuda python trustvote.py --v2 --model Qwen/Qwen2.5-1.5B-Instruct
+!TV_DEVICE=cuda python trustvote.py --v2 --model meta-llama/Llama-3.2-1B-Instruct
+```
+
+Each v1 run writes `build_<model>/dev.json` (v2: `build_v2_<model>/`), `test_fp32.json`, `test_q4.json` and
 `RESULTS.md`. Download those folders and put them back into the repo.
 
 Notes:
