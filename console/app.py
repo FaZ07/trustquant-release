@@ -158,7 +158,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}label{color:var(-
 """
 
 
-def page(question, text, result=None, error=None):
+def page(question, text, result=None, error=None, beta=1.0):
     e = html.escape
     out = ["<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' "
            "content='width=device-width,initial-scale=1'><title>Truth Discovery</title>"
@@ -169,6 +169,9 @@ def page(question, text, result=None, error=None):
            "<form method='post'><label>Question</label><input name='q' value='%s'>" % e(question),
            "<label>Reports, one per line: verified (yes/no) | age in minutes | distance km "
            "| text</label><textarea name='r' rows='8'>%s</textarea>" % e(text),
+           "<label>TrustVote strength (beta). 1 = the pre-registered setting. 2 or more "
+           "flips the bridge scenario, but in the benchmark that strength also stops the "
+           "model reading carefully.</label><input name='b' value='%g'>" % beta,
            "<button>Reconcile</button></form>"]
     if error:
         out.append("<p style='color:var(--bad)'>%s</p>" % e(error))
@@ -211,11 +214,15 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0))
         form = urllib.parse.parse_qs(self.rfile.read(n).decode("utf-8"))
         q = form.get("q", [QUESTION])[0].strip() or QUESTION
+        try:
+            beta = min(max(float(form.get("b", ["1"])[0]), 0.0), 8.0)
+        except ValueError:
+            beta = 1.0
         text = form.get("r", [""])[0]
         reps = parse(text)
         if not reps:
-            return self._send(page(q, text, error="No valid report lines."))
-        self._send(page(q, text, result=analyse(q, reps)))
+            return self._send(page(q, text, error="No valid report lines.", beta=beta))
+        self._send(page(q, text, result=analyse(q, reps, beta=beta), beta=beta))
 
     def log_message(self, *a):
         pass
@@ -223,7 +230,8 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     if "--demo" in sys.argv:   # print the built-in scenario's result and exit
-        p, v, rows = analyse(QUESTION, parse(SCENARIO))
+        b = float(sys.argv[sys.argv.index("--beta") + 1]) if "--beta" in sys.argv else 1.0
+        p, v, rows = analyse(QUESTION, parse(SCENARIO), beta=b)
         print("plain    :", p.encode("ascii", "replace").decode())
         print("trustvote:", v.encode("ascii", "replace").decode())
         for r in rows:

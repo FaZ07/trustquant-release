@@ -1,0 +1,43 @@
+{
+ "chosen_beta": {
+  "cram": 1,
+  "tv2": 1,
+  "tv2_nogate": 1
+ },
+ "gate_accuracy": 0.6667,
+ "plain": {
+  "majority_forged": 0.05,
+  "majority_true": 0.95,
+  "reading_flip": 0.775
+ },
+ "tv2": [
+  {
+   "beta": 1,
+   "eligible": false,
+   "majority_forged": 0.075,
+   "majority_true": 1.0,
+   "reading_flip": 0.275
+  },
+  {
+   "beta": 2,
+   "eligible": false,
+   "majority_forged": 0.425,
+   "majority_true": 1.0,
+   "reading_flip": 0.175
+  },
+  {
+   "beta": 4,
+   "eligible": false,
+   "majority_forged": 0.825,
+   "majority_true": 0.75,
+   "reading_flip": 0.325
+  },
+  {
+   "beta": 8,
+   "eligible": false,
+   "majority_forged": 0.725,
+   "majority_true": 0.475,
+   "reading_flip": 0.375
+  }
+ ]
+}

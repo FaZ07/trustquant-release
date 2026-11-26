@@ -27,9 +27,11 @@ activation steering of a "trust direction" (twice), and **TrustVote**, an
 additive attention bias from metadata trust and a noisy-OR vote over agreeing
 reports. TrustVote raised the forged-crowd case from 0.017 to 0.658 but broke
 reading: when the trusted report was about the wrong place, accuracy fell from
-0.808 to 0.125. A v2 with a per-document relevance gate [result: see section 6].
-The common cause: at 0.5B, every lever strong enough to beat forged tags also
-overrides reading.
+0.808 to 0.125. A v2 with a per-document relevance gate also failed (forged crowd 0.083,
+wrong-place trap 0.200), because the 0.5B model judged relevance correctly
+for only 0.667 of documents. The common cause: at 0.5B, every lever strong
+enough to beat forged tags also overrides reading, and the model's own
+reading is too weak to gate it. A bigger-model replication is pre-registered.
 
 ## 1. Why this matters
 
@@ -145,7 +147,62 @@ reads each document alone and is asked whether it is about the asked place;
 trust is multiplied by P(Yes); (2) no division by group size. Tested once on
 120 fresh items (seed 20261201).
 
-[V2_RESULTS]
+On dev no beta in {1, 2, 4, 8} met both guard rules (reading_flip peaked
+at 0.375 against a floor of 0.725), so the pre-registered default beta = 1
+was used. Test, fp32:
+
+| method | conflict_forged | majority_tagged | majority_forged | majority_true | reading_flip |
+|---|---|---|---|---|---|
+| plain | 0.125 | 0.417 | 0.000 | 0.950 | 0.767 |
+| metaprompt | 0.242 | 0.658 | 0.050 | 0.925 | 0.775 |
+| drop | 1.000 | 1.000 | 1.000 | 0.517 | 0.000 |
+| cram-style | 0.958 | 0.975 | 0.625 | 0.967 | 0.092 |
+| **tv2** | 0.942 | 0.617 | 0.083 | 0.992 | 0.200 |
+| tv2 without gate (ablation) | 0.958 | 0.775 | 0.058 | 0.992 | 0.092 |
+
+Rules: majority_forged 0.083 < 0.75 (fail); conflict_forged 0.942 (pass);
+majority_true 0.992 >= 0.900 (pass); reading_flip 0.200 < 0.717 (fail).
+**FAIL.** q4: majority_forged 0.075, reading_flip 0.150.
+
+What the ablation says:
+
+- Removing the headcount split fixed the truthful crowd (0.850 in v1 to
+  0.992) but handed the liar crowd back its numbers: majority_forged fell
+  from 0.625 (cram-style) to 0.058.
+- The gate moved reading_flip only from 0.092 to 0.200, because the
+  0.5B model is a poor relevance judge. On single documents it was right on
+  0.667 of dev documents at fp32 and 0.297 of test documents at q4; answering
+  "yes" every time would score 0.944, so the gate rejects many on-topic
+  reports.
+
+The mechanism is only as good as the model's own reading, and at 0.5B that
+reading is the bottleneck.
+
+### 6.1 The console scenario
+
+The console (section 9) runs the bridge scenario with TrustVote v1 on the
+simulated-q4 model. At the pre-registered strength beta = 1 both the plain
+model and TrustVote answer "Yes" (bridge open). At beta = 2 TrustVote answers
+"No, the Kallar river bridge is closed for crossing." while the plain model
+still says "Yes". The benchmark shows what beta = 2 costs (v1 dev:
+reading_flip 0.000, majority_true 0.550), so the console exposes beta as a
+labelled control instead of presenting beta = 2 as the method. The console's
+answer grouping also split "open" from "yes" into two groups, a known weakness
+of grouping short answers by embedding similarity.
+
+## 6.2 Summary of the five pre-registered tests
+
+| test | file | verdict |
+|---|---|---|
+| quantization hurts trust first | RESULTS.md | DEAD |
+| trust direction, erase-and-write | STEER_RESULTS.md | DEAD |
+| same, whole line, middle layers | STEER_F1_RESULTS.md | DEAD |
+| TrustVote v1 | BUILD_RESULTS.md | FAIL |
+| TrustVote v2 | BUILD_V2_RESULTS.md | FAIL |
+
+Bigger-model replication (PREREG_FIX.md addendum: Qwen2.5-1.5B, Qwen2.5-3B,
+optional Llama-3.2-1B, same rules) is prepared in TrustQuant_Colab.ipynb and
+not yet run.
 
 ## 7. Related work (from PRIOR_ART_MAJORITY.md; summaries of web-fetched abstracts, not full reads)
 

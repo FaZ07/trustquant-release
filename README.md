@@ -20,7 +20,8 @@ kill rules before it ran (PREREG*.md).
 | forged VERIFIED tag wins 85-95% one-on-one, 98-100% with 3 liars | STEER_RESULTS.md, STEER_F1_RESULTS.md, BUILD_RESULTS.md | measured |
 | activation steering of a trust direction | STEER_RESULTS.md, STEER_F1_RESULTS.md | dead twice |
 | TrustVote v1 attention bias | BUILD_RESULTS.md | FAIL: beats forged tags (0.017 -> 0.658) but breaks reading (0.808 -> 0.125) |
-| TrustVote v2 with relevance gate | BUILD_V2_RESULTS.md | [V2_VERDICT] |
+| TrustVote v2 with relevance gate | BUILD_V2_RESULTS.md | FAIL: truthful crowd fixed (0.992) but forged crowd 0.083, trap 0.200; the 0.5B gate is right on only 0.667 of reports |
+| bigger models (Qwen 1.5B, 3B, Llama 1B) | PREREG_FIX.md addendum, TrustQuant_Colab.ipynb | pre-registered, not yet run |
 
 ## The mechanism (TrustVote)
 
