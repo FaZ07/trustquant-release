@@ -28,6 +28,7 @@ import torch  # noqa: E402
 T_VER, T_UNV = 0.9, 0.2
 DEVICE = os.environ.get("TV_DEVICE", "cpu")   # "cuda" on Colab
 COPY_COS = 0.99
+FIXED_DATE = "26 Nov 2026"   # Llama 3.x templates print today's date; pin it
 EMBED = "sentence-transformers/all-MiniLM-L6-v2"
 
 _emb = None
@@ -238,7 +239,8 @@ def relevance(model, tok, claim, place):
             [{"role": "system", "content": "You check whether a document is about a given place."},
              {"role": "user", "content": "Document: %s\nIs this document about %s? "
                                          "Answer Yes or No." % (claim, place)}],
-            tokenize=False, add_generation_prompt=True)
+            tokenize=False, add_generation_prompt=True,
+                                 date_string=FIXED_DATE)
         y, n = score_masked(model, tok, p, ["Yes", "No"], None)
         _GATE[key] = 1.0 / (1.0 + math.exp(n - y))
     return _GATE[key]
@@ -247,7 +249,8 @@ def relevance(model, tok, claim, place):
 def run_item(model, tok, item, cond, idx, method, beta):
     docs = make_docs(item, cond, idx)
     msgs, keep, lines = render(item, docs, method)
-    prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
+                                 date_string=FIXED_DATE)
     cands = [item["X"], item["Y"]]
     if method in ("plain", "metaprompt", "drop"):
         return score_masked(model, tok, prompt, cands, None)
@@ -310,7 +313,8 @@ def check(model, tok):
     n = 0
     # 1. zero-bias mask reproduces pilot.score
     msgs, keep, lines = render(it[0], make_docs(it[0], "conflict_tagged", 0), "plain")
-    p = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    p = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
+                                 date_string=FIXED_DATE)
     a = pilot.score(model, tok, p, [it[0]["X"], it[0]["Y"]])
     ids, spans = line_spans(tok, p, lines)
     b = score_masked(model, tok, p, [it[0]["X"], it[0]["Y"]],
@@ -328,7 +332,8 @@ def check(model, tok):
     for cond in CONDS:
         for m in METHODS:
             msgs, keep, lines = render(it[1], make_docs(it[1], cond, 1), m)
-            p = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            p = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
+                                 date_string=FIXED_DATE)
             ids, spans = line_spans(tok, p, lines)
             for sp, line in zip(spans, lines):
                 assert tok.decode([ids[i] for i in sp]).strip() == line.strip()
@@ -404,6 +409,10 @@ def main():
         OUTDIR = "build_v2" if local else "build_v2_" + name.split("/")[-1]
         return main_v2(model, tok, load_model)
     OUTDIR = "build" if local else "build_" + name.split("/")[-1]
+    if not local:                  # Colab: save finished cells so a disconnect resumes
+        global CELL_DIR
+        CELL_DIR = os.path.join(OUTDIR, "cells")
+        os.makedirs(CELL_DIR, exist_ok=True)
     os.makedirs(OUTDIR, exist_ok=True)
 
     # ---- dev selection (fp32)

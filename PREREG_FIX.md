@@ -93,3 +93,22 @@ short forward pass per document. The gate asks about a place name; real
 questions need a more general "does this report answer this question" check.
 In reading_flip the off-topic place differs by one vowel, which is the hard
 case for a 0.5B reader; the gate is only as good as that reading.
+
+## Addendum 2026-11-26: replication on bigger models (before any GPU run)
+
+v1 and v2 both failed on 0.5B (v2 fp32 verdict known from its log when this
+was written). The open question is whether a model that reads better can use
+the same mechanisms. Written before any Colab run:
+
+- Models, in this order: Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-3B-Instruct
+  (added now: a real scale step that needs no login), and optionally
+  meta-llama/Llama-3.2-1B-Instruct (cross-family check, gated).
+- Each model runs `trustvote.py` (v1, PREREG_BUILD.md rules) and
+  `trustvote.py --v2` (this file's rules), same seeds, dev selection per
+  model, unchanged code apart from device handling, a pinned chat-template
+  date (Llama templates print today's date; Qwen prompts are byte-identical
+  with or without it) and saved cells for resuming after a disconnect.
+- Verdicts per model are reported as they come out, including failures.
+  "Scale helps" is claimed only if a bigger model PASSes where 0.5B failed.
+- GPU fp32 kernels differ slightly from CPU; accuracies, not log-prob
+  digits, decide.
