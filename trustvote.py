@@ -444,6 +444,9 @@ def main():
     for prec in ("fp32", "q4"):
         if prec == "q4":
             del model
+            import gc; gc.collect()
+            if DEVICE == "cuda":
+                torch.cuda.empty_cache()
             model = load_model()
             quantize_model(model, 4, 32)
         print("[test %s] %d items" % (prec, N_TEST), flush=True)
@@ -512,6 +515,9 @@ def main_v2(model, tok, load_model):
     for prec, methods in (("fp32", METHODS2), ("q4", ["plain", "tv2"])):
         if prec == "q4":
             del model
+            import gc; gc.collect()
+            if DEVICE == "cuda":
+                torch.cuda.empty_cache()
             _GATE.clear()
             model = load_model()
             quantize_model(model, 4, 32)

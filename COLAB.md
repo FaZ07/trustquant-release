@@ -1,5 +1,9 @@
 # Replicating TrustVote on bigger models (Google Colab)
 
+**Easiest path:** open `TrustQuant_Colab.ipynb` in Colab (File -> Upload notebook),
+pick a T4 GPU, run the cells top to bottom, upload `trustquant_colab.zip` when asked.
+Both are built by `python make_colab.py`. The manual cells below do the same.
+
 The laptop (8 GB RAM, CPU) can only run Qwen2.5-0.5B. These cells run the
 same pre-registered test (PREREG_BUILD.md, same seeds, same rules) on a free
 Colab T4 GPU. Each model takes roughly 1-2 hours.

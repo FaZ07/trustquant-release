@@ -2,3 +2,4 @@ __pycache__/
 runs_smoke/
 *.log
 build_v2/cells/
+trustquant_colab.zip
