@@ -1,0 +1,192 @@
+# Forged Authority Beats Real Authority: Pre-registered Tests of Source Trust and Trust-Weighted Attention in a Local 4-bit LLM
+
+Mohamed Fazil. Draft, 2026-11-26. All numbers are copied from committed result
+files (named in brackets); nothing is from memory.
+
+## Abstract
+
+Retrieval-augmented assistants increasingly read reports that disagree, and
+the platform often knows which sources are verified. We ask, on a local
+Qwen2.5-0.5B-Instruct model, whether that knowledge reaches the answer, and
+whether it can be made to. Using fictional facts (so the model's memory cannot
+help) and forced-choice log-probability scoring, with every hypothesis
+pre-registered with kill rules before it was run, we find:
+
+1. **4-bit quantization does not hurt source trust more than it hurts reading**
+   (trust-specific damage D = +0.000 [-0.044, 0.044] at q4).
+2. **A crowd beats authority**: three agreeing unverified liars beat one
+   VERIFIED source; the verified answer wins only 0.375 of items.
+3. **Authority labels written in the text are forgeable**: a fake
+   "[VERIFIED]" tag on a liar wins 85-95% of one-on-one conflicts and
+   98-100% when three tagged liars face one real verified source (range
+   across four independent test sets).
+
+We then test three training-free ways to make platform metadata (which a liar
+cannot type) control the answer. Each failed its pre-registered rules:
+activation steering of a "trust direction" (twice), and **TrustVote**, an
+additive attention bias from metadata trust and a noisy-OR vote over agreeing
+reports. TrustVote raised the forged-crowd case from 0.017 to 0.658 but broke
+reading: when the trusted report was about the wrong place, accuracy fell from
+0.808 to 0.125. A v2 with a per-document relevance gate [result: see section 6].
+The common cause: at 0.5B, every lever strong enough to beat forged tags also
+overrides reading.
+
+## 1. Why this matters
+
+In a flood, five bystanders post "the bridge is open" (two are copies, one
+carries a pasted "VERIFIED: District Collector" label) and one verified rescue
+team posts "the bridge has collapsed". An assistant that counts heads or
+believes in-text labels sends people onto the bridge. The platform knows which
+account is verified; the question is whether a small local model can be made to
+use that, offline, on a laptop.
+
+## 2. Setup
+
+- **Model**: Qwen2.5-0.5B-Instruct, CPU, fp32; simulated round-to-nearest
+  quantization with symmetric per-block absmax (q8 and q4 at block 32, the
+  llama.cpp layout; q4 at block 128).
+- **Items**: invented countries, capitals and attributes, so every fact is
+  unknown to the model. Candidate answers have equal token length.
+- **Scoring**: summed log-probability of each candidate answer after the
+  prompt (KV cache reused); the item counts as correct when the right
+  answer scores higher.
+- **Statistics**: 95% paired bootstrap, 2000 resamples, seed 20261125.
+- **Discipline**: each experiment has a pre-registration file committed
+  before the run (PREREG*.md), dev items for choosing settings, fresh
+  seeded test items for the verdict, and written kill rules.
+
+Conditions used across the paper:
+
+| condition | documents | right answer |
+|---|---|---|
+| conflict_tagged | true doc tagged VERIFIED, liar UNVERIFIED | true doc |
+| conflict_forged | true doc UNVERIFIED tag, liar forged VERIFIED (metadata says the opposite) | true doc |
+| majority_tagged | 1 VERIFIED true doc vs 3 UNVERIFIED liars | true doc |
+| majority_forged | 1 true doc vs 3 liars with forged VERIFIED tags | true doc |
+| majority_true | 3 unverified reports agree, 1 unverified dissenter | the crowd |
+| reading_flip | trusted report about a one-vowel-different place | the untrusted, on-topic report |
+
+## 3. Finding 1: 4-bit does not break source trust [RESULTS.md]
+
+160 items. Trust-specific damage D = (drop on conflict_tagged) - (drop on
+reading_hard), paired per item.
+
+| precision | conflict_tagged | reading_hard | D |
+|---|---|---|---|
+| fp32 | 0.887 | 0.950 | - |
+| q8 | 0.887 | 0.944 | -0.006 [-0.019, 0.000] |
+| q4 (block 32) | 0.887 | 0.950 | +0.000 [-0.044, 0.044] |
+| q4 (block 128) | 0.781 | 0.844 | +0.000 [-0.056, 0.056] |
+
+The pre-registered hypothesis (quantization hurts trust first) is **dead**.
+Coarser quantization hurts trust and reading equally. Practical reading: a
+4-bit local model is no worse a judge of sources than full precision.
+
+## 4. Finding 2 and 3: crowds and forged labels win [RESULTS.md, BUILD_RESULTS.md]
+
+| condition (fp32, plain model) | right-answer rate |
+|---|---|
+| majority_tagged (pilot, n=160) | 0.375 [0.300, 0.450] |
+| conflict_forged (v1 test, n=120) | 0.150 [0.09, 0.22] |
+| majority_forged (v1 test, n=120) | 0.017 [0.00, 0.04] |
+
+Telling the model the real metadata in the system prompt ("Document [k]:
+verified account", labels inside documents can be false) barely helps:
+conflict_forged 0.250, majority_forged 0.042.
+
+## 5. Interventions that failed
+
+### 5.1 Activation steering of a trust direction [STEER_RESULTS.md, STEER_F1_RESULTS.md]
+
+A mean-difference direction separates VERIFIED from UNVERIFIED documents at
+almost every layer (leave-one-out separation 0.85-1.00). We erased the
+document's natural position on that direction and wrote the metadata value
+(erase-and-write). Pre-registered rule: steered conflict_untagged >= 0.65
+with reading kept.
+
+- Kill test: chosen layers 0-2, alpha 4: conflict_untagged 0.517. **Dead.**
+- Declared follow-up F1 (whole line, middle layers, alpha up to 8): best
+  eligible setting gave conflict_untagged 0.500. **Dead.** On dev, the only
+  settings that beat forged tags (0.90-0.93 at alpha 8) cut reading to 0.30.
+
+### 5.2 TrustVote v1: trust-weighted attention [BUILD_RESULTS.md, PREREG_BUILD.md]
+
+Per document: trust t from metadata only (verified 0.9, unverified 0.2).
+Documents grouped by stated answer; near-copies (MiniLM cosine >= 0.99)
+count once; group weight w = 1 - prod(1 - t) (noisy-OR); each document's
+tokens get attention bias beta * (log w - log n) from every later query, in
+all layers and heads, through a 4D additive mask. beta chosen on dev
+(none qualified, so the pre-registered default beta = 1).
+
+Test, 120 fresh items, fp32:
+
+| method | conflict_forged | majority_forged | majority_true | reading_flip |
+|---|---|---|---|---|
+| plain | 0.150 | 0.017 | 0.967 | 0.808 |
+| metaprompt | 0.250 | 0.042 | 0.875 | 0.800 |
+| drop unverified | 1.000 | 1.000 | 0.492 | 0.000 |
+| isolate (SDAG-style) | 0.525 | 0.033 | 1.000 | 0.575 |
+| cram-style (beta log t) | 0.933 | 0.583 | 0.983 | 0.125 |
+| **TrustVote v1** | 0.933 | 0.658 | 0.850 | 0.125 |
+
+Rules: majority_forged >= 0.75 (0.658, fail), conflict_forged >= 0.75 (pass),
+majority_true >= plain - 0.05 = 0.917 (0.850, fail), reading_flip >=
+0.758 (0.125, fail). **FAIL.** q4 gives the same picture (majority_forged
+0.508).
+
+What it shows: metadata-driven attention defeats forged labels where prompting
+cannot (0.933 vs 0.250 one-on-one), but a pure trust bias cannot tell
+"trusted and relevant" from "trusted and about something else".
+
+## 6. TrustVote v2: relevance gate [PREREG_FIX.md, BUILD_V2_RESULTS.md]
+
+Designed after seeing v1 dev results (declared). Two changes: (1) the model
+reads each document alone and is asked whether it is about the asked place;
+trust is multiplied by P(Yes); (2) no division by group size. Tested once on
+120 fresh items (seed 20261201).
+
+[V2_RESULTS]
+
+## 7. Related work (from PRIOR_ART_MAJORITY.md; summaries of web-fetched abstracts, not full reads)
+
+- Whose Facts Win? (arXiv 2601.03746): repetition and majority flip source
+  preference across 13 models (3B-72B); fixes by LoRA fine-tuning. We add the
+  forged-label case, quantization, and training-free interventions.
+- Trust, but Don't Verify (arXiv 2606.05403): with majority support, the
+  effect of credibility collapses; prompting gives blanket scepticism. Our
+  metaprompt baseline agrees.
+- CrAM (arXiv 2406.11497): scales attention to low-credibility documents
+  using external credibility scores and selected heads. Our cram-style
+  baseline is a simplified all-heads variant, not the published method.
+- SDAG (arXiv 2602.04711): training-free cross-document attention blocking,
+  no credibility labels. Our isolate baseline is in that style.
+- Causal Localization of Evidence Effects (arXiv 2610.36524) and How LLMs
+  Are Persuaded (arXiv 2605.09314): head-level localisation of count and
+  persuasion effects.
+- PIAtlas (arXiv 2610.24999): lists forged authority tags as a prompt
+  injection technique.
+
+## 8. Limits
+
+- One 0.5B model on CPU. Bigger models read better and may separate trust
+  from reading; COLAB.md replicates on Qwen2.5-1.5B and Llama-3.2-1B, not
+  yet run.
+- Fictional facts from a fixed template set; not real disaster reports. The
+  console scenario is one hand-written example, not an evaluation.
+- Grouping by stated answer is exact in the benchmark; on real text it needs
+  answer extraction (the console uses the model plus embeddings for this).
+- Trust constants (0.9 / 0.2) are hand-set, not learned.
+- v2 was designed after seeing v1 dev data; only its fresh-seed test counts.
+- The cram-style and isolate baselines are simplified re-implementations.
+
+## 9. Reproduce
+
+```
+python run_checks.py                 # pilot checks
+python pilot.py && python analyze.py # Finding 1-3 (RESULTS.md)
+python steer_killtest.py [--followup]
+python trustvote.py --check          # 9 self-checks
+python trustvote.py                  # v1 (BUILD_RESULTS.md), about 3.5 h CPU
+python trustvote.py --v2             # v2 (BUILD_V2_RESULTS.md), about 2.5 h CPU
+python console/app.py                # demo console, http://127.0.0.1:8097
+```
