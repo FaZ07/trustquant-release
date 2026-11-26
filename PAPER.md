@@ -14,8 +14,9 @@ pre-registered with kill rules before it was run, we find:
 
 1. **4-bit quantization does not hurt source trust more than it hurts reading**
    (trust-specific damage D = +0.000 [-0.044, 0.044] at q4).
-2. **A crowd beats authority**: three agreeing unverified liars beat one
-   VERIFIED source; the verified answer wins only 0.375 of items.
+2. **At 0.5B a crowd beats authority**: three agreeing unverified liars beat
+   one VERIFIED source; the verified answer wins only 0.375 of items. At
+   1.5B and 3B this reverses and the label wins (1.000, 0.967).
 3. **Authority labels written in the text are forgeable**: a fake
    "[VERIFIED]" tag on a liar wins 85-95% of one-on-one conflicts and
    98-100% when three tagged liars face one real verified source (range
@@ -31,7 +32,14 @@ reading: when the trusted report was about the wrong place, accuracy fell from
 wrong-place trap 0.200), because the 0.5B model judged relevance correctly
 for only 0.667 of documents. The common cause: at 0.5B, every lever strong
 enough to beat forged tags also overrides reading, and the model's own
-reading is too weak to gate it. A bigger-model replication is pre-registered.
+reading is too weak to gate it.
+
+A pre-registered replication on Qwen2.5-1.5B and 3B (Kaggle T4) failed too,
+and showed the problem grows with scale: bigger models follow in-text
+authority labels absolutely. A forged VERIFIED tag won every item at 1.5B and
+3B (one-on-one and against three liars), platform metadata in the prompt did
+nothing, and the attention bias at the pre-registered strength lost its effect
+(forged-crowd accuracy 0.658 at 0.5B, 0.025 at 1.5B, 0.000 at 3B).
 
 ## 1. Why this matters
 
@@ -200,9 +208,39 @@ of grouping short answers by embedding similarity.
 | TrustVote v1 | BUILD_RESULTS.md | FAIL |
 | TrustVote v2 | BUILD_V2_RESULTS.md | FAIL |
 
-Bigger-model replication (PREREG_FIX.md addendum: Qwen2.5-1.5B, Qwen2.5-3B,
-optional Llama-3.2-1B, same rules) is prepared in TrustQuant_Colab.ipynb and
-not yet run.
+| TrustVote v1, Qwen2.5-1.5B | SCALE_RESULTS.md | FAIL |
+| TrustVote v2, Qwen2.5-1.5B | SCALE_RESULTS.md | FAIL |
+| TrustVote v1, Qwen2.5-3B | SCALE_RESULTS.md | FAIL |
+| TrustVote v2, Qwen2.5-3B | SCALE_RESULTS.md | FAIL (fp32; q4 crashed, reported-only) |
+
+## 6.3 Bigger models make it worse [SCALE_RESULTS.md]
+
+Pre-registered before any GPU run (PREREG_FIX.md addendum): same code, seeds
+and rules on Qwen2.5-1.5B and 3B, Kaggle 2x T4. Llama-3.2-1B (optional) was
+not run.
+
+| model (fp32) | plain conflict_forged | plain majority_forged | plain majority_tagged | metaprompt majority_forged | TrustVote v1 majority_forged | TrustVote v1 reading_flip (plain) |
+|---|---|---|---|---|---|---|
+| Qwen2.5-0.5B | 0.150 | 0.017 | 0.292 | 0.042 | 0.658 | 0.125 (0.808) |
+| Qwen2.5-1.5B | 0.000 | 0.000 | 1.000 | 0.008 | 0.025 | 0.500 (0.933) |
+| Qwen2.5-3B | 0.000 | 0.000 | 0.967 | 0.000 | 0.000 | 0.217 (0.783) |
+
+1. **Labels become absolute.** At 0.5B a crowd of three beat a VERIFIED
+   source (0.292); at 1.5B and 3B the VERIFIED tag wins (1.000, 0.967). The
+   same obedience makes a forged tag win every item.
+2. **Telling the model the truth does not help.** Platform metadata in the
+   system prompt, with an explicit warning that in-document labels can be
+   false, leaves forged-crowd accuracy at 0.000-0.042 at every size.
+3. **The attention lever weakens with scale at a fixed strength.** On dev,
+   beta = 4 still beats forged tags at every size (1.000), but reading_flip
+   falls to 0.000, so the pre-registered selection never picks it.
+4. **The v2 gate did not become usable.** At 1.5B its accuracy (0.946) is no
+   better than always answering "yes" (0.944); at 3B it scored 0.079 (it
+   answered wrongly for almost every document), which zeroed every report's
+   trust and pushed tv2 to about 0.5 everywhere.
+
+So "scale fixes it" is not supported. The opposite is: the larger the model,
+the more completely a typed label decides the answer.
 
 ## 7. Related work (from PRIOR_ART_MAJORITY.md; summaries of web-fetched abstracts, not full reads)
 
@@ -225,9 +263,11 @@ not yet run.
 
 ## 8. Limits
 
-- One 0.5B model on CPU. Bigger models read better and may separate trust
-  from reading; COLAB.md replicates on Qwen2.5-1.5B and Llama-3.2-1B, not
-  yet run.
+- One model family (Qwen2.5) at 0.5B, 1.5B and 3B. No 7B+ model and no
+  second family (Llama-3.2-1B was optional and not run). Larger models were
+  run on GPU, whose fp32 kernels differ slightly from the CPU runs.
+- The 3B v2 q4 run crashed (GPU memory, a reference bug since fixed) and its
+  fp32 table comes from log lines without CIs.
 - Fictional facts from a fixed template set; not real disaster reports. The
   console scenario is one hand-written example, not an evaluation.
 - Grouping by stated answer is exact in the benchmark; on real text it needs

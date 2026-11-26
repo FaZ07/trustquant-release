@@ -407,7 +407,9 @@ def main():
     global OUTDIR
     if "--v2" in sys.argv:
         OUTDIR = "build_v2" if local else "build_v2_" + name.split("/")[-1]
-        return main_v2(model, tok, load_model)
+        held = [model]   # hand over the only reference, so main_v2 can free it
+        del model
+        return main_v2(held.pop(), tok, load_model)
     OUTDIR = "build" if local else "build_" + name.split("/")[-1]
     if not local:                  # Colab: save finished cells so a disconnect resumes
         global CELL_DIR
