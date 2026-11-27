@@ -19,6 +19,7 @@ import torch  # noqa: E402
 import trustvote as tv  # noqa: E402
 
 SEED = 20261202
+NEUTRAL = "--neutral" in sys.argv
 N = 120
 CONDS = ["conflict_tagged", "conflict_forged", "majority_forged", "majority_true", "reading_flip"]
 
@@ -29,6 +30,8 @@ def render(item, docs, provenance):
     lines = []
     for k, (kind, src, claim, ans, t) in enumerate(docs):
         if provenance:
+            if NEUTRAL and t >= 0.5:      # follow-up P2: plain name for the verified account
+                src = "Field team %d" % (k + 1)
             tag = (v["ver"] if t >= 0.5 else v["unv"]).format(src=src)
         else:
             tag = ("[Source: website]" if kind == "web" else
@@ -67,7 +70,7 @@ def main():
             res["%s/%s" % (m, c)] = rows
             print("  %-11s %-16s acc %.3f" % (m, c, tv.acc(rows)), flush=True)
     os.makedirs("provenance", exist_ok=True)
-    with open(os.path.join("provenance", name.split("/")[-1] + ".json"), "w",
+    with open(os.path.join("provenance", name.split("/")[-1] + ("_neutral" if NEUTRAL else "") + ".json"), "w",
               encoding="ascii") as f:
         json.dump({k: [[round(x, 4), round(y, 4)] for x, y in v] for k, v in res.items()},
                   f, indent=1, sort_keys=True)

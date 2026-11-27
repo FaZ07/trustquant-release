@@ -23,7 +23,7 @@ def code(s):
 
 
 def run(model):
-    return code("%%cd /kaggle/working/tq\n!TV_DEVICE=cuda python fix_probe.py --model %s 2>&1 | "
+    return code("%%cd /kaggle/working/tq\n!TV_DEVICE=cuda python fix_probe.py --neutral --model %s 2>&1 | "
                 "grep --line-buffered -v -iE \"warn|deprecat|Loading weights\"" % model)
 
 
@@ -43,7 +43,7 @@ NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
                    "kernelspec": {"name": "python3", "display_name": "Python 3"}}}
 
 if __name__ == "__main__":
-    with open("Provenance_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
+    with open("Provenance_P2_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
         json.dump(NB, f, indent=1, sort_keys=True)
         f.write("\n")
     print("wrote Provenance_Kaggle.ipynb")
