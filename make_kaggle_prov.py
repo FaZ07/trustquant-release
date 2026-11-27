@@ -33,6 +33,7 @@ CELLS = [
          "zipfile.ZipFile(io.BytesIO(base64.b64decode('%s'))).extractall('/kaggle/working/tq')\n"
          "print(sorted(os.listdir('/kaggle/working/tq')))" % code_b64()),
     code("!pip -q install transformers==5.6.2 sentence-transformers"),
+    run("Qwen/Qwen2.5-0.5B-Instruct"),
     run("Qwen/Qwen2.5-1.5B-Instruct"),
     run("Qwen/Qwen2.5-3B-Instruct"),
 ]
