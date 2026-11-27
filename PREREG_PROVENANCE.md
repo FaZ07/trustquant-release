@@ -57,3 +57,15 @@ Verdict:
   passes.
 - Fictional items.
 - One model family.
+
+## Follow-up P2 (declared 2026-11-28 after the run, before re-running)
+
+Confound found (PROVENANCE_RESULTS.md): the true source's display name came
+from the UNRELIABLE list ("Spam blog", ...). Fair version:
+
+- Liars keep their impressive self-chosen names; that is realistic.
+- The truthful platform-verified account gets a **plain neutral name**
+  ("Field team 1/2/3").
+
+Only the provenance arm changes. Same seed 20261202, same n, same models
+(1.5B, 3B on Kaggle; 0.5B reported), same rule. Run once.
