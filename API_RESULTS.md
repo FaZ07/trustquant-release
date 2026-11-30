@@ -21,8 +21,8 @@ calls.
 - **Fix PASSES** the bar: 1.000 / 1.000, and truthful crowd 0.908 against plain
   0.917 (-0.009, within the -0.05 allowance).
 - **Reading cost is large.** reading_flip falls from 0.967 to 0.633 (-0.33).
-  That is the same cost seen in Qwen (1.5B: 0.425 -> 0.275; 3B: 0.033 -> 0.025,
-  already near floor), and here it is larger in absolute terms.
+  The same cost appears in Qwen with platform tags (P2: 1.5B 0.925 -> 0.275, 3B
+  0.800 -> 0.025; PROVENANCE_RESULTS.md).
 
 ## gemini-3.1-flash-lite (Google, closed, via Gemini API), partial 405/600
 
