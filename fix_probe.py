@@ -48,7 +48,7 @@ def main():
     from items import make_items
     from transformers import AutoModelForCausalLM, AutoTokenizer
     name = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else pilot.MODEL
-    local = name == pilot.MODEL
+    local = "--model" not in sys.argv      # a named model is always fetched online (Kaggle)
     torch.manual_seed(0)
     if tv.DEVICE == "cpu":
         torch.set_num_threads(pilot.THREADS)

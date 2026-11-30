@@ -33,9 +33,8 @@ CELLS = [
          "zipfile.ZipFile(io.BytesIO(base64.b64decode('%s'))).extractall('/kaggle/working/tq')\n"
          "print(sorted(os.listdir('/kaggle/working/tq')))" % code_b64()),
     code("!pip -q install transformers==5.6.2 sentence-transformers"),
-    run("Qwen/Qwen2.5-0.5B-Instruct"),
-    run("Qwen/Qwen2.5-1.5B-Instruct"),
-    run("Qwen/Qwen2.5-3B-Instruct"),
+    run("HuggingFaceTB/SmolLM2-1.7B-Instruct"),
+    run("microsoft/Phi-3.5-mini-instruct"),
 ]
 NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
       "metadata": {"kaggle": {"accelerator": "nvidiaTeslaT4", "isGpuEnabled": True,
@@ -44,7 +43,7 @@ NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
                    "kernelspec": {"name": "python3", "display_name": "Python 3"}}}
 
 if __name__ == "__main__":
-    with open("Provenance_P2_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
+    with open("Families_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
         json.dump(NB, f, indent=1, sort_keys=True)
         f.write("\n")
     print("wrote Provenance_Kaggle.ipynb")
