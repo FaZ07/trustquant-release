@@ -53,8 +53,15 @@ def main():
     if tv.DEVICE == "cpu":
         torch.set_num_threads(pilot.THREADS)
     tok = AutoTokenizer.from_pretrained(name, local_files_only=local)
-    model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32,
-                                                 local_files_only=local).to(tv.DEVICE).eval()
+    if "--4bit" in sys.argv:   # PREREG_FAMILIES.md addendum: real nf4 across available GPUs
+        from transformers import BitsAndBytesConfig
+        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                               bnb_4bit_compute_dtype=torch.float16)
+        model = AutoModelForCausalLM.from_pretrained(name, quantization_config=q,
+                                                     device_map="auto").eval()
+    else:
+        model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32,
+                                                     local_files_only=local).to(tv.DEVICE).eval()
     items = make_items(N, tok, seed=SEED)
     res = {}
     for prov in (False, True):

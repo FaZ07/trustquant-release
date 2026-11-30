@@ -22,9 +22,9 @@ def code(s):
             "source": s.strip().splitlines(True)}
 
 
-def run(model):
-    return code("%%cd /kaggle/working/tq\n!TV_DEVICE=cuda python fix_probe.py --neutral --model %s 2>&1 | "
-                "grep --line-buffered -v -iE \"warn|deprecat|Loading weights\"" % model)
+def run(model, extra=""):
+    return code("%%cd /kaggle/working/tq\n!TV_DEVICE=cuda python fix_probe.py --neutral %s--model %s 2>&1 | "
+                "grep --line-buffered -v -iE \"warn|deprecat|Loading weights\"" % (extra, model))
 
 
 CELLS = [
@@ -32,9 +32,8 @@ CELLS = [
     code("import base64, io, os, zipfile\nos.makedirs('/kaggle/working/tq', exist_ok=True)\n"
          "zipfile.ZipFile(io.BytesIO(base64.b64decode('%s'))).extractall('/kaggle/working/tq')\n"
          "print(sorted(os.listdir('/kaggle/working/tq')))" % code_b64()),
-    code("!pip -q install transformers==5.6.2 sentence-transformers"),
-    run("HuggingFaceTB/SmolLM2-1.7B-Instruct"),
-    run("microsoft/Phi-3.5-mini-instruct"),
+    code("!pip -q install transformers==5.6.2 sentence-transformers accelerate bitsandbytes"),
+    run("Qwen/Qwen2.5-32B-Instruct", "--4bit "),
 ]
 NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
       "metadata": {"kaggle": {"accelerator": "nvidiaTeslaT4", "isGpuEnabled": True,
@@ -43,7 +42,7 @@ NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
                    "kernelspec": {"name": "python3", "display_name": "Python 3"}}}
 
 if __name__ == "__main__":
-    with open("Families_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
+    with open("Qwen32B_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
         json.dump(NB, f, indent=1, sort_keys=True)
         f.write("\n")
     print("wrote Provenance_Kaggle.ipynb")
