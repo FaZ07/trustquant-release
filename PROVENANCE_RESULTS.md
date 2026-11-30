@@ -33,3 +33,33 @@ PREREG_PROVENANCE.md.
 
 **Cost, as predicted:** the platform-verified report about the wrong place is
 obeyed (reading_flip 0.93 -> 0.43 at 1.5B, 0.80 -> 0.03 at 3B).
+
+## Follow-up P2: fair names (verified account named "Field team k")
+
+Same Kaggle batch, seed 20261202, n=120.
+
+| condition | 1.5B plain | 1.5B provenance [95% CI] | 3B plain | 3B provenance [95% CI] |
+|---|---|---|---|---|
+| conflict_tagged | 1.000 | 1.000 [1.00, 1.00] | 1.000 | 1.000 [1.00, 1.00] |
+| conflict_forged | 0.008 | **0.983** [0.96, 1.00] | 0.008 | **1.000** [1.00, 1.00] |
+| majority_forged | 0.000 | **0.658** [0.57, 0.74] | 0.008 | **0.825** [0.76, 0.89] |
+| majority_true | 0.900 | 0.900 [0.85, 0.95] | 0.633 | 0.633 [0.55, 0.72] |
+| reading_flip | 0.925 | 0.275 [0.20, 0.37] | 0.800 | 0.025 [0.00, 0.06] |
+
+**Verdict under the rule: FAILS at both sizes** (majority_forged < 0.90).
+
+What it shows:
+
+- **The fix works for one liar:** forged one-on-one goes from 0.008 to 0.98 / 1.00.
+- **Against three liars with impressive names it is a large but incomplete
+  recovery:** 0.000 -> 0.658 (1.5B), 0.008 -> 0.825 (3B). It is stronger at the
+  larger size.
+- **The cost is severe and grows with size:** a platform-verified report about the
+  wrong place is obeyed (reading_flip 0.925 -> 0.275, 0.800 -> 0.025).
+- **The 0.5B run crashed:** fix_probe.py treats the 0.5B name as "local" and
+  forced offline mode on Kaggle. It was reported-only, so no verdict depends on it.
+
+Combined with the first run: names and tags both carry authority. Rendering the
+tag from the platform restores much of the forged-crowd case only when display
+names are not impressive, and in every case it makes the model obey the platform
+label even when that label points at the wrong document.
