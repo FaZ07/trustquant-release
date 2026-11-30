@@ -1,7 +1,12 @@
-"""Build Provenance_Kaggle.ipynb: fix_probe.py on Qwen2.5 1.5B and 3B (T4)."""
+"""Build Kaggle notebooks for fix_probe.py.
+
+    python make_kaggle_prov.py        # Qwen32B_Kaggle.ipynb (4-bit, PREREG_FAMILIES addendum)
+    python make_kaggle_prov.py phi    # Phi_Kaggle.ipynb (fp32 split over 2 T4, OOM re-run)
+"""
 import base64
 import io
 import json
+import sys
 import zipfile
 
 FILES = ["trustvote.py", "pilot.py", "items.py", "quant.py", "fix_probe.py"]
@@ -33,8 +38,10 @@ CELLS = [
          "zipfile.ZipFile(io.BytesIO(base64.b64decode('%s'))).extractall('/kaggle/working/tq')\n"
          "print(sorted(os.listdir('/kaggle/working/tq')))" % code_b64()),
     code("!pip -q install transformers==5.6.2 sentence-transformers accelerate bitsandbytes"),
-    run("Qwen/Qwen2.5-32B-Instruct", "--4bit "),
 ]
+PHI = "phi" in sys.argv
+CELLS.append(run("microsoft/Phi-3.5-mini-instruct", "--split ") if PHI
+             else run("Qwen/Qwen2.5-32B-Instruct", "--4bit "))
 NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
       "metadata": {"kaggle": {"accelerator": "nvidiaTeslaT4", "isGpuEnabled": True,
                               "isInternetEnabled": True, "language": "python",
@@ -42,7 +49,8 @@ NB = {"nbformat": 4, "nbformat_minor": 5, "cells": CELLS,
                    "kernelspec": {"name": "python3", "display_name": "Python 3"}}}
 
 if __name__ == "__main__":
-    with open("Qwen32B_Kaggle.ipynb", "w", encoding="utf-8", newline="\n") as f:
+    out = "Phi_Kaggle.ipynb" if PHI else "Qwen32B_Kaggle.ipynb"
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(NB, f, indent=1, sort_keys=True)
         f.write("\n")
-    print("wrote Provenance_Kaggle.ipynb")
+    print("wrote " + out)

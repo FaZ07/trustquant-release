@@ -59,6 +59,9 @@ def main():
                                bnb_4bit_compute_dtype=torch.float16)
         model = AutoModelForCausalLM.from_pretrained(name, quantization_config=q,
                                                      device_map="auto").eval()
+    elif "--split" in sys.argv:  # same fp32 weights, layers spread over both GPUs (placement only)
+        model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32,
+                                                     device_map="auto").eval()
     else:
         model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32,
                                                      local_files_only=local).to(tv.DEVICE).eval()

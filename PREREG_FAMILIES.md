@@ -50,3 +50,11 @@ only if the author accepts.
   <= 0.10) and fix bar (>= 0.90 / 0.90, truthful crowd >= plain - 0.05).
 - Scaling claim: "obedience grows with size" is supported up to 32B only if plain
   majority_forged at 32B <= the 3B value (0.008).
+
+## Run note 2026-12-01: Phi-3.5 out of memory, re-run declared
+
+The families run (Kaggle, 512 s) finished SmolLM2. Phi-3.5-mini then hit CUDA
+out-of-memory while loading: fp32 3.8B (~15 GB) does not fit on one 15 GB T4.
+No Phi answer was scored. Re-run with `--split`: the same fp32 weights, layers
+spread over both T4s by device_map="auto". This changes placement only, not
+precision, items, prompts or rules.
