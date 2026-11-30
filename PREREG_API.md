@@ -59,3 +59,15 @@ and the fix is noted here.
   Qwen numbers are by verdict, not decimal.
 - n = 60, so CIs are wider.
 - Hosted models can change behind the same name; run dates are recorded.
+
+## Probe-stage changes (2026-11-30, before any scored run)
+
+- gemini-2.5-flash: "no longer available to new users" (404). Google suggests
+  gemini-3.8-flash.
+- gemini-3.8-flash, gemini-flash-latest, gemma-4-31b-it, gemma-4-26b-a4b-it:
+  503 "high demand" on the free tier at probe time; retried later. They are run
+  under these same rules if they become available. Nothing about them is
+  decided from data.
+- gemini-3.1-flash-lite answers, so it is added as the closed Google model for
+  now.
+- gpt-oss-20b probe: 5/5 parsed, 0 ties. Full run proceeds.
