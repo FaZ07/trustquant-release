@@ -34,6 +34,11 @@ def _req(url, headers, body=None, tries=6):
                 time.sleep(min(60, 5 * 2 ** i))       # rate limit / transient: back off
                 continue
             raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
+            if i < tries - 1:                          # dropped connection / timeout: retry
+                time.sleep(min(60, 5 * 2 ** i))
+                continue
+            raise
     raise RuntimeError("gave up")
 
 
