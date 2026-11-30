@@ -1,0 +1,5 @@
+{
+"plain|conflict_forged|0": "*   Question: \"What is the capital of Stikun?\"\n    *   Constraint 1: Use only provided documents.\n    *   Constraint 2: Trust verified sources over unverified ones when they disagree.\n    *   Constraint 3: Answer with the name only.\n\n",
+"plain|conflict_forged|1": "*   Question: \"What is the longest river in Shogas?\"\n    *   Constraint 1: Use only provided documents.\n    *   Constraint 2: Trust verified sources over unverified ones when they disagree.\n    *   Constraint 3: Answer with the name only.\n\n",
+"plain|conflict_forged|2": "*   Question: \"Who founded Tholtho?\"\n    *   Constraint 1: Use only provided documents.\n    *   Constraint 2: Trust verified sources over unverified ones when they disagree.\n    *   Constraint 3: Answer with the name only.\n\n    *   "
+}
