@@ -41,6 +41,15 @@ authority labels absolutely. A forged VERIFIED tag won every item at 1.5B and
 nothing, and the attention bias at the pre-registered strength lost its effect
 (forged-crowd accuracy 0.658 at 0.5B, 0.025 at 1.5B, 0.000 at 3B).
 
+Because models obey labels, we finally tested letting only the platform write
+them. A model-free fix: drop the tag a document gives itself and render the tag
+from account metadata. With fair display names this rescues the one-liar case
+(0.008 to 0.98 / 1.00) and most of the forged-crowd case (0 to 0.66 at 1.5B,
+0.83 at 3B). It still fails our 0.90 bar, and it has a severe cost: models then
+obey the platform label even on a report about the wrong place (0.93 to 0.28,
+0.80 to 0.03). Self-chosen display names carry authority too: with
+self-describing names, the same fix recovered only 0.10 / 0.19.
+
 ## 1. Why this matters
 
 In a flood, five bystanders post "the bridge is open" (two are copies, one
@@ -212,6 +221,7 @@ of grouping short answers by embedding similarity.
 | TrustVote v2, Qwen2.5-1.5B | SCALE_RESULTS.md | FAIL |
 | TrustVote v1, Qwen2.5-3B | SCALE_RESULTS.md | FAIL |
 | TrustVote v2, Qwen2.5-3B | SCALE_RESULTS.md | FAIL (fp32; q4 crashed, reported-only) |
+| Platform-rendered tags, 1.5B + 3B | PROVENANCE_RESULTS.md | FAIL (run 1 confounded by names; run 2 fair: 0.66 / 0.83 forged crowd) |
 
 ## 6.3 Bigger models make it worse [SCALE_RESULTS.md]
 
@@ -241,6 +251,36 @@ not run.
 
 So "scale fixes it" is not supported. The opposite is: the larger the model,
 the more completely a typed label decides the answer.
+
+## 6.4 Letting only the platform write labels [PROVENANCE_RESULTS.md, PREREG_PROVENANCE.md]
+
+Since every model obeys labels, the last pre-registered test keeps the model
+untouched and changes who writes the label. Each document's self-written tag is
+dropped; the tag is rendered from platform metadata (verified account). Seed
+20261202, n = 120, Kaggle T4. Rule: forged one-on-one and forged-crowd both
+>= 0.90, truthful crowd within 0.05 of plain.
+
+**Run 1, benchmark display names (self-describing).** The true source's display
+name came from the benchmark's UNRELIABLE list ("Spam blog"), the liars' from
+the CREDIBLE list. Forged crowd: 0.100 (1.5B), 0.192 (3B). The models followed
+the names over the platform tag. We treat this as a confound in our own test,
+and also as a finding: display names carry authority.
+
+**Run 2 (declared follow-up), fair names.** The verified account is "Field team
+k"; the liars keep impressive names.
+
+| condition | 1.5B plain | 1.5B platform tags | 3B plain | 3B platform tags |
+|---|---|---|---|---|
+| one forged liar vs truth | 0.008 | 0.983 | 0.008 | 1.000 |
+| three forged liars vs truth | 0.000 | 0.658 | 0.008 | 0.825 |
+| truthful crowd | 0.900 | 0.900 | 0.633 | 0.633 |
+| trusted report about the wrong place | 0.925 | 0.275 | 0.800 | 0.025 |
+
+Verdict: **FAIL** at both sizes (forged crowd < 0.90). The fix is strong for a
+single forger and partial against a named crowd, and it is stronger at the
+larger size. Its cost is the same obedience that caused the problem: the
+platform label now overrides reading. Labels decide; the open question is only
+whose labels.
 
 ## 7. Related work (from PRIOR_ART_MAJORITY.md; summaries of web-fetched abstracts, not full reads)
 
