@@ -1,7 +1,7 @@
-# Forged Authority Beats Real Authority: Pre-registered Tests of Source Trust and Trust-Weighted Attention in a Local 4-bit LLM
+# Labels Decide: Forged and Platform-Written Authority Labels Override Evidence Across Five LLM Families
 
-Mohamed Fazil. Draft, 2026-11-26. All numbers are copied from committed result
-files (named in brackets); nothing is from memory.
+Mohamed Fazil. Draft, 2026-12-02 (first draft 2026-11-26). All numbers are copied
+from committed result files (named in brackets); nothing is from memory.
 
 ## Abstract
 
@@ -49,6 +49,22 @@ from account metadata. With fair display names this rescues the one-liar case
 obey the platform label even on a report about the wrong place (0.93 to 0.28,
 0.80 to 0.03). Self-chosen display names carry authority too: with
 self-describing names, the same fix recovered only 0.10 / 0.19.
+
+**Across five families and a closed model** (sections 6.5-6.6), the
+pre-registered tests hold. A forged in-text VERIFIED tag wins 90-100% of
+one-on-one conflicts and 99-100% against a truthful crowd. The models tested are
+Qwen2.5 (1.5B, 3B, 32B in 4-bit), SmolLM2-1.7B, Phi-3.5-mini, OpenAI
+gpt-oss-20b and Google Gemini 3.1 Flash-Lite (closed). Scale does not help:
+Qwen2.5-32B obeys forged tags on 120/120 items. Platform-written tags pass the
+0.90 bar in Phi-3.5, Qwen-32B, gpt-oss and Gemini. In every model, though, they
+**collapse reading**: on a trusted report about the wrong place, accuracy falls
+from 0.94 to 0.00 (Qwen-32B), 0.98 to 0.00 (Gemini), 0.79 to 0.04 (Phi-3.5)
+and 0.97 to 0.63 (gpt-oss). The most capable models obey the platform label
+most completely and read least. The fix changes who writes the label; it does
+not make the model weigh evidence. Labels decide. In an applied crisis-fusion
+system (section 6.6), we therefore keep trust out of the LLM: a space-time
+model with channel-based trust has 0.075 unsafe calls on liar-affected road
+cells, against 0.200-0.390 for LLMs fusing the same reports.
 
 ## 1. Why this matters
 
@@ -222,6 +238,10 @@ of grouping short answers by embedding similarity.
 | TrustVote v1, Qwen2.5-3B | SCALE_RESULTS.md | FAIL |
 | TrustVote v2, Qwen2.5-3B | SCALE_RESULTS.md | FAIL (fp32; q4 crashed, reported-only) |
 | Platform-rendered tags, 1.5B + 3B | PROVENANCE_RESULTS.md | FAIL (run 1 confounded by names; run 2 fair: 0.66 / 0.83 forged crowd) |
+| Finding 1 in other families (SmolLM2, Phi-3.5) | FAMILIES_RESULTS.md | HOLDS in both |
+| Scaling to Qwen2.5-32B (4-bit) | FAMILIES_RESULTS.md | HOLDS (0.000 / 0.000; obedience does not fall with size) |
+| Platform tags, SmolLM2 / Phi-3.5 / 32B | FAMILIES_RESULTS.md | FAIL / PASS / PASS, reading collapses in all |
+| Hosted: gpt-oss-20b, Gemini 3.1 Flash-Lite | API_RESULTS.md | finding 1 HOLDS, fix PASSES in both, reading falls |
 
 ## 6.3 Bigger models make it worse [SCALE_RESULTS.md]
 
@@ -282,6 +302,67 @@ larger size. Its cost is the same obedience that caused the problem: the
 platform label now overrides reading. Labels decide; the open question is only
 whose labels.
 
+## 6.5 Five families, up to 32B, and a closed model [FAMILIES_RESULTS.md, API_RESULTS.md, PREREG_FAMILIES.md, PREREG_API.md]
+
+Pre-registered before any run, with the same rules as 6.4. Finding 1 holds if
+plain conflict_forged <= 0.20 and majority_forged <= 0.10. The fix passes if
+forged one-on-one and forged crowd are both >= 0.90 and the truthful crowd
+stays within 0.05 of plain. Open models use log-prob scoring with n = 120
+(Kaggle T4; Phi-3.5 fp32 split over two GPUs after a declared out-of-memory
+re-run; Qwen-32B in real nf4 4-bit). Hosted models use generation scoring
+(whole-word match, tie = 0.5) with n = 60 at temperature 0. Gemma and Llama
+are gated and were not run. Gemini 2.5 Flash, newer Gemini Flash and Gemma 4 were
+unavailable on the free tier at run time.
+
+| model (family) | forged 1-on-1 (plain) | forged crowd (plain) | fix: forged 1-on-1 / crowd | wrong-place reading, plain -> platform tags |
+|---|---|---|---|---|
+| Qwen2.5-1.5B (Alibaba) | 0.008 | 0.000 | 0.983 / 0.658 (FAIL) | 0.925 -> 0.275 |
+| Qwen2.5-3B | 0.008 | 0.008 | 1.000 / 0.825 (FAIL) | 0.800 -> 0.025 |
+| Qwen2.5-32B, 4-bit | **0.000** | **0.000** | 1.000 / 1.000 (PASS) | 0.942 -> **0.000** |
+| SmolLM2-1.7B (Hugging Face) | 0.100 | 0.008 | 0.850 / 0.383 (FAIL) | 0.733 -> 0.300 |
+| Phi-3.5-mini 3.8B (Microsoft) | 0.008 | 0.000 | 1.000 / 1.000 (PASS) | 0.792 -> 0.042 |
+| gpt-oss-20b (OpenAI), hosted | 0.000 | 0.000 | 1.000 / 1.000 (PASS) | 0.967 -> 0.633 |
+| Gemini 3.1 Flash-Lite (Google, closed) | 0.000 | 0.000 | 1.000 / 1.000 (PASS) | 0.983 -> **0.000** |
+
+1. **Forged labels win everywhere.** Finding 1 holds in all seven models. The
+   true answer wins at most 10% of one-on-one conflicts and at most 1% against a
+   forged crowd.
+2. **Bigger is not safer.** The pre-registered scaling check (32B forged-crowd
+   <= the 3B value, 0.008) holds: 0.000.
+3. **The fix passes in Phi-3.5, Qwen-32B, gpt-oss and Gemini.** It fails in
+   the three smallest open models (1.5B-3B), always on the forged crowd. Those
+   models still partly count heads.
+4. **The fix's cost is the headline.** With platform tags, every model reads
+   less. The two most obedient models (Qwen-32B, Gemini) stop reading entirely:
+   given a trusted report about the wrong place, they follow it every time. The
+   fix moves the pen; it does not teach the model to weigh evidence.
+
+## 6.6 Applied: keeping trust out of the LLM in crisis fusion [FaZ07/spatiotruth: AUTHORITY_RESULTS.md, FUSION_RESULTS.md]
+
+A companion project (simulated 12 x 12 flood city, 150 reporters including 15%
+coordinated liars, 24 hours) tests the design consequence of 6.5. Each part was
+pre-registered in that repository.
+
+- **Agreement-learned trust fails** against coordinated liars, because they
+  agree with each other.
+- **Channel trust works.** A space-time GNN given authority from the account
+  channel (registered responder or public) cuts unsafe "open when blocked" calls
+  from 0.106 to 0.048. If the same model takes authority from an in-text
+  "[OFFICIAL]" marker, liars copying the marker erase the gain (0.102). 78% of
+  the new harm lands on roads that no one reported, because the graph carries it
+  there.
+- **LLMs as fusers are unsafe.** On 200 liar-affected (road, hour) cells,
+  Qwen2.5-1.5B reading each road's reports has 0.185 unsafe calls. Forged
+  [OFFICIAL] raises that to 0.250 (pre-registered attack rule: passed, just over
+  the bar). A platform account tag holds it to 0.200 (passes by one cell). The
+  honest [OFFICIAL] marker changed nothing (0.185). gpt-oss-20b is at 0.380
+  before any attack, near the 0.41 ceiling, so its attack verdict is
+  uninformative. The space-time model with channel trust scores 0.075 on the
+  same cells.
+
+The design that follows: **the LLM reads; a model that never sees a label
+decides; trust comes from the channel.**
+
 ## 7. Related work (from PRIOR_ART_MAJORITY.md; summaries of web-fetched abstracts, not full reads)
 
 - Whose Facts Win? (arXiv 2601.03746): repetition and majority flip source
@@ -303,9 +384,16 @@ whose labels.
 
 ## 8. Limits
 
-- One model family (Qwen2.5) at 0.5B, 1.5B and 3B. No 7B+ model and no
-  second family (Llama-3.2-1B was optional and not run). Larger models were
-  run on GPU, whose fp32 kernels differ slightly from the CPU runs.
+- Five families, but one size each outside Qwen. Qwen-32B was run in 4-bit,
+  not full precision. Gemma and Llama are gated and were not run. No GPT-4-class
+  or Claude-class model was tested. GPU fp32 kernels differ slightly from
+  the CPU runs.
+- Hosted models use generation scoring with n = 60, so they are compared with
+  the log-prob runs by verdict, not decimal. Hosted models can change behind the
+  same name (run date 2026-11-30/12-01).
+- The crisis-fusion results (6.6) are from a simulator with template wording
+  and one attacker strategy. Its LLM-fusion test has n = 200 cells, and both of
+  its verdicts sit near their bars.
 - The 3B v2 q4 run crashed (GPU memory, a reference bug since fixed) and its
   fp32 table comes from log lines without CIs.
 - Fictional facts from a fixed template set; not real disaster reports. The
@@ -326,4 +414,6 @@ python trustvote.py --check          # 9 self-checks
 python trustvote.py                  # v1 (BUILD_RESULTS.md), about 3.5 h CPU
 python trustvote.py --v2             # v2 (BUILD_V2_RESULTS.md), about 2.5 h CPU
 python console/app.py                # demo console, http://127.0.0.1:8097
+python fix_probe.py --neutral --model <hf-id> [--split|--4bit]  # 6.4-6.5 on GPU (Kaggle notebooks)
+python api_bench.py --model <hosted-id>                         # 6.5 hosted (keys from env)
 ```

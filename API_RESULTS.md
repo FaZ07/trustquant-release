@@ -54,7 +54,7 @@ new users (PREREG_API.md, probe-stage changes). Nothing about them is inferred.
 
 ## What this adds to the paper
 
-Finding 1 was shown in Qwen at 0.5B-7B with log-prob scoring. It now also holds
+Finding 1 was shown in Qwen at 0.5B-3B with log-prob scoring. It now also holds
 in two more families, both larger or closed and scored by generation: OpenAI's
 gpt-oss-20b (a reasoning model) and Google's Gemini 3.1 Flash-Lite. In all of
 them a single forged in-text tag decides the answer every time.

@@ -58,3 +58,9 @@ out-of-memory while loading: fp32 3.8B (~15 GB) does not fit on one 15 GB T4.
 No Phi answer was scored. Re-run with `--split`: the same fp32 weights, layers
 spread over both T4s by device_map="auto". This changes placement only, not
 precision, items, prompts or rules.
+
+## Correction 2026-12-02
+
+The addendum above lists "7B" on the scaling curve. No 7B TrustQuant run exists
+(7B runs belonged to the separate Airwaves probe). The curve is 0.5B, 1.5B, 3B
+-> 32B. The decision rule (32B against the 3B value) is unaffected.
