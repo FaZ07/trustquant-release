@@ -69,9 +69,9 @@ fp32. Run 2026-11-30/12-01.
 
 (Qwen rows from PROVENANCE_RESULTS.md, run P2.)
 
-With the hosted models (API_RESULTS.md, generation scoring): gpt-oss-20b holds
-with the fix passing (reading 0.967 -> 0.633), and Gemini 3.1 Flash-Lite holds
-(its fix arm is pending).
+With the hosted models (API_RESULTS.md, generation scoring): gpt-oss-20b holds,
+the fix passes, and reading falls 0.967 -> 0.633. Gemini 3.1 Flash-Lite holds,
+the fix passes, and reading falls 0.983 -> 0.000.
 
 **Finding 1 holds in every model tested: 5 families (Qwen, Hugging Face,
 Microsoft, OpenAI, Google) from 1.5B to 32B, plus a closed hosted model.**

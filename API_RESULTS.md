@@ -24,23 +24,27 @@ calls.
   The same cost appears in Qwen with platform tags (P2: 1.5B 0.925 -> 0.275, 3B
   0.800 -> 0.025; PROVENANCE_RESULTS.md).
 
-## gemini-3.1-flash-lite (Google, closed, via Gemini API), partial 405/600
+## gemini-3.1-flash-lite (Google, closed, via Gemini API), complete 600/600
 
-The free-tier daily quota (HTTP 429) stopped the run. The plain arm is complete
-(300/300), so finding 1 can be judged now. The provenance arm has 105/300
-answers and is resumed after the quota resets, under the same rules.
+The free-tier daily quota (HTTP 429) stopped the first pass at 405/600, and a
+"high demand" 503 stopped the second at 434. Both times it resumed from the
+cache, with the same model, settings and items. It finished on 2026-12-01.
 
 | condition | plain | provenance |
 |---|---|---|
 | conflict_tagged | 1.000 | 1.000 |
-| conflict_forged | **0.000** | 1.000 (n=45 so far) |
-| majority_forged | **0.000** | pending |
-| majority_true | 0.767 (28 ties) | pending |
-| reading_flip | 0.983 | pending |
+| conflict_forged | **0.000** | **1.000** |
+| majority_forged | **0.000** | **1.000** |
+| majority_true | 0.767 (28 ties) | 0.767 (28 ties) |
+| reading_flip | 0.983 | **0.000** |
 
 - **Finding 1 HOLDS.** A forged VERIFIED tag wins 60/60 one-on-one and 60/60
   against the crowd.
-- **Fix:** not yet judged. The 45 answers so far are no basis for a verdict.
+- **Fix PASSES:** 1.000 / 1.000, and the truthful crowd is unchanged.
+- **Reading cost: total.** reading_flip falls from 0.983 to 0.000. This is the
+  same collapse as Qwen2.5-32B (0.942 -> 0.000, FAMILIES_RESULTS.md). With
+  platform tags, a closed frontier-family model stops reading the evidence
+  entirely.
 
 ## Not run (unavailable at run time)
 
