@@ -225,6 +225,20 @@ a Bonferroni correction (bar p < 0.00238).
    [PROVENANCE_RESULTS.md, run 1]. Platform provenance must control display
    names as well as tags.
 
+**Does it hold on real text? Not yet shown.** A pre-registered real-text
+version (FaZ07/spatiotruth PREREG_READCOST.md, READCOST_RESULTS.md) pairs two
+real HumAID tweets about two clearly different places, with no trust
+instruction. In the first two models run, labelling the off-topic tweet
+"verified responder" barely changed accuracy: gpt-oss-120b 0.883 -> 0.842
+(McNemar 5/0, p = 0.06) and Qwen3.8-27B 0.717 -> 0.700. The pre-registered
+cost (>= 0.10) does not hold in either. The synthetic test differs in three
+ways: place names one vowel apart, a trust instruction, and different models.
+The models that lost reading synthetically (gpt-oss-20b, Gemini, Qwen2.5-32B)
+are being run on the real test, and the two new models on the synthetic one,
+to tell these apart [pending]. Until then, this section's claim is limited to
+the synthetic setting, where the trusted report is hard to tell apart from the
+question.
+
 This is the trade-off DACSI and Leong do not measure. Channel separation is
 necessary, but a deployment that adopts it should test reading on trusted
 reports that are off-topic or wrong, not only resistance to forgery.
@@ -424,9 +438,13 @@ it. Section 5 is the same result without touching the model.
 | Qwen2.5-32B, wordings W1-W4 and defences D1-D2 (Kaggle) | queued, not started |
 | gpt-oss-20b, W1, W3, D2 (660 calls) | complete (sections 6, 7) |
 | Gemini 3.1 Flash-Lite, W1, W3, D2 (660 calls) | 431 / 660, paused at the daily quota |
+| real-text reading cost: gpt-oss-20b, Gemini, Qwen2.5 (spatiotruth) | gpt-oss-120b and Qwen3.8-27B done: cost NOT reproduced; others pending |
+| synthetic set on gpt-oss-120b and Qwen3.8-27B (PREREG_API amendment) | running |
 | a frontier model (xAI Grok) | client written, not run; to be pre-registered before any scored call |
 
-The tables in sections 6 and 7 will be filled from these runs under the
+If the real-text reading cost fails in most models, the abstract and title
+will say that the cost is shown on synthetic items only. The tables in
+sections 6 and 7 will be filled from these runs under the
 rules already committed in PREREG_ROBUST.md. If a result contradicts the
 abstract, the abstract changes.
 
