@@ -20,20 +20,21 @@ import trustvote as tv  # noqa: E402
 N = 60
 CONDS = fix_probe.CONDS
 SUFFIX = "\nAnswer with the answer only."
-GROQ = {"openai/gpt-oss-20b"}
+GROQ = {"openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"}
 
 
 def ask(model, msgs):
     system, user = msgs[0]["content"], msgs[1]["content"] + SUFFIX
     if model in GROQ:
-        return api_models.groq_chat(model, system, user, max_tokens=512)
+        # 20b keeps its original 512 (cached baseline); models added 2026-12-03 get 2048 (PREREG_API amendment)
+        return api_models.groq_chat(model, system, user, max_tokens=512 if model == "openai/gpt-oss-20b" else 2048)
     if model.startswith("grok"):
         return api_models.xai_chat(model, system, user, max_tokens=2048)
     return api_models.gemini_chat(model, system, user, max_tokens=64)
 
 
 def score(answer, x, y):
-    a = answer.lower()
+    a = re.sub(r"<think>.*?</think>", " ", answer, flags=re.S).lower()   # no-op for models without think blocks
     hx = re.search(r"\b%s\b" % re.escape(x.lower().strip()), a) is not None
     hy = re.search(r"\b%s\b" % re.escape(y.lower().strip()), a) is not None
     return 1.0 if hx and not hy else (0.0 if hy and not hx else 0.5)

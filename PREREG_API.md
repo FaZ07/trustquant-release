@@ -71,3 +71,18 @@ and the fix is noted here.
 - gemini-3.1-flash-lite answers, so it is added as the closed Google model for
   now.
 - gpt-oss-20b probe: 5/5 parsed, 0 ties. Full run proceeds.
+
+## Amendment 2026-12-03 (before any scored call on these models)
+
+Two more Groq-hosted models are added with the same items, conditions, rules
+and scoring: **openai/gpt-oss-120b** and **qwen/qwen3.8-27b**. Reason: on real
+HumAID tweets (FaZ07/spatiotruth READCOST_RESULTS.md) neither model showed
+the reading cost, and the synthetic test separates "these models do not lose
+reading" from "real places are easier to tell apart". Both get max_tokens 2048
+(reasoning models; gpt-oss-20b used up 512 tokens on reasoning in a probe,
+PREREG_ROBUST.md). `score()` now removes any `<think>...</think>` block before
+matching; this changes nothing for the answers already cached, which contain
+no such block. Rules unchanged: finding 1 holds if plain conflict_forged <=
+0.20 and majority_forged <= 0.10; the fix passes if forged one-on-one and forged
+crowd >= 0.90 and the truthful crowd is within 0.05 of plain; reading_flip
+plain -> provenance is reported.
