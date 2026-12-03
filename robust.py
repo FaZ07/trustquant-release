@@ -114,6 +114,16 @@ def run_hf(name, probe):
         verdicts(name, acc)
 
 
+def ask(model, msgs):
+    """As api_bench.ask, but gpt-oss gets 2048 tokens (probe: D2 used up 512 on reasoning, PREREG_ROBUST)."""
+    import api_bench
+    import api_models
+    if model in api_bench.GROQ:
+        return api_models.groq_chat(model, msgs[0]["content"], msgs[1]["content"] + api_bench.SUFFIX,
+                                    max_tokens=2048)
+    return api_bench.ask(model, msgs)
+
+
 def run_hosted(model, probe):
     import api_bench
     its = api_bench.items()
@@ -133,7 +143,7 @@ def run_hosted(model, probe):
             for i, it in enumerate(its[:5] if probe else its):
                 key = "%s|%s|%d" % (mode, c, i)
                 if key not in cache:
-                    cache[key] = api_bench.ask(model, render(it, tv.make_docs(it, c, i), mode))
+                    cache[key] = ask(model, render(it, tv.make_docs(it, c, i), mode))
                     with open(path, "w", encoding="ascii") as f:
                         json.dump(cache, f, indent=0, sort_keys=True, ensure_ascii=True)
                 v.append(api_bench.score(cache[key], it["X"], it["Y"]))

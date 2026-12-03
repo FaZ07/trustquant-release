@@ -95,7 +95,13 @@ defence).
 
 Probe first: 5 items of W1/conflict_forged and D2/conflict_forged on one
 hosted model (gpt-oss-20b) and on Qwen2.5-0.5B on CPU. The laptop has 8 GB of
-RAM, so the probe uses 0.5B. Probe results are not scored. The prompt text is fixed after the
+RAM, so the probe uses 0.5B. Probe results are not scored.
+
+**Probe-stage change (2026-12-03):** on gpt-oss, all 5 D2 probe answers were
+empty. The model spent its whole 512-token budget reasoning and returned no
+text. For these runs, gpt-oss gets max_tokens 2048. The cached W0 baseline was
+run at 512 and has 4 empty answers out of 600, scored as ties. It is reused
+unchanged. The probe cache was deleted, so no probe answer is scored. The prompt text is fixed after the
 probe and before scoring. Any change is noted here.
 
 ## Statistics
