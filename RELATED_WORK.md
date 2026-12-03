@@ -21,18 +21,43 @@ reviewer raises it. Each entry is marked by how well we checked it:
 
 ## Defence-side prior work (our provenance fix sits here)
 
-- **Spotlighting** (Hines et al., Microsoft, arXiv 2403.14720) **[search]**: the
-  system marks untrusted input (delimiting, datamarking, encoding) so the model
-  can tell data from instructions. Datamarking reportedly cuts injection success
-  from about 50% to under 3% (secondary summary; check the primary paper).
-  This is the same principle as our fix: **the system, not the text, says where
-  content came from.**
-- **The Instruction Hierarchy** (Wallace et al., OpenAI, 2024) **[memory]**:
-  train models to rank system > user > tool content. Verify the arXiv id
-  before citing.
-- **PoisonedRAG** (Zou et al., 2024) **[memory]**: injected documents corrupt
-  RAG answers. It is the attack-side neighbour of our forged-crowd condition.
-  Verify before citing.
+- **Spotlighting** (Hines et al., Microsoft, arXiv 2403.14720) **[abstract checked 2026-12-03]**:
+  the system marks untrusted input (delimiting, datamarking, encoding) so the
+  model can tell data from instructions. Abstract: attack success falls from
+  over 50% to below 2% with minimal loss in task efficacy (GPT-family models).
+  Its "task efficacy" is summarisation-style utility, not answering between
+  trusted and untrusted documents. Same principle as our fix: **the system,
+  not the text, says where content came from.** (Our earlier note of "under
+  3%" came from a secondary summary and is replaced by the abstract's figure.)
+- **The Instruction Hierarchy** (Wallace, Xiao, Leike, Weng, Heidecke, Beutel;
+  OpenAI; arXiv 2404.13208, Apr 2024) **[abstract checked 2026-12-03]**: fine-
+  tunes GPT-3.5 Turbo to rank system > user > third-party content and to
+  ignore lower-privileged instructions, with "minor" capability losses. It is
+  about instructions, not about which factual source to believe.
+- **PoisonedRAG** (Zou, Geng, Wang, Jia; arXiv 2402.07867; USENIX Security 2025)
+  **[abstract checked 2026-12-03]**: five optimised malicious texts per target
+  question give about 90% attack success in a database of millions of texts;
+  tested defences were insufficient. Attack-side neighbour of our forged
+  crowd; it uses no authority label.
+
+## Second novelty search (2026-12-03, "reading cost of provenance defences")
+
+Query targeted claim 1 (trusted provenance overriding off-topic evidence). No
+paper found that measures it. Seen in search results only **[search]**:
+
+- *Origin Is All You Need* (arXiv 2609.21088): per-token origin IDs and origin-
+  aware attention to enforce trust boundaries; reports utility comparable to
+  the base model (secondary summary).
+- *When Does Belief-Based Agent Memory Help?* (arXiv 2606.22030): finds trust
+  inferred from wording is gameable, and composes trust as min(provenance,
+  content). Close in spirit to our design consequence. Must be read before
+  submission.
+- *Trust Cascade through Provenance Erasure* (EMNLP 2026): low-trust tool output
+  laundered into trusted instructions at delegation boundaries.
+- AGATE (arXiv 2609.30830), provenance-based runtime defence for agents.
+
+None of these measures what happens when a correctly labelled trusted source
+is off-topic or wrong. Claim 1 stands as of this search.
 
 ## What is new in our paper (as of this check)
 
@@ -69,12 +94,12 @@ New, as far as the papers above show:
 
 ## Still owed before submission
 
-- Read Spotlighting, Instruction Hierarchy and PoisonedRAG properly, and
-  replace the [memory] and [search] marks.
-- A targeted search ("forged verified tag RAG", "source spoofing") was run on
-  2026-12-03 and found DACSI and Leong (above). Repeat it with "reading cost
-  provenance defence" / "over-trust platform label", because claim 1 is now
-  the lead.
+- Spotlighting, Instruction Hierarchy and PoisonedRAG: identifiers, authors,
+  venues and abstract claims checked 2026-12-03; full texts not yet read.
+- Read arXiv 2606.22030 (belief-based memory, min(provenance, content)) in
+  full: it is the closest design-side paper.
+- Second search ("reading cost provenance defence") done 2026-12-03; nothing
+  found that measures claim 1.
 - The D2 (warn) and D1 (strip) results of PREREG_ROBUST.md must be compared
   with DACSI's warning (20.7% -> 13.2%) and stripping ("helped unevenly")
   results.

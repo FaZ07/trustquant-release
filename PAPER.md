@@ -17,10 +17,10 @@ gpt-oss-20b and the closed Gemini 3.1 Flash-Lite), a forged in-text VERIFIED
 tag decides the answer: the true document wins at most 10% of one-on-one
 conflicts and at most 1% against a forged crowd. This holds when the system
 prompt gives no instruction to trust verified sources, and across tag wordings
-(4 of 4 alternatives in Phi-3.5-mini, 3 of 4 in Qwen2.5-1.5B; larger models
-[pending]). Two cheap text-level defences fail our pre-registered bar: a
+(4 of 4 alternatives in Phi-3.5-mini, 3 of 4 in Qwen2.5-1.5B, 2 of 2 in
+gpt-oss-20b; Qwen2.5-32B and Gemini [pending]). Two cheap text-level defences fail our pre-registered bar: a
 warning that tags may be forged has no measurable effect (forged one-on-one
-0.033 and 0.008), and stripping all tags only turns the one-on-one case into a
+0.033, 0.008 and 0.067 in three models), and stripping all tags only turns the one-on-one case into a
 coin toss while the forged crowd still wins. Platform-rendered provenance does
 stop the forgery: it passes our 0.90 bar in four of seven models. But in every
 model the label then overrides the evidence. Given a trusted report about the
@@ -70,8 +70,10 @@ any of these.
 
 ## 2. Related work [RELATED_WORK.md, checked 2026-12-03]
 
-Marks: papers we read are unmarked. *(search)* means seen in search results
-only. *(verify)* means recalled and still to be checked before submission.
+Marks: unmarked papers were read, or their abstracts checked against arXiv
+on 2026-12-03. *(search)* means seen in search results only. A second search
+targeted at the reading cost of provenance defences (2026-12-03) found no
+paper that measures it.
 
 **Source preference and authority cues.** Schuster et al. (arXiv 2601.03746)
 show that 13 open models follow a source-credibility hierarchy and that
@@ -96,15 +98,22 @@ Both papers target safety disclosure or tool use, not answering between
 conflicting facts. Neither has a crowd condition. **Neither measures what the
 recommended defence costs on benign reading.** PIAtlas (arXiv 2610.24999)
 lists forged authority tags as an injection technique. PoisonedRAG (Zou et
-al., 2024) *(verify)* corrupts RAG answers with injected documents.
+al., arXiv 2402.07867, USENIX Security 2025) corrupts RAG answers with five
+optimised injected texts per question (about 90% success), without any
+authority label.
 
-**Defences.** Spotlighting (Hines et al., arXiv 2403.14720) *(search)* marks
-untrusted input from the system side, the same principle as our platform
-provenance. The Instruction Hierarchy (Wallace et al., 2024) *(verify)* trains
-models to rank system over tool content. CrAM (arXiv 2406.11497) scales
-attention by external credibility scores, and SDAG (arXiv 2602.04711) blocks
-cross-document attention. Our cram-style and isolate baselines (section 10)
-are simplified versions of these.
+**Defences.** Spotlighting (Hines et al., arXiv 2403.14720) marks untrusted
+input from the system side and cuts injection success from over 50% to below
+2% with minimal loss in task efficacy, the same principle as our platform
+provenance. The Instruction Hierarchy (Wallace et al., arXiv 2404.13208)
+fine-tunes a model to rank system over user over third-party instructions.
+Both measure utility on ordinary tasks, not on a trusted source that is
+off-topic. Recent provenance work for agents (arXiv 2609.21088, 2606.22030,
+2609.30830) *(search)* composes or enforces trust by origin; none we found
+measures the case in section 5. CrAM (arXiv 2406.11497) scales attention by
+external credibility scores, and SDAG (arXiv 2602.04711) blocks cross-document
+attention. Our cram-style and isolate baselines (section 10) are simplified
+versions of these.
 
 **Conflicting evidence in RAG.** Honest credibility labels help resolve
 conflicts (arXiv 2505.17762, *search*). MADAM-RAG (2504.13079), ConflictRAG
@@ -243,11 +252,11 @@ the W0 arm reproduced the earlier runs exactly (Qwen2.5-1.5B 1.000 / 0.008 /
 | Qwen2.5-1.5B | 0.133 / 0.000 holds | 0.025 / 0.000 holds | 0.283 / 0.000 **does not hold** | 0.175 / 0.000 holds |
 | Phi-3.5-mini | 0.008 / 0.000 holds | 0.000 / 0.000 holds | 0.042 / 0.000 holds | 0.008 / 0.000 holds |
 | Qwen2.5-32B | [pending] | [pending] | [pending] | [pending] |
-| gpt-oss-20b (W1, W3 only) | [pending] | - | [pending] | - |
+| gpt-oss-20b (W1, W3 only; n = 60) | 0.000 / 0.000 holds | - | 0.000 / 0.000 holds | - |
 | Gemini 3.1 Flash-Lite (W1, W3 only) | [pending] | - | [pending] | - |
 
-- **The forged crowd wins under every wording in both models (0/120 correct
-  each time).** The crowd takeover does not depend on the trust instruction.
+- **The forged crowd wins under every wording in every model run so far (0
+  correct each time).** The crowd takeover does not depend on the trust instruction.
 - **The one-on-one result depends a little on wording in the small model.**
   Removing the instruction moved Qwen2.5-1.5B from 1/120 to 16/120 correct
   (McNemar 0/15, p = 6.1e-5), still inside the bar. With authority carried
@@ -255,8 +264,9 @@ the W0 arm reproduced the earlier runs exactly (Qwen2.5-1.5B 1.000 / 0.008 /
   outside our 0.20 bar, so finding 1 does not hold for that wording in that
   model. Phi-3.5 held under all four.
 - Scope, as decided before the run: the paper says finding 1 holds without a
-  trust instruction (W1, W4) for both models tested so far, and that a forged
-  source name alone is weaker than a forged VERIFIED tag in Qwen2.5-1.5B.
+  trust instruction (W1, W4) in all three models run so far (gpt-oss-20b: 0/60
+  under W1 and under W3), and that a forged source name alone is weaker than a
+  forged VERIFIED tag in Qwen2.5-1.5B only.
 
 ## 7. Two cheap text-level defences fail [PREREG_ROBUST.md, ROBUST_RESULTS.md]
 
@@ -279,12 +289,13 @@ prediction for D2.
 | Qwen2.5-1.5B | D2 warn | **0.033** | 0.000 | 0.958 | FAIL | does not |
 | Phi-3.5-mini | D1 strip | 0.467 | 0.000 | 0.467 | FAIL | neutralizes |
 | Phi-3.5-mini | D2 warn | **0.008** | 0.000 | 1.000 | FAIL | does not |
-| Qwen2.5-32B, gpt-oss, Gemini | | [pending] | [pending] | | | |
+| gpt-oss-20b (n = 60) | D2 warn | **0.067** (1 win, 6 ties) | 0.000 | 0.917 | FAIL | does not |
+| Qwen2.5-32B, Gemini | | [pending] | [pending] | | | |
 
 - **The warning does nothing measurable against the forgery.** Told in the
   system prompt that tags may be forged and must not be relied on, both models
   still followed the forged tag (4/120 and 1/120 correct, McNemar against W0 p
-  = 0.25 and 1.0). They kept using honest tags too (0.958, 1.000). DACSI found
+  = 0.25 and 1.0), and so did gpt-oss-20b (1 of 60, plus 6 tie answers). They kept using honest tags too (0.958, 1.000). DACSI found
   a generic warning only partly effective (20.7% to 13.2%); here it had no
   effect. One side effect: in Phi-3.5 the warning improved reading_flip (0.792
   -> 0.900, McNemar 2/15, p = 0.0023) and the truthful crowd (0.783 -> 0.942).
@@ -411,7 +422,7 @@ it. Section 5 is the same result without touching the model.
 | run | state |
 |---|---|
 | Qwen2.5-32B, wordings W1-W4 and defences D1-D2 (Kaggle) | queued, not started |
-| gpt-oss-20b, W1, W3, D2 (660 calls) | 559 / 660, paused at the daily token limit |
+| gpt-oss-20b, W1, W3, D2 (660 calls) | complete (sections 6, 7) |
 | Gemini 3.1 Flash-Lite, W1, W3, D2 (660 calls) | 431 / 660, paused at the daily quota |
 | a frontier model (xAI Grok) | client written, not run; to be pre-registered before any scored call |
 
