@@ -27,6 +27,8 @@ def ask(model, msgs):
     system, user = msgs[0]["content"], msgs[1]["content"] + SUFFIX
     if model in GROQ:
         return api_models.groq_chat(model, system, user, max_tokens=512)
+    if model.startswith("grok"):
+        return api_models.xai_chat(model, system, user, max_tokens=2048)
     return api_models.gemini_chat(model, system, user, max_tokens=64)
 
 

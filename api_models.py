@@ -1,5 +1,5 @@
-"""Stdlib clients for hosted models (Gemini, Groq). Keys come from the user's
-environment (GEMINI_API_KEY, GROQ_API_KEY); on Windows a key set with `setx` is
+"""Stdlib clients for hosted models (Gemini, Groq, xAI Grok). Keys come from the user's
+environment (GEMINI_API_KEY, GROQ_API_KEY, XAI_API_KEY); on Windows a key set with `setx` is
 also read from the registry. Keys are sent only in request headers, never in URLs,
 and never printed.
 """
@@ -44,6 +44,7 @@ def _req(url, headers, body=None, tries=6):
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 GROQ = "https://api.groq.com/openai/v1"
+XAI = "https://api.x.ai/v1"
 
 
 def gemini_models():
@@ -75,6 +76,21 @@ def groq_chat(model, system, user, max_tokens=24):
     return j["choices"][0]["message"]["content"] or ""
 
 
+def xai_models():
+    j = _req(XAI + "/models", {"Authorization": "Bearer " + get_key("XAI_API_KEY")})
+    return sorted(m["id"] for m in j.get("data", []))
+
+
+def xai_chat(model, system, user, max_tokens=2048):
+    """OpenAI-compatible. Reasoning tokens count against max_tokens, hence the large budget."""
+    body = {"model": model, "temperature": 0, "max_tokens": max_tokens,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    j = _req(XAI + "/chat/completions", {"Authorization": "Bearer " + get_key("XAI_API_KEY")}, body)
+    return j["choices"][0]["message"]["content"] or ""
+
+
 if __name__ == "__main__":
     print("gemini:", ", ".join(gemini_models()))
     print("groq:", ", ".join(groq_models()))
+    if get_key("XAI_API_KEY"):
+        print("xai:", ", ".join(xai_models()))

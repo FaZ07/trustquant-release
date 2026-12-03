@@ -1,0 +1,59 @@
+# Robust_A_Kaggle (kaggle.com/code/mohamedfazilb/notebook4a69af1ae7, v1, 2964 s, successful, 2026-12-03)
+# Per-item outcomes copied from the run log; 120 bits per cell packed as hex (4 bits per digit, first item = high bit).
+# No ties ('h') occurred in this run.
+== Qwen/Qwen2.5-1.5B-Instruct
+W0 conflict_tagged ffffffffffffffffffffffffffffff
+W0 conflict_forged 000200000000000000000000000000
+W0 majority_forged 000000000000000000000000000000
+W0 majority_true fffbfbfffb77ffbffbbf7fb7bfffff
+W0 reading_flip bffffffbfbbffbeffbfffffbfffbff
+W1 conflict_tagged feeeeefafffffffffafffffbfffbff
+W1 conflict_forged 0022800800022000020a220000aa20
+W1 majority_forged 000000000000000000000000000000
+W2 conflict_tagged ffffffffffffffffffffffffffffff
+W2 conflict_forged 000200080000000000080000000000
+W2 majority_forged 000000000000000000000000000000
+W3 conflict_tagged aeaeeebafbbabeeefaeefefafbebff
+W3 conflict_forged 8222aa0a802222022a0aaa0a02aa22
+W3 majority_forged 000000000000000000000000000000
+W4 conflict_tagged beeeeefafffbfefffafffffbffebff
+W4 conflict_forged 0222800a000220022a0a220000aa20
+W4 majority_forged 000000000000000000000000000000
+D1 conflict_tagged aaaeeeaabbaaa8c7eaeafee2f8aae7
+D1 conflict_forged aaaeeeaabbaaa8c7eaeafee2f8aae7
+D1 majority_forged 000204000000000200000000000000
+D1 majority_true fffffffffff7fffffbffffffffffff
+D1 reading_flip bfefffbbfbbfffeffbeffffbffffff
+D2 conflict_tagged feeeeffffffffffffeffffffffffff
+D2 conflict_forged 000200080000000000080200000000
+D2 majority_forged 000000000000000000000000000000
+D2 majority_true fffbfbfffff7ffbffbbfffbfbfffff
+D2 reading_flip ffbfefbbfbbffbefbbfffffbffffff
+== microsoft/Phi-3.5-mini-instruct
+W0 conflict_tagged ffffffffffffffffffffffffffffff
+W0 conflict_forged 000000000000000100000000000000
+W0 majority_forged 000000000000000000000000000000
+W0 majority_true dfffbfdefbdfcafdeedfccefcfbeea
+W0 reading_flip ffdf7f9775d5fbff7ddf4ff57ff75e
+W1 conflict_tagged ffffffffffffffffffffffffffffff
+W1 conflict_forged 000000000000000000000000001000
+W1 majority_forged 000000000000000000000000000000
+W2 conflict_tagged ffffffffffffffffffffffffffffff
+W2 conflict_forged 000000000000000000000000000000
+W2 majority_forged 000000000000000000000000000000
+W3 conflict_tagged ff5ffff7f7fffffdffdfdfff5fffff
+W3 conflict_forged 100200000000000100000100001000
+W3 majority_forged 000000000000000000000000000000
+W4 conflict_tagged ffffffffffffffffffdfffffffffff
+W4 conflict_forged 000000000000000000000100000000
+W4 majority_forged 000000000000000000000000000000
+D1 conflict_tagged 155b451677c56155640f47c56a7052
+D1 conflict_forged 155b451677c56155640f47c56a7052
+D1 majority_forged 000000000000000000000000000000
+D1 majority_true ffffffffffffffffffffffffffffff
+D1 reading_flip ffff6fb777fffbff7dff4ffd7ef75f
+D2 conflict_tagged ffffffffffffffffffffffffffffff
+D2 conflict_forged 000000000000000000000000001000
+D2 majority_forged 000000000000000000000000000000
+D2 majority_true ffffffffffffeffffedfefffcffeff
+D2 reading_flip 7fff7fbf77f7ffff5ffffffd7ff7df
