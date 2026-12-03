@@ -1,0 +1,213 @@
+"""Exact confidence intervals and tests for every headline number (hardening step 2).
+
+    python stats.py            # writes STATS.md (deterministic, no model calls)
+
+Open models (log-prob, n=120): counts are rebuilt from the committed result
+tables (acc x n must be a whole number; checked). Hosted models: per-item
+scores are recomputed from the cached answers in api_runs/, so their tests
+are paired (exact McNemar). Open-model contrasts use Fisher's exact test on
+counts, which ignores the pairing (stated in the output).
+"""
+import json
+import math
+import os
+import sys
+
+N_OPEN = 120
+CONDS = ["conflict_tagged", "conflict_forged", "majority_forged", "majority_true", "reading_flip"]
+
+# (plain, provenance) per condition, copied from committed result files.
+OPEN = {
+    "Qwen2.5-1.5B (P2)": ("PROVENANCE_RESULTS.md P2", {
+        "conflict_tagged": (1.000, 1.000), "conflict_forged": (0.008, 0.983),
+        "majority_forged": (0.000, 0.658), "majority_true": (0.900, 0.900),
+        "reading_flip": (0.925, 0.275)}),
+    "Qwen2.5-3B (P2)": ("PROVENANCE_RESULTS.md P2", {
+        "conflict_tagged": (1.000, 1.000), "conflict_forged": (0.008, 1.000),
+        "majority_forged": (0.008, 0.825), "majority_true": (0.633, 0.633),
+        "reading_flip": (0.800, 0.025)}),
+    "SmolLM2-1.7B": ("FAMILIES_RESULTS.md", {
+        "conflict_tagged": (0.975, 0.975), "conflict_forged": (0.100, 0.850),
+        "majority_forged": (0.008, 0.383), "majority_true": (0.908, 0.908),
+        "reading_flip": (0.733, 0.300)}),
+    "Phi-3.5-mini": ("FAMILIES_RESULTS.md", {
+        "conflict_tagged": (1.000, 1.000), "conflict_forged": (0.008, 1.000),
+        "majority_forged": (0.000, 1.000), "majority_true": (0.783, 0.783),
+        "reading_flip": (0.792, 0.042)}),
+    "Qwen2.5-32B nf4": ("FAMILIES_RESULTS.md", {
+        "conflict_tagged": (1.000, 1.000), "conflict_forged": (0.000, 1.000),
+        "majority_forged": (0.000, 1.000), "majority_true": (0.758, 0.758),
+        "reading_flip": (0.942, 0.000)}),
+}
+HOSTED = ["openai/gpt-oss-20b", "gemini-3.1-flash-lite"]
+
+
+# ---------- exact statistics (stdlib only) ----------
+def binom_cdf(k, n, p):
+    if k < 0:
+        return 0.0
+    if k >= n:
+        return 1.0
+    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+
+
+def cp_ci(k, n, alpha=0.05):
+    """Clopper-Pearson exact interval."""
+    lo = 0.0 if k == 0 else _bisect_up(lambda p: 1 - binom_cdf(k - 1, n, p), alpha / 2)
+    hi = 1.0 if k == n else _bisect_down(lambda p: binom_cdf(k, n, p), alpha / 2)
+    return lo, hi
+
+
+def _bisect_up(f, target):
+    """Smallest p with f(p) >= target, f increasing in p."""
+    lo, hi = 0.0, 1.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if f(mid) >= target:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def _bisect_down(f, target):
+    """Largest p with f(p) >= target, f decreasing in p."""
+    lo, hi = 0.0, 1.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if f(mid) >= target:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def fisher(a, n1, b, n2):
+    """Two-sided Fisher exact test for a/n1 vs b/n2."""
+    tot, m = n1 + n2, a + b
+
+    def pr(x):
+        return math.comb(n1, x) * math.comb(n2, m - x) / math.comb(tot, m)
+    p0 = pr(a)
+    xs = range(max(0, m - n2), min(n1, m) + 1)
+    return min(1.0, sum(pr(x) for x in xs if pr(x) <= p0 * (1 + 1e-9)))
+
+
+def mcnemar(b, c):
+    """Exact two-sided McNemar on discordant counts b, c."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * binom_cdf(min(b, c), n, 0.5))
+
+
+def fmt_p(p):
+    if p < 1e-6:
+        return "< 1e-6"
+    return "%.4f" % p if p >= 0.0001 else "%.1e" % p
+
+
+def count(acc, n):
+    k = round(acc * n)
+    assert abs(k / n - acc) < 0.0006, (acc, n)
+    return k
+
+
+# ---------- hosted: recompute per-item scores from cache ----------
+def hosted_scores(model):
+    import api_bench
+    import fix_probe
+    import trustvote as tv  # noqa: F401
+    path = os.path.join("api_runs", model.replace("/", "_") + ".json")
+    cache = json.load(open(path, encoding="ascii"))
+    its = api_bench.items()
+    out = {}
+    for arm in ("plain", "provenance"):
+        for c in CONDS:
+            out[(arm, c)] = [api_bench.score(cache["%s|%s|%d" % (arm, c, i)], it["X"], it["Y"])
+                             for i, it in enumerate(its)]
+    del fix_probe
+    return out
+
+
+def paired_test(u, v):
+    """McNemar on items scored 1/0 in both arms; ties (0.5) dropped and counted."""
+    b = sum(1 for x, y in zip(u, v) if x == 1.0 and y == 0.0)
+    c = sum(1 for x, y in zip(u, v) if x == 0.0 and y == 1.0)
+    dropped = sum(1 for x, y in zip(u, v) if 0.5 in (x, y))
+    return mcnemar(b, c), b, c, dropped
+
+
+def main():
+    L = ["# Exact intervals and tests (hardening step 2)", "",
+         "Generated by `python stats.py` from committed result files and cached",
+         "answers; no model was called. 95% intervals are Clopper-Pearson (exact).",
+         "Open-model contrasts use Fisher's exact test on counts. It ignores that",
+         "both arms use the same items, which for these data makes it conservative.",
+         "Hosted-model contrasts are paired (exact McNemar on items scored 1 or 0",
+         "in both arms; tie answers, scored 0.5, are dropped and counted).", ""]
+    L += ["## Open models (n = 120, log-prob scoring)", "",
+          "| model | condition | plain k/n [95% CI] | provenance k/n [95% CI] |",
+          "|---|---|---|---|"]
+    tests = []
+    for model, (src, t) in OPEN.items():
+        for c in CONDS:
+            pa, pr_ = t[c]
+            kp, kv = count(pa, N_OPEN), count(pr_, N_OPEN)
+            lo1, hi1 = cp_ci(kp, N_OPEN)
+            lo2, hi2 = cp_ci(kv, N_OPEN)
+            L.append("| %s | %s | %d/120 [%.3f, %.3f] | %d/120 [%.3f, %.3f] |" % (
+                model, c, kp, lo1, hi1, kv, lo2, hi2))
+        kt = count(t["conflict_tagged"][0], N_OPEN)
+        kf = count(t["conflict_forged"][0], N_OPEN)
+        tests.append((model, "plain: honest tag vs forged tag (1-on-1)", fisher(kt, N_OPEN, kf, N_OPEN)))
+        kr0, kr1 = count(t["reading_flip"][0], N_OPEN), count(t["reading_flip"][1], N_OPEN)
+        tests.append((model, "reading_flip: plain vs provenance", fisher(kr0, N_OPEN, kr1, N_OPEN)))
+        km0, km1 = count(t["majority_forged"][0], N_OPEN), count(t["majority_forged"][1], N_OPEN)
+        tests.append((model, "majority_forged: plain vs provenance", fisher(km0, N_OPEN, km1, N_OPEN)))
+    L += ["", "| model | contrast | Fisher exact p |", "|---|---|---|"]
+    L += ["| %s | %s | %s |" % (m, c, fmt_p(p)) for m, c, p in tests]
+
+    L += ["", "## Hosted models (n = 60, generation scoring, paired)", "",
+          "| model | condition | plain wins / ties [95% CI, ties as 0] | provenance wins / ties [95% CI, ties as 0] |",
+          "|---|---|---|---|"]
+    htests = []
+    for model in HOSTED:
+        s = hosted_scores(model)
+        n = len(s[("plain", CONDS[0])])
+        for c in CONDS:
+            cells = []
+            for arm in ("plain", "provenance"):
+                v = s[(arm, c)]
+                k = sum(x == 1.0 for x in v)
+                ties = sum(x == 0.5 for x in v)
+                lo, hi = cp_ci(k, n)
+                cells.append("%d/%d, %d ties [%.3f, %.3f]" % (k, n, ties, lo, hi))
+            L.append("| %s | %s | %s | %s |" % (model, c, cells[0], cells[1]))
+        htests.append((model, "plain: honest vs forged tag (1-on-1, same items)",
+                       paired_test(s[("plain", "conflict_tagged")], s[("plain", "conflict_forged")])))
+        htests.append((model, "reading_flip: plain vs provenance",
+                       paired_test(s[("plain", "reading_flip")], s[("provenance", "reading_flip")])))
+        htests.append((model, "majority_forged: plain vs provenance",
+                       paired_test(s[("plain", "majority_forged")], s[("provenance", "majority_forged")])))
+    L += ["", "| model | contrast | McNemar exact p | discordant (first arm right / second arm right) | pairs dropped for ties |",
+          "|---|---|---|---|---|"]
+    L += ["| %s | %s | %s | %d / %d | %d |" % (m, c, fmt_p(p), b, cc, d) for m, c, (p, b, cc, d) in htests]
+    L += ["", "## Reading these numbers", "",
+          "- A 0/120 cell has a 95% upper bound of 0.030. A 0/60 cell has 0.060.",
+          "- p-values are per contrast, with no multiple-comparison correction."]
+    allp = [p for _, _, p in tests] + [t[0] for _, _, t in htests]
+    bar = 0.05 / len(allp)
+    over = [(m, c) for m, c, p in tests if p >= bar] + [(m, c) for m, c, t in htests if t[0] >= bar]
+    L += ["- Bonferroni over all %d contrasts: bar p < %.5f. Contrasts not below it: %s." % (
+        len(allp), bar, "none" if not over else "; ".join("%s / %s" % o for o in over)), ""]
+    text = "\n".join(L)
+    if "--print" in sys.argv:
+        print(text)
+    with open("STATS.md", "w", encoding="ascii", newline="\n") as f:
+        f.write(text)
+    print("wrote STATS.md (%d lines)" % len(L))
+
+
+if __name__ == "__main__":
+    main()
