@@ -109,7 +109,7 @@ n = 60, max_tokens 2048, no ties.
 
 ## Not run (unavailable at run time)
 
-Dropped 2026-12-08 before any scored call: gemini-3.6-flash and
+Dropped 2026-12-07 before any scored call: gemini-3.6-flash and
 gemini-3.5-flash (free tier 20 requests/day; PREREG_API.md amendment 3).
 
 gemma-4-31b-it, gemini-3.8-flash and gemini-flash-latest returned 503 "high

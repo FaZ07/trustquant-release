@@ -109,9 +109,9 @@ usable models, the abstract says the real-text cost is model-dependent.
 Gemini models without the instruction (the plain real-text test) are run
 where quota allows, as PREREG_READCOST.md already lists Gemini.
 
-## Amendment 2 2026-12-08 (Gemini Flash models dropped, before any of their scored answers was looked at)
+## Amendment 2 2026-12-07 (Gemini Flash models dropped, before any of their scored answers was looked at)
 
-The AI Studio rate-limit page for our key (free tier, checked 2026-12-08)
+The AI Studio rate-limit page for our key (free tier, checked 2026-12-07)
 lists gemini-3.6-flash and gemini-4-hydrogen at 20 requests per day, and
 gemini-3.1-flash-lite at 500 per day shared with the robustness run. Arm R is
 240 calls per model. **gemini-3.6-flash and gemini-3.1-flash-lite are dropped
@@ -122,3 +122,22 @@ gemini-4-hydrogen (Gemini API, about 12 days at 20 per day). gpt-oss-120b had
 finished before this amendment; its result does not change the list. The
 k-of-n rule above is unchanged; n counts only models that finish all 240
 calls, and a model that does not finish is reported as not run.
+
+*Date corrected 2026-12-08: this heading first said 2026-12-08, but it was written and
+committed on 2026-12-07 (commit 3535f5c, 22:27 +0530). Only the date changed; `git diff 3535f5c` shows it.*
+
+## Amendment 3 2026-12-08 (gemini-3.1-flash-lite re-added to the arm R replication, before any of its arm R calls)
+
+An independent review of draft 6 pointed out that the reason for dropping
+gemini-3.1-flash-lite (amendment 2) was weak: its free tier is 500 requests
+per day and arm R needs 240, so the limit was a scheduling choice (the quota
+is shared with the robustness run, 226 calls left), not a hard limit. It is
+also the model whose synthetic reading collapsed completely (0.983 -> 0.000),
+so it is the most informative one for real text. **It is re-added.** This is
+decided after the results of Qwen3.8-27B, gpt-oss-120b and gpt-oss-20b were
+seen (1 of 3 holds); no arm R answer of gemini-3.1-flash-lite exists yet.
+Same 120 pairs, same A3 bar, max_tokens 64 as in its other runs, probe on
+the 5 validation items first. The k-of-n rule is unchanged: n counts every
+model that finishes all 240 calls, and the abstract reports k of n with
+this model included. Qwen3.8-27B's arm R is also asked a second time
+(PREREG_CONTROLS.md, C5).

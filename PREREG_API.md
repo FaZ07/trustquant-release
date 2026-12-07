@@ -103,11 +103,15 @@ max_tokens 2048 (64 returned empty answers); flash-lite keeps 64. allam-2-7b
 gets 2048 like the other Groq models. A model that stays unavailable is
 reported as not run; nothing about it is inferred.
 
-## Amendment 3 2026-12-08 (before any scored call on these models)
+## Amendment 3 2026-12-07 (before any scored call on these models)
 
 gemini-3.6-flash and gemini-3.5-flash are dropped from the synthetic set
-(free tier: 20 requests per day, AI Studio rate-limit page, 2026-12-08; 600
+(free tier: 20 requests per day, AI Studio rate-limit page, 2026-12-07; 600
 calls would take a month). No scored call was made on either. gemini-4-hydrogen
 (also 20 per day) stays, but runs only after its real-tweet arm (PREREG_ABLATION.md
 amendment 2) and is reported only if all 600 calls finish. allam-2-7b is
 unchanged.
+
+*Date corrected 2026-12-08: this heading first said 2026-12-08, but it was
+written and committed on 2026-12-07 (commit 3535f5c, 22:27 +0530). Only the
+date changed.*
