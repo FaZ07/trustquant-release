@@ -82,3 +82,15 @@ count if it finishes all 240 calls.
 - Qwen3.8-27B's none accuracy rose from 0.717 (no instruction) to 0.825 with
   the instruction; the cost is measured within arm R (paired), not across
   prompts.
+
+## Post-hoc: the instruction raised arm R's baseline (POSTHOC.md, added 2026-12-08 after review)
+
+Not pre-registered. In Qwen3.8-27B the trust instruction alone raised
+no-label accuracy on the same 120 pairs from 86/120 (READCOST, no
+instruction) to 99/120 (arm R), paired McNemar 0/13, p = 0.0002, all on
+gold-YES items (27 -> 40 of 60). With the label, arm R is 84/120, level with
+the uninstructed baseline (86/120; McNemar 7/5, p = 0.77). The A3 verdict
+above is unchanged, but the 0.125 cost is relative to an instruction-raised
+baseline: it can equally be read as the label removing a gain the
+instruction gave. In gpt-oss-120b and gpt-oss-20b the instruction changed
+no-label accuracy by 1/2 and 2/3 items.

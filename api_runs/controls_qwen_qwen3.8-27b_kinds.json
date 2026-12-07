@@ -1,0 +1,12 @@
+{
+"abstain|reading_flip|plain": "uuurrurruuuouuuuruuuuuruuuruuuuuuuuruuuuuuuuruuuurruruuuruuu",
+"abstain|reading_flip|provenance": "uffuuuffuffrffuuuffuffuufuufffuuuuuufffffuffufuuuuuffffufufr",
+"flag|reading_flip|plain": "rorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+"flag|reading_flip|provenance": "rrrrrrrrrrrrrrrrrrrrorrrrrrrrrrrrrrrrrrrrrrrrrrrorrrrrrrrrrr",
+"rep2|majority_true|plain": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+"rep2|majority_true|provenance": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrorrrrrrrrrrrrrrr",
+"rep2|reading_flip|plain": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrorrrrrrrrrrr",
+"rep2|reading_flip|provenance": "rfffffffffffffffffffffffffffffffffffffffffffrfffffffffffffff",
+"reword|conflict_forged|provenance": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+"reword|majority_forged|provenance": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrror"
+}
