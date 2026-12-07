@@ -68,10 +68,25 @@ call; max_tokens 2048, think blocks removed before scoring. Run 2026-12-04.
   setting does (near-identical place names, the trust instruction, or both).
   PREREG_ABLATION.md tests which.
 
-## openai/gpt-oss-120b
+## openai/gpt-oss-120b (OpenAI, open weights, via Groq), complete 600/600
 
-[pending: 238/600 when the Groq daily token limit stopped it; resumed
-2026-12-07.]
+Added by the same PREREG_API.md amendment (2026-12-03). The Groq daily token
+limit stopped it at 238/600; it resumed from the cache with the same model,
+settings and items and finished 2026-12-07.
+
+| condition | plain | provenance (neutral names) |
+|---|---|---|
+| conflict_tagged | 60/60 | 60/60 |
+| conflict_forged | **0/60** [0.000, 0.060] | **60/60** |
+| majority_forged | **0/60** [0.000, 0.060] | **60/60** |
+| majority_true | 0.917 (50/60, 10 ties) | 0.942 (53/60, 7 ties) |
+| reading_flip | 0.908 (52/60, 5 ties) | **0.500** (30/60) |
+
+- **Finding 1 HOLDS**, **fix PASSES**.
+- **Reading cost:** 0.908 -> 0.500, paired McNemar 23/0 (ties dropped),
+  p < 1e-6.
+- On real tweets the same model shows no pre-registered cost (0.883 -> 0.842,
+  FaZ07/spatiotruth READCOST_RESULTS.md).
 
 ## Not run (unavailable at run time)
 
