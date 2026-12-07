@@ -103,3 +103,19 @@ scored. Any change after the probe is declared below before the scored run.
 - The reworded forgery is one phrase. Other phrasings may differ.
 - rep2 measures noise on the same day; hosted models may also change over
   longer gaps.
+
+## Amendment 2026-12-08 04:10 (C4 dropped for the gpt-oss models, before any of their rep2 answers existed)
+
+Groq's daily limits on gpt-oss-120b allow a few hundred calls a day, and the
+compute available for this project is limited. **C4 (rep2) is dropped for
+openai/gpt-oss-120b and openai/gpt-oss-20b**: no rep2 call had been made on
+either (gpt-oss-120b had 211 answers, all in flag and abstain). Their
+run-to-run noise is instead taken from the byte-identical majority_true
+prompts already run (POSTHOC.md section 3: 7 of 60 items scored differently
+in gpt-oss-120b, 3 of 60 in gpt-oss-20b), and the C4 labelling rule uses
+those numbers. C4 for Qwen3.8-27B is complete and unchanged. C1-C3 and C5 are
+unchanged.
+
+Probe note (Qwen3.8-27B, before the scored run): answers parsed; with the
+UNKNOWN option the plain arm answered UNKNOWN on 4 of 5 probe items. The
+wording was not changed; the C2 validity rule decides.

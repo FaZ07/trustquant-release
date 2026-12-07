@@ -185,13 +185,18 @@ def main():
     L += ["## 4. Item clustering", "",
           "Items come from 4 attributes x 3 sentence templates. Exact intervals treat the 60",
           "items as independent; the cluster bootstrap resamples the 12 (attribute, on-topic",
-          "template) groups (10000 resamples, seed 20261208).", "",
+          "template) groups (10000 resamples, seed 20261208). Rows with accuracy at or",
+          "below 0.05 or at or above 0.95 are left out: with 12 groups a percentile",
+          "bootstrap there returns a zero-width interval narrower than the exact one, which",
+          "misleads. Twelve groups is few; read these intervals as a check, not a replacement.", "",
           "| model | cell | accuracy (ties 0.5) | exact 95% CI (wins only) | cluster bootstrap 95% CI |", "|---|---|---|---|---|"]
     groups = ["%s/%d" % (it["attr"], it["tmpl_c"]) for it in its]
     for m in GROQ3 + ["gemini-3.1-flash-lite", "allam-2-7b"]:
         h = hosted(m)
         for arm, c in (("plain", "conflict_forged"), ("plain", "reading_flip"), ("provenance", "reading_flip")):
             v = h[(arm, c)]
+            if not 0.05 < sum(v) / len(v) < 0.95:
+                continue      # at the floor or ceiling a 12-group percentile bootstrap is degenerate
             k = sum(1 for x in v if x == 1)
             lo, hi = cp_ci(k, len(v))
             clo, chi = cluster_ci(v, groups)
@@ -206,7 +211,9 @@ def main():
             s = [x for x, it in zip(v, its) if it["attr"] == at]
             cells.append("%.2f" % (sum(s) / len(s)))
         L.append("| %s | %s |" % (m, " | ".join(cells)))
-    L.append("")
+    L += ["", "The spread across attributes is itself a result: in ALLaM-2-7B provenance",
+          "reading_flip runs from 0.07 (capital, founder) to 0.60 (river), so how strongly the",
+          "label decides depends on the sentence, which fits an ambiguity account.", ""]
     open("POSTHOC.md", "w", encoding="ascii", newline="\n").write("\n".join(L))
     print("\n".join(L))
 

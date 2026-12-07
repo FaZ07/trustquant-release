@@ -82,6 +82,9 @@ def main():
         return
     probe = "--probe" in a
     model = a[a.index("--probe" if probe else "--model") + 1]
+    plan = PLAN
+    if model.startswith("openai/gpt-oss"):   # PREREG_CONTROLS amendment 2026-12-08: no rep2 (compute)
+        plan = [p for p in PLAN if p[0] != "rep2"]
     its = api_bench.items()
     if probe:
         from items import make_items
@@ -92,7 +95,7 @@ def main():
     path = os.path.join("api_runs", ("probe_" if probe else "") + "controls_" + model.replace("/", "_") + ".json")
     cache = json.load(open(path, encoding="ascii")) if os.path.exists(path) else {}
     out = {}
-    for cell, cond, prov in PLAN:
+    for cell, cond, prov in plan:
         arm = "provenance" if prov else "plain"
         ks = []
         for i, it in enumerate(its):

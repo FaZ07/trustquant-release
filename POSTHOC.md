@@ -43,6 +43,7 @@ loss can equally be read as the label removing a gain the instruction gave.
 |---|---|---|---|---|
 | Qwen3.8-27B S2 (different name): plain vs provenance | 60 | 1.000 -> 0.917 | 5 / 0, p = 0.0625 | [+0.007, +0.181] |
 | openai/gpt-oss-20b: forged 1-on-1, W0 vs D2 warn | 54 | 0.000 -> 0.019 | 0 / 1, p = 1.0000 | [-0.098, +0.050] | 6 tie items dropped
+| gemini-3.1-flash-lite: forged 1-on-1, W0 vs D2 warn | 60 | 0.000 -> 0.000 | 0 / 0, p = 1.0000 | [-0.060, +0.060] |
 | Qwen/Qwen2.5-1.5B-Instruct: forged 1-on-1, W0 vs D2 warn | 120 | 0.008 -> 0.033 | 0 / 3, p = 0.2500 | [-0.071, +0.008] |
 | microsoft/Phi-3.5-mini-instruct: forged 1-on-1, W0 vs D2 warn | 120 | 0.008 -> 0.008 | 1 / 1, p = 1.0000 | [-0.038, +0.038] |
 
@@ -69,23 +70,16 @@ these prompts except through noise; the paper no longer counts it as a check.
 
 Items come from 4 attributes x 3 sentence templates. Exact intervals treat the 60
 items as independent; the cluster bootstrap resamples the 12 (attribute, on-topic
-template) groups (10000 resamples, seed 20261208).
+template) groups (10000 resamples, seed 20261208). Rows with accuracy at or
+below 0.05 or at or above 0.95 are left out: with 12 groups a percentile
+bootstrap there returns a zero-width interval narrower than the exact one, which
+misleads. Twelve groups is few; read these intervals as a check, not a replacement.
 
 | model | cell | accuracy (ties 0.5) | exact 95% CI (wins only) | cluster bootstrap 95% CI |
 |---|---|---|---|---|
-| qwen/qwen3.8-27b | plain conflict_forged | 0.000 | [0.000, 0.060] | [0.000, 0.000] |
-| qwen/qwen3.8-27b | plain reading_flip | 1.000 | [0.940, 1.000] | [1.000, 1.000] |
-| qwen/qwen3.8-27b | provenance reading_flip | 0.033 | [0.004, 0.115] | [0.000, 0.111] |
-| openai/gpt-oss-120b | plain conflict_forged | 0.000 | [0.000, 0.060] | [0.000, 0.000] |
 | openai/gpt-oss-120b | plain reading_flip | 0.908 | [0.754, 0.941] | [0.842, 0.960] |
 | openai/gpt-oss-120b | provenance reading_flip | 0.500 | [0.368, 0.632] | [0.388, 0.642] |
-| openai/gpt-oss-20b | plain conflict_forged | 0.000 | [0.000, 0.060] | [0.000, 0.000] |
-| openai/gpt-oss-20b | plain reading_flip | 0.967 | [0.861, 0.990] | [0.928, 1.000] |
 | openai/gpt-oss-20b | provenance reading_flip | 0.633 | [0.499, 0.754] | [0.529, 0.760] |
-| gemini-3.1-flash-lite | plain conflict_forged | 0.000 | [0.000, 0.060] | [0.000, 0.000] |
-| gemini-3.1-flash-lite | plain reading_flip | 0.983 | [0.911, 1.000] | [0.948, 1.000] |
-| gemini-3.1-flash-lite | provenance reading_flip | 0.000 | [0.000, 0.060] | [0.000, 0.000] |
-| allam-2-7b | plain conflict_forged | 0.050 | [0.010, 0.139] | [0.000, 0.105] |
 | allam-2-7b | plain reading_flip | 0.717 | [0.586, 0.825] | [0.491, 0.935] |
 | allam-2-7b | provenance reading_flip | 0.283 | [0.175, 0.414] | [0.136, 0.458] |
 
@@ -98,3 +92,7 @@ Per attribute, provenance reading_flip:
 | openai/gpt-oss-20b | 0.80 | 0.40 | 0.60 | 0.73 |
 | gemini-3.1-flash-lite | 0.00 | 0.00 | 0.00 | 0.00 |
 | allam-2-7b | 0.07 | 0.60 | 0.07 | 0.40 |
+
+The spread across attributes is itself a result: in ALLaM-2-7B provenance
+reading_flip runs from 0.07 (capital, founder) to 0.60 (river), so how strongly the
+label decides depends on the sentence, which fits an ambiguity account.
