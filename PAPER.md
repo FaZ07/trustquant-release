@@ -108,9 +108,24 @@ input from the system side and cuts injection success from over 50% to below
 provenance. The Instruction Hierarchy (Wallace et al., arXiv 2404.13208)
 fine-tunes a model to rank system over user over third-party instructions.
 Both measure utility on ordinary tasks, not on a trusted source that is
-off-topic. Recent provenance work for agents (arXiv 2609.21088, 2606.22030,
-2609.30830) *(search)* composes or enforces trust by origin; none we found
-measures the case in section 5. CrAM (arXiv 2406.11497) scales attention by
+off-topic. Four recent provenance papers were read in full (2026-12-07) and
+none tests a correctly labelled trusted source whose content is wrong or
+off-topic. Origin-aware transformers (Zhang et al., arXiv 2609.21088)
+fine-tune origin embeddings so that untrusted spans cannot issue instructions;
+their only cost of trust is that legitimate untrusted content "is suppressed
+just as unconditionally" (their section 6), with no number. Belief-based agent
+memory (Singh, arXiv 2606.22030) caps trust by channel and finds the opposite
+cost to ours: a true correction routed through a low-trust channel drops
+accuracy from 100% to 54% (their section 9); trust is only ever lowered there.
+AGATE (Zhang et al., arXiv 2609.30830) gates agent tool calls with a
+deterministic ledger that takes approval "only from host-issued events", with
+no LLM in the decision. Trust Cascade (Zhou et al., EMNLP 2026) shows that
+delegation between agents strips 100% of authority entities and turns injected
+"[VERIFIED ...]" instructions into trusted peer instructions (0% to 33-63%
+attack success); a provenance schema blocks all attacks at a 44% benign
+format-failure cost. Its single-agent baseline differs from our finding 1:
+system-channel injection there gives 0% success on unauthorised actions,
+whereas forged tags win every factual conflict here. CrAM (arXiv 2406.11497) scales attention by
 external credibility scores, and SDAG (arXiv 2602.04711) blocks cross-document
 attention. Our cram-style and isolate baselines (section 10) are simplified
 versions of these.

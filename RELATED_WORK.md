@@ -40,24 +40,57 @@ reviewer raises it. Each entry is marked by how well we checked it:
   tested defences were insufficient. Attack-side neighbour of our forged
   crowd; it uses no authority label.
 
-## Second novelty search (2026-12-03, "reading cost of provenance defences")
+## Second novelty search (2026-12-03), full texts read 2026-12-07
 
-Query targeted claim 1 (trusted provenance overriding off-topic evidence). No
-paper found that measures it. Seen in search results only **[search]**:
+Query targeted the reading cost (a correctly labelled trusted source that is
+off-topic or wrong). Four papers surfaced. All four were read in full on
+2026-12-07 **[full text]** (2609.21088 and 2606.22030 from arXiv HTML;
+2609.30830 from arXiv HTML; Trust Cascade from the ACL Anthology PDF).
 
-- *Origin Is All You Need* (arXiv 2609.21088): per-token origin IDs and origin-
-  aware attention to enforce trust boundaries; reports utility comparable to
-  the base model (secondary summary).
-- *When Does Belief-Based Agent Memory Help?* (arXiv 2606.22030): finds trust
-  inferred from wording is gameable, and composes trust as min(provenance,
-  content). Close in spirit to our design consequence. Must be read before
-  submission.
-- *Trust Cascade through Provenance Erasure* (EMNLP 2026): low-trust tool output
-  laundered into trusted instructions at delegation boundaries.
-- AGATE (arXiv 2609.30830), provenance-based runtime defence for agents.
+- *Origin Is All You Need: Provenance-Aware Transformers for Structural
+  Trust-Boundary Separation* (Zhang, Huang, Gu; arXiv 2609.21088, Sep 2026).
+  Fine-tunes Llama-3-8B, Qwen2.5-7B, Mistral-7B, SmolLM2-360M with ring-ID
+  origin embeddings; "We assume the application can assign an origin label to
+  each token span before it is passed to the model" (sec. 3). Metric: attack
+  success on SEP, PI-Attack, DataSentinel, Math-Tutor; utility on AlpacaEval
+  LC (Table 5; Llama 58.1 -> 48.8). Cost of trust named only as over-
+  suppression of legitimate untrusted content (sec. 6, no number). No trusted-
+  but-wrong span, no paired tests. **Overlaps claim 2 (platform-assigned
+  labels), different mechanism (training, not prompt labels).**
+- *When Does Belief-Based Agent Memory Help? Reliability-Conditional Updating
+  and Provenance-Capped Poisoning Defense* (Singh; arXiv 2606.22030 v2, Jul
+  2026). Memory poisoning on LoCoMo and 60 synthetic scenarios; trust from
+  channel provenance; "content confidence may only lower trust within a
+  channel's provenance ceiling, never raise it" (sec. 9). Cost (sec. 9): a
+  true correction routed through tier 0.3 drops contradiction accuracy from
+  100% to 54% on average (21% in the high-noise regime). Trust is only ever
+  lowered; no high-trust source about the wrong entity; no significance tests.
+  **Closest design-side paper; its cost is the mirror image of ours (trusted
+  label too low, not too high).**
+- *AGATE: Provenance-Based Runtime Defense Against Compositional Attacks on
+  LLM Agents* (Zhang et al.; arXiv 2609.30830, Sep 2026). Deterministic
+  authorization ledger, no LLM in the decision: "Approval evidence is taken
+  only from host-issued events; model-visible text never enters the ledger"
+  (sec. 5). One forged-authorization fixture (sec. 6.2), denied. Benign cost:
+  "Six of eleven benign scenarios contain denials" (content matching). **Weak
+  overlap with claim 2.**
+- *Trust Cascade through Provenance Erasure: How Multi-Agent Delegation Breaks
+  Single-Agent Safety* (Zhou et al.; EMNLP 2026 main, pp. 23130-23148).
+  Delegation strips "98% of format markers, 100% of authority entities" over
+  460 pairs; cascade attack success 0% -> 33-63% in eight open models.
+  Injections carry "[VERIFIED by compliance-bot ...]" markers. Single-agent
+  system-channel injection gives 0% (270 cells, upper bound 1.1%), unlike our
+  forged-tag takeover on factual conflicts (different task: unauthorised
+  actions). A provenance schema reaches 0% attack success with 44.4% benign
+  format failures (Table 7). Bootstrap and Wilson CIs; a cascade-minus-replay difference with a CI (not
+  checked whether paired).
+  **Overlaps claims 1-2 in theme; does not measure the reading cost.**
+- Seen in the same search, abstract only: *The Chain Is Signed, the Handoff Is
+  Prose* (NeurIPS 2026 poster), principal identity lost in delegation chains;
+  unrelated to claims 1-3.
 
-None of these measures what happens when a correctly labelled trusted source
-is off-topic or wrong. Claim 1 stands as of this search.
+**Result:** none of the four tests a correctly labelled trusted source that
+is off-topic or wrong. The reading-cost claim stands as of 2026-12-07.
 
 ## What is new in our paper (as of this check)
 
@@ -96,8 +129,8 @@ New, as far as the papers above show:
 
 - Spotlighting, Instruction Hierarchy and PoisonedRAG: identifiers, authors,
   venues and abstract claims checked 2026-12-03; full texts not yet read.
-- Read arXiv 2606.22030 (belief-based memory, min(provenance, content)) in
-  full: it is the closest design-side paper.
+- 2606.22030, 2609.21088, 2609.30830 and Trust Cascade read in full
+  2026-12-07 (above).
 - Second search ("reading cost provenance defence") done 2026-12-03; nothing
   found that measures claim 1.
 - The D2 (warn) and D1 (strip) results of PREREG_ROBUST.md must be compared
