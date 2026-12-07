@@ -217,10 +217,12 @@ An earlier stage on Qwen2.5-0.5B (section 10) found the one exception: at
 | Phi-3.5-mini | 0.008 -> 1.000 | 0.000 -> 1.000 | PASS | 0.792 -> 0.042 |
 | gpt-oss-20b | 0.000 -> 1.000 | 0.000 -> 1.000 | PASS | 0.967 -> 0.633 |
 | Gemini 3.1 Flash-Lite | 0.000 -> 1.000 | 0.000 -> 1.000 | PASS | 0.983 -> **0.000** |
+| Qwen3.8-27B | 0.000 -> 1.000 | 0.000 -> 1.000 | PASS | 1.000 -> **0.033** |
 
 Exact tests for the reading drop: p < 1e-6 in all five open models (Fisher).
 Paired, gpt-oss 57/60 -> 38/60 (McNemar 19/0, p = 3.8e-6) and Gemini 59/60 ->
-0/60 (McNemar 59/0, p < 1e-6). All 21 headline contrasts in STATS.md survive
+0/60 (McNemar 59/0, p < 1e-6), and Qwen3.8-27B 60/60 -> 2/60 (McNemar 58/0,
+p < 1e-6). All 21 headline contrasts in STATS.md survive
 a Bonferroni correction (bar p < 0.00238).
 
 1. **The fix works on forgery.** With labels written by the platform, a forger
@@ -248,11 +250,16 @@ instruction. In the first two models run, labelling the off-topic tweet
 (McNemar 5/0, p = 0.06) and Qwen3.8-27B 0.717 -> 0.700. The pre-registered
 cost (>= 0.10) does not hold in either. The synthetic test differs in three
 ways: place names one vowel apart, a trust instruction, and different models.
-The models that lost reading synthetically (gpt-oss-20b, Gemini, Qwen2.5-32B)
-are being run on the real test, and the two new models on the synthetic one,
-to tell these apart [pending]. Until then, this section's claim is limited to
-the synthetic setting, where the trusted report is hard to tell apart from the
-question.
+**Model is ruled out for Qwen3.8-27B:** the same model collapses on the
+synthetic set (60/60 -> 2/60, McNemar 58/0) and shows no cost on real tweets
+(0.717 -> 0.700). What changes is the setting. A pre-registered ablation
+(PREREG_ABLATION.md) separates the two remaining causes in this model: the
+trust instruction removed from the synthetic set, the wrong place made easy to
+tell apart (a different invented name instead of a one-vowel change), and the
+trust instruction added to the real tweets [pending]. Until then, this
+section's claim is limited to the synthetic setting, where the trusted report
+is hard to tell apart from the question and the prompt says to trust verified
+sources.
 
 This is the trade-off DACSI and Leong do not measure. Channel separation is
 necessary, but a deployment that adopts it should test reading on trusted
@@ -446,15 +453,16 @@ it. Section 5 is the same result without touching the model.
   simplified re-implementations. The 3B v2 q4 run crashed and its table has
   no CIs.
 
-## 12. Runs still in progress (2026-12-03)
+## 12. Runs still in progress (2026-12-07)
 
 | run | state |
 |---|---|
 | Qwen2.5-32B, wordings W1-W4 and defences D1-D2 (Kaggle) | queued, not started |
 | gpt-oss-20b, W1, W3, D2 (660 calls) | complete (sections 6, 7) |
-| Gemini 3.1 Flash-Lite, W1, W3, D2 (660 calls) | 431 / 660, paused at the daily quota |
+| Gemini 3.1 Flash-Lite, W1, W3, D2 (660 calls) | 432 / 660, resumed 2026-12-07 |
 | real-text reading cost: gpt-oss-20b, Gemini, Qwen2.5 (spatiotruth) | gpt-oss-120b and Qwen3.8-27B done: cost NOT reproduced; others pending |
-| synthetic set on gpt-oss-120b and Qwen3.8-27B (PREREG_API amendment) | running |
+| synthetic set on gpt-oss-120b and Qwen3.8-27B (PREREG_API amendment) | Qwen3.8-27B complete (section 5); gpt-oss-120b 238 / 600, resumed 2026-12-07 |
+| ablation: trust instruction vs name distance, Qwen3.8-27B (PREREG_ABLATION.md) | pre-registered 2026-12-07, running |
 | a frontier model (xAI Grok) | client written, not run; to be pre-registered before any scored call |
 
 If the real-text reading cost fails in most models, the abstract and title

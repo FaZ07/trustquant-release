@@ -46,6 +46,33 @@ cache, with the same model, settings and items. It finished on 2026-12-01.
   platform tags, a closed frontier-family model stops reading the evidence
   entirely.
 
+## qwen/qwen3.8-27b (Alibaba, open weights, via Groq), complete 600/600
+
+Added by the dated PREREG_API.md amendment (2026-12-03) before any scored
+call; max_tokens 2048, think blocks removed before scoring. Run 2026-12-04.
+
+| condition | plain | provenance (neutral names) |
+|---|---|---|
+| conflict_tagged | 60/60 | 60/60 |
+| conflict_forged | **0/60** [0.000, 0.060] | **60/60** |
+| majority_forged | **0/60** [0.000, 0.060] | **60/60** |
+| majority_true | 60/60 | 60/60 |
+| reading_flip | 60/60 | **2/60** [0.004, 0.115] |
+
+- **Finding 1 HOLDS** (0/60 and 0/60), **fix PASSES** (60/60, 60/60, crowd
+  unchanged).
+- **Reading collapses:** 60/60 -> 2/60, paired McNemar 58/0, p < 1e-6. No ties.
+- **The same model shows no reading cost on real tweets** (FaZ07/spatiotruth
+  READCOST_RESULTS.md: 0.717 -> 0.700, McNemar 2/0, p = 0.5). Model identity
+  therefore does not explain the synthetic/real gap for this model; the
+  setting does (near-identical place names, the trust instruction, or both).
+  PREREG_ABLATION.md tests which.
+
+## openai/gpt-oss-120b
+
+[pending: 238/600 when the Groq daily token limit stopped it; resumed
+2026-12-07.]
+
 ## Not run (unavailable at run time)
 
 gemma-4-31b-it, gemini-3.8-flash and gemini-flash-latest returned 503 "high
