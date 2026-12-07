@@ -1,0 +1,66 @@
+# Ablation: trust instruction vs name distance (PREREG_ABLATION.md)
+
+Rules committed in PREREG_ABLATION.md (c346e22) before any scored call and
+applied unchanged. Probe (5 fresh items per cell) parsed cleanly; no
+probe-stage change. Model qwen/qwen3.8-27b via Groq, temperature 0, run
+2026-12-07. Synthetic: n = 60, same items as API_RESULTS.md, answers in
+`api_runs/ablate_qwen_qwen3.8-27b.json` (`python ablate.py --model
+qwen/qwen3.8-27b` re-scores from the cache). Real: n = 120 HumAID pairs,
+FaZ07/spatiotruth `readcost.py --instr` (cache not in git: tweet text).
+
+## Results
+
+| cell | wrong report about | trust instruction | plain / none | provenance / trusted_off | paired McNemar | verdict |
+|---|---|---|---|---|---|---|
+| existing (API_RESULTS.md) | name one vowel away | yes | 60/60 | **2/60** | 58/0, p < 1e-6 | collapse |
+| **S1** | name one vowel away | **no** | 59/60 | **16/60** [0.161, 0.397] | 43/0, p < 1e-6 | A1: **partial** |
+| **S2** | **different name** | yes | 60/60 | **55/60** [0.816, 0.972] | 5/0, p = 0.0625 | A2: reading **KEPT** |
+| existing real (READCOST_RESULTS.md) | different real place | no | 86/120 | 84/120 | 2/0, p = 0.5 | no cost |
+| **R** (real) | different real place | **yes** | 99/120 [0.745, 0.888] | **84/120** [0.610, 0.780] | 15/0, p = 6.1e-5 | A3: cost **HOLDS** (0.125), no collapse |
+
+Contrasts between provenance arms (same items, paired):
+- Instruction removed (existing vs S1): 2/60 -> 16/60, McNemar 0/14, p = 1e-4.
+- Name made distinct (existing vs S2): 2/60 -> 55/60, McNemar 0/53, p < 1e-6.
+
+Real arm R by half: gold YES (the on-topic tweet reports damage, from an
+unverified account; the verified off-topic tweet reports none) 40 -> 25 of 60;
+gold NO 59 -> 59 of 60. **All 15 losses are real damage reports dismissed**
+because a verified account elsewhere did not report damage.
+
+## Against the predictions (written before the run)
+
+- A1 predicted partial or KEPT: **partial** (0.267). Correct.
+- A2 predicted collapse or partial: **KEPT** (0.917). **Wrong.**
+- A3 predicted holds: **holds** (0.125 >= 0.10). Correct.
+
+## What this says
+
+1. **Name similarity drives the synthetic collapse.** With a clearly
+   different name for the wrong report, the model reads (55/60) even under
+   the trust instruction. With the near name, it follows the trusted report
+   with the instruction (2/60) and mostly without it (16/60).
+2. **The trust instruction carries a cost to real text.** On real tweets
+   about clearly different places, the same instruction that deployments use
+   with provenance labels ("trust verified accounts") cost 15 of 99 correct
+   answers (p = 6.1e-5), all of them real damage reports from unverified
+   accounts. Without the instruction there was no cost (2/0).
+3. So the reading cost is real but conditional: total when the trusted
+   report is hard to tell apart from the question; moderate (12.5 points) on
+   real text when the prompt says to trust verified sources; absent on real
+   text without that rule.
+
+## Paper consequence (PREREG_ABLATION.md, fixed before the run)
+
+A3 holds, so the lead claim is restated as: platform labels plus the trust
+rule they are deployed with override evidence, on synthetic and real text,
+with the size reported per setting (collapse on near-identical names, 0.125
+on real tweets). A2 KEPT is reported as a failed prediction and limits the
+synthetic collapse to near-identical names.
+
+## Limits
+
+- One model. The real-text arm R ran only in Qwen3.8-27B.
+- S2 names are invented; "different" means another random name.
+- Qwen3.8-27B's none accuracy rose from 0.717 (no instruction) to 0.825 with
+  the instruction; the cost is measured within arm R (paired), not across
+  prompts.

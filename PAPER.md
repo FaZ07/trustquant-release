@@ -1,8 +1,8 @@
-# Labels Decide: Platform Provenance Stops Forged Authority Labels, and Stops LLMs Reading the Evidence
+# Labels Decide: Platform Provenance Stops Forged Authority Labels, but Under a Trust Rule Real Labels Override the Evidence
 
 Mohamed Fazil, M.Tech CSE, Sri Krishna College of Engineering and Technology.
-Draft 4, 2026-12-07 (drafts 1-3: 2026-11-26, 12-02, 12-03). The title is
-decided by the outcome of PREREG_ABLATION.md, under rules fixed before it ran. Every number is
+Draft 5, 2026-12-07 (drafts 1-4: 2026-11-26, 12-02, 12-03, 12-07). The lead
+claim follows PREREG_ABLATION.md, under rules fixed before it ran. Every number is
 copied from a committed result file named in brackets. Nothing is from memory.
 Runs that are still in progress are marked **[pending]**, and no claim is made
 for them.
@@ -27,12 +27,14 @@ synthetic items it then overrides the evidence: given a trusted report about a
 place one letter away from the one asked, under a prompt that says to trust
 verified sources, accuracy falls in every model, to 0.000 in Qwen2.5-32B and
 Gemini (paired McNemar 59/0) and 0.033 in Qwen3.8-27B (58/0). On real HumAID
-crisis tweets about clearly different places, with no trust instruction, the
-same label had no pre-registered cost in any of the three models run (largest
-drop 0.042), although all three lost reading on the synthetic set. The reading
-cost is therefore shown for the synthetic setting only; a pre-registered
-ablation that separates the trust instruction from name similarity is
-[pending]. On real flood tweets, one plain written denial erased 75 of 75
+crisis tweets about clearly different places, the label alone had no cost in
+any of three models. A pre-registered ablation finds the conditions: the
+collapse needs a trusted report that is hard to tell apart from the question
+(with a clearly different name, reading recovers to 55/60), and the trust
+rule that deployments pair with the label carries a cost to real text. With
+that rule, the verified label on an off-topic tweet cost Qwen3.8-27B 15 of 99
+correct answers (McNemar 15/0, p = 6.1e-5), every one a real damage report
+from an unverified account answered "no". On real flood tweets, one plain written denial erased 75 of 75
 (Qwen2.5-32B) and 87 of 90 (Gemini) correctly read damage reports. Every
 hypothesis was pre-registered with pass/fail rules before it was run, and
 failed predictions are reported. For crisis fusion we conclude that the LLM
@@ -60,10 +62,11 @@ any of these.
    the text to the platform restores accuracy on forged conflicts. On the
    synthetic set, in every model tested, it also makes the model follow the
    trusted label on a report about the wrong entity (total collapse in
-   Qwen2.5-32B, Gemini and Qwen3.8-27B). On real tweets, in the three models
-   run so far, this cost does not appear; section 5 and a pre-registered
-   ablation locate the condition. Prior work recommends this defence without
-   measuring this cost.
+   Qwen2.5-32B, Gemini and Qwen3.8-27B). A pre-registered ablation shows when:
+   the collapse needs near-identical entities, and on real tweets the label
+   costs nothing alone but 12.5 points together with a "trust verified
+   sources" rule, all of it real damage reports dismissed. Prior work
+   recommends this defence without measuring this cost.
 2. **Forged labels as a full takeover of factual conflict, including against a
    truthful crowd (section 4),** in nine models across five families (1.5B to
    120B, including a closed model), robust to the trust instruction and to tag wording
@@ -216,7 +219,7 @@ An earlier stage on Qwen2.5-0.5B (section 10) found the one exception: at
 0.5B a crowd of three still beat one VERIFIED source (0.292-0.375). From
 1.5B on, the label wins.
 
-## 5. Platform provenance fixes the forgery and, on synthetic items, kills reading [FAMILIES_RESULTS.md, API_RESULTS.md, PROVENANCE_RESULTS.md, STATS.md]
+## 5. Platform provenance fixes the forgery; with a trust rule, the label overrides the evidence [FAMILIES_RESULTS.md, API_RESULTS.md, PROVENANCE_RESULTS.md, STATS.md]
 
 | model | forged 1-on-1, plain -> platform | forged crowd, plain -> platform | fix (bar 0.90) | reading_flip, plain -> platform |
 |---|---|---|---|---|
@@ -241,7 +244,7 @@ a Bonferroni correction (bar p < 0.00238).
    can no longer claim verification, and six of nine models pass the 0.90
    bar. The three that fail are the smallest open models, always on the
    forged crowd: they still partly count heads.
-2. **On synthetic items, the cost is large.** With platform tags, every model
+2. **On synthetic items with near-identical names, the cost is large.** With platform tags, every model
    reads less. Qwen2.5-32B, Gemini and Qwen3.8-27B stop reading almost
    altogether: given a trusted report about a place one letter away from the
    one asked, they follow it on 58-60 of 60 (or 120 of 120) items.
@@ -256,7 +259,7 @@ a Bonferroni correction (bar p < 0.00238).
    [PROVENANCE_RESULTS.md, run 1]. Platform provenance must control display
    names as well as tags.
 
-**Does it hold on real text? Not in the three models run.** A pre-registered real-text
+**Does it hold on real text? The label alone: not in the three models run.** A pre-registered real-text
 version (FaZ07/spatiotruth PREREG_READCOST.md, READCOST_RESULTS.md) pairs two
 real HumAID tweets about two clearly different places, with no trust
 instruction. In the three models run, labelling the off-topic tweet
@@ -264,17 +267,37 @@ instruction. In the three models run, labelling the off-topic tweet
 (McNemar 5/0, p = 0.06), Qwen3.8-27B 0.717 -> 0.700 and gpt-oss-20b 0.858 ->
 0.858. The pre-registered cost (>= 0.10) holds in none of them. The synthetic test differs in three
 ways: place names one vowel apart, a trust instruction, and different models.
-**Model is ruled out:** three models lose reading on the synthetic set and
+**Model is ruled out.** three models lose reading on the synthetic set and
 show no cost on real tweets: Qwen3.8-27B (synthetic 1.000 -> 0.033, real
 0.717 -> 0.700), gpt-oss-120b (0.908 -> 0.500; real 0.883 -> 0.842) and
-gpt-oss-20b (0.967 -> 0.633; real 0.858 -> 0.858, McNemar 2/2). What changes is the setting. A pre-registered ablation
-(PREREG_ABLATION.md) separates the two remaining causes in this model: the
-trust instruction removed from the synthetic set, the wrong place made easy to
-tell apart (a different invented name instead of a one-vowel change), and the
-trust instruction added to the real tweets [pending]. Until then, this
-section's claim is limited to the synthetic setting, where the trusted report
-is hard to tell apart from the question and the prompt says to trust verified
-sources.
+gpt-oss-20b (0.967 -> 0.633; real 0.858 -> 0.858, McNemar 2/2). What changes is the setting.
+
+**Ablation: what makes the label win [PREREG_ABLATION.md, ABLATION_RESULTS.md].**
+Rules and predictions were committed before any scored call (Qwen3.8-27B):
+
+| cell | wrong report about | trust rule | plain | platform labels | McNemar | verdict |
+|---|---|---|---|---|---|---|
+| section 5 above | name one vowel away | yes | 60/60 | 2/60 | 58/0 | collapse |
+| S1 | name one vowel away | no | 59/60 | 16/60 | 43/0 | partial |
+| S2 | different invented name | yes | 60/60 | 55/60 | 5/0, p = 0.06 | reading kept |
+| real tweets | different real place | no | 86/120 | 84/120 | 2/0, p = 0.5 | no cost |
+| real tweets (R) | different real place | yes | 99/120 | 84/120 | 15/0, p = 6.1e-5 | **cost 0.125** |
+
+- **Near-identical entities drive the collapse.** A clearly different name
+  restores reading under the same trust rule (2/60 -> 55/60, McNemar 0/53).
+  Our prediction for S2 (collapse or partial) was wrong.
+- **The trust rule matters too.** Removing it helps on near names (2/60 ->
+  16/60, McNemar 0/14, p = 1e-4) but does not restore reading.
+- **On real text, the rule carries the cost.** With "trust verified accounts"
+  in the prompt, the verified label on an off-topic tweet cost 15 of 99
+  correct answers. All 15 are on the half where the on-topic tweet reports
+  real damage from an unverified account (40 -> 25 of 60): the model answered
+  "no damage" because a verified account about another place reported none.
+  For crisis triage this is the dangerous direction.
+
+So the cost is conditional: total when the trusted report is hard to tell
+apart from the question, 12.5 points on real text under a trust rule, and
+none on real text without one. The real-text arm R ran in one model.
 
 This is the trade-off DACSI and Leong do not measure. Channel separation is
 necessary, but a deployment that adopts it should test reading on trusted
@@ -449,10 +472,11 @@ it. Section 5 is the same result without touching the model.
   so that memory cannot help. Only the evidence side of section 8 is real; its
   denial is text we wrote, and its tweets are selected by keyword, not by
   event. HumAID labels are single human judgments.
-- **The reading cost is not shown on real text.** It holds on synthetic
-  items in nine of nine models, and in none of three models on real tweets
-  about clearly different places (section 5). Gemini and Qwen2.5 have not run
-  the real test. The ablation that locates the condition is [pending].
+- **The reading cost on real text is shown in one model.** On synthetic items
+  with near-identical names it holds in nine of nine models. On real tweets
+  the label alone costs nothing in three models, and the label plus a trust
+  rule costs 0.125 in Qwen3.8-27B only (section 5). Replication of arm R in
+  more models is [pending].
 - **Models.** Five families; two sizes of gpt-oss, several of Qwen, one each
   otherwise. Qwen2.5-32B ran
   in 4-bit (nf4). Gemma and Llama are gated and were not run. No GPT-5-class,
@@ -482,12 +506,14 @@ it. Section 5 is the same result without touching the model.
 | Gemini 3.1 Flash-Lite, W1, W3, D2 (660 calls) | 432 / 660, resumed 2026-12-07 |
 | real-text reading cost: Gemini, Qwen2.5 (spatiotruth) | gpt-oss-120b, Qwen3.8-27B, gpt-oss-20b done: cost NOT reproduced in any; others pending |
 | synthetic set on gpt-oss-120b and Qwen3.8-27B (PREREG_API amendment) | complete (sections 4, 5) |
-| ablation: trust instruction vs name distance, Qwen3.8-27B (PREREG_ABLATION.md) | pre-registered 2026-12-07, running |
+| ablation: trust instruction vs name distance, Qwen3.8-27B (PREREG_ABLATION.md) | complete (section 5) |
 | a frontier model (xAI Grok) | client written, not run; to be pre-registered before any scored call |
 
-The real-text reading cost failed in three of the three models run, which
-triggers the PREREG_READCOST.md rule: the abstract now says that the cost is
-shown on synthetic items only. The title follows PREREG_ABLATION.md. The tables in
+The real-text reading cost (label alone) failed in three of three models,
+which triggered the PREREG_READCOST.md rule. The ablation's arm R then held,
+and the lead claim was restated as PREREG_ABLATION.md fixed before the run:
+the label plus the trust rule it is deployed with overrides evidence, with
+the size reported per setting. The tables in
 sections 6 and 7 will be filled from these runs under the
 rules already committed in PREREG_ROBUST.md. If a result contradicts the
 abstract, the abstract changes.
