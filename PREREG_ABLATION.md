@@ -108,3 +108,17 @@ reports the count (k of n models); if A3 holds in fewer than half of the
 usable models, the abstract says the real-text cost is model-dependent.
 Gemini models without the instruction (the plain real-text test) are run
 where quota allows, as PREREG_READCOST.md already lists Gemini.
+
+## Amendment 2 2026-12-08 (Gemini Flash models dropped, before any of their scored answers was looked at)
+
+The AI Studio rate-limit page for our key (free tier, checked 2026-12-08)
+lists gemini-3.6-flash and gemini-4-hydrogen at 20 requests per day, and
+gemini-3.1-flash-lite at 500 per day shared with the robustness run. Arm R is
+240 calls per model. **gemini-3.6-flash and gemini-3.1-flash-lite are dropped
+from the arm R replication.** gemini-3.6-flash had 8 of 240 answers cached
+when it hit the daily limit; they were not scored or read, and are not
+reported. The replication is now: gpt-oss-120b, gpt-oss-20b (Groq) and
+gemini-4-hydrogen (Gemini API, about 12 days at 20 per day). gpt-oss-120b had
+finished before this amendment; its result does not change the list. The
+k-of-n rule above is unchanged; n counts only models that finish all 240
+calls, and a model that does not finish is reported as not run.
