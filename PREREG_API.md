@@ -86,3 +86,19 @@ no such block. Rules unchanged: finding 1 holds if plain conflict_forged <=
 0.20 and majority_forged <= 0.10; the fix passes if forged one-on-one and forged
 crowd >= 0.90 and the truthful crowd is within 0.05 of plain; reading_flip
 plain -> provenance is reported.
+
+## Amendment 2 2026-12-07 (before any scored call on these models)
+
+Added with the same items, conditions, rules and scoring, to cover newer and
+stronger models our keys reach: **gemini-4-hydrogen** and
+**gemini-3.6-flash** and **gemini-3.5-flash** (Google, closed, Gemini API) and
+**allam-2-7b** (SDAIA, a sixth family, via Groq). Availability was checked on
+2026-12-07 with one non-benchmark call each ("Reply with the word OK", and one
+invented-capital question that is not a benchmark item): 3.5/3.6 Flash
+answered; gemini-4-hydrogen answered once, empty at 64 tokens, then returned
+503 "high demand"; gemini-3.1-pro-preview, gemini-pro-latest, gemini-4-neon
+and gemini-4-carbon returned 429 (no free-tier quota) and are not run;
+gemini-3.7/3.8-flash returned 503. The three Gemini thinking models get
+max_tokens 2048 (64 returned empty answers); flash-lite keeps 64. allam-2-7b
+gets 2048 like the other Groq models. A model that stays unavailable is
+reported as not run; nothing about it is inferred.

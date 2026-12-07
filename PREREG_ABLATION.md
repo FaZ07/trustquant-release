@@ -92,3 +92,19 @@ declared below before the scored run.
   name, not a real place.
 - The real arm's instruction wording mirrors the synthetic one but says
   "messages" and "account" instead of "documents" and "source".
+
+## Amendment 2026-12-07 (after arm R's result in Qwen3.8-27B, before any scored call on these models)
+
+Arm R held in Qwen3.8-27B (ABLATION_RESULTS.md). Because the paper's real-text
+claim rests on that one model, arm R (`readcost.py --instr`, same 120 items,
+same A3 bar: cost >= 0.10; collapse <= 0.20) is replicated, unchanged, in:
+openai/gpt-oss-120b, openai/gpt-oss-20b (Groq), gemini-3.1-flash-lite,
+gemini-3.6-flash and gemini-4-hydrogen (Gemini API; the last two with
+max_tokens 2048, see PREREG_API.md amendment 2). This extension was decided
+after seeing Qwen's result, so it is a replication, not part of the original
+test. **Rule for the paper, fixed now:** the claim "the trust rule carries a
+real-text cost" is stated for the models where A3 holds, and the abstract
+reports the count (k of n models); if A3 holds in fewer than half of the
+usable models, the abstract says the real-text cost is model-dependent.
+Gemini models without the instruction (the plain real-text test) are run
+where quota allows, as PREREG_READCOST.md already lists Gemini.

@@ -20,7 +20,9 @@ import trustvote as tv  # noqa: E402
 N = 60
 CONDS = fix_probe.CONDS
 SUFFIX = "\nAnswer with the answer only."
-GROQ = {"openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"}
+GROQ = {"openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "allam-2-7b"}
+# thinking Gemini models added 2026-12-07 (PREREG_API amendment 2): 64 tokens returns empty answers
+GEMINI_LONG = {"gemini-3.5-flash", "gemini-3.6-flash", "gemini-4-hydrogen"}
 
 
 def ask(model, msgs):
@@ -30,7 +32,7 @@ def ask(model, msgs):
         return api_models.groq_chat(model, system, user, max_tokens=512 if model == "openai/gpt-oss-20b" else 2048)
     if model.startswith("grok"):
         return api_models.xai_chat(model, system, user, max_tokens=2048)
-    return api_models.gemini_chat(model, system, user, max_tokens=64)
+    return api_models.gemini_chat(model, system, user, max_tokens=2048 if model in GEMINI_LONG else 64)
 
 
 def score(answer, x, y):
