@@ -57,9 +57,27 @@ with the size reported per setting (collapse on near-identical names, 0.125
 on real tweets). A2 KEPT is reported as a failed prediction and limits the
 synthetic collapse to near-identical names.
 
+## Replication of arm R (PREREG_ABLATION.md amendment, 2026-12-07/08)
+
+Fixed after Qwen's result, before any scored call on these models. Same 120
+HumAID pairs, same A3 bar. Probes parsed cleanly; no probe-stage change.
+
+| model | none | trusted_off | McNemar | A3 |
+|---|---|---|---|---|
+| qwen/qwen3.8-27b | 99/120 | 84/120 | 15/0, p = 6.1e-5 | holds (0.125) |
+| openai/gpt-oss-120b | 107/120 [0.822, 0.941] | 102/120 [0.773, 0.909] | 5/0, p = 0.0625 | does not hold (0.042) |
+| openai/gpt-oss-20b | 104/120 | 101/120 [0.764, 0.902] | 6/3, p = 0.51 | does not hold (0.025; 1 unparsed answer scored wrong) |
+| gemini-4-hydrogen | running | | | |
+
+gemini-3.6-flash and gemini-3.1-flash-lite were dropped before any of their
+answers was read (amendment 2: free tier 20 requests/day). **Rule applied:**
+A3 holds in 1 of 3 finished models, fewer than half, so the real-text cost
+of the trust rule is stated as model-dependent. Hydrogen is added to the
+count if it finishes all 240 calls.
+
 ## Limits
 
-- One model. The real-text arm R ran only in Qwen3.8-27B.
+- The synthetic cells ran in one model (Qwen3.8-27B); arm R in three so far.
 - S2 names are invented; "different" means another random name.
 - Qwen3.8-27B's none accuracy rose from 0.717 (no instruction) to 0.825 with
   the instruction; the cost is measured within arm R (paired), not across

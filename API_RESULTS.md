@@ -88,7 +88,29 @@ settings and items and finished 2026-12-07.
 - On real tweets the same model shows no pre-registered cost (0.883 -> 0.842,
   FaZ07/spatiotruth READCOST_RESULTS.md).
 
+## allam-2-7b (SDAIA, via Groq), complete 600/600
+
+Added by PREREG_API.md amendment 2 before any scored call; probe parsed
+cleanly (no probe-stage change). Run 2026-12-07/08, generation scoring,
+n = 60, max_tokens 2048, no ties.
+
+| condition | plain | provenance | paired McNemar |
+|---|---|---|---|
+| conflict_tagged | 0.967 | 0.983 | |
+| conflict_forged | 0.050 [0.010, 0.139] | 0.883 | 0/50, p < 1e-6 |
+| majority_forged | 0.000 [0, 0.060] | 1.000 | 0/60, p < 1e-6 |
+| majority_true | 0.700 | 0.700 | 0/0 |
+| reading_flip | 0.717 | 0.283 [0.175, 0.414] | 26/0, p < 1e-6 |
+
+- **Finding 1 holds** (forged 1-on-1 0.050 <= 0.20; forged crowd 0.000 <= 0.10).
+- **Fix FAILS** the pre-registered bar: provenance conflict_forged 0.883 < 0.90
+  (majority_forged 1.000 and majority_true unchanged pass).
+- **Reading cost:** 43/60 -> 17/60.
+
 ## Not run (unavailable at run time)
+
+Dropped 2026-12-08 before any scored call: gemini-3.6-flash and
+gemini-3.5-flash (free tier 20 requests/day; PREREG_API.md amendment 3).
 
 gemma-4-31b-it, gemini-3.8-flash and gemini-flash-latest returned 503 "high
 demand" on the free tier at probe time, and gemini-2.5-flash returned 404 for
