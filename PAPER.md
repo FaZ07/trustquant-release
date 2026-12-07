@@ -65,8 +65,8 @@ answer, and at what cost.
 
 ## 2. Related work [RELATED_WORK.md; arXiv IDs re-checked 2026-12-08]
 
-Every arXiv ID below was re-checked against the arXiv API on 2026-12-08 (19
-of 19 resolve to the titles described). *(search)* marks papers seen in
+Every arXiv ID below was re-checked against the arXiv API on 2026-12-08 (22
+of 22 resolve to the titles described). *(search)* marks papers seen in
 search results only.
 
 **Knowledge conflicts and distraction.** Models faced with conflicting
@@ -75,6 +75,20 @@ et al., ICLR 2024, arXiv 2305.13300); Xu et al. (EMNLP 2024, arXiv
 2403.08319) survey context-memory and inter-context conflicts. Irrelevant
 context distracts models (Shi et al., ICML 2023, arXiv 2302.00093); our
 near-name report is a trusted, irrelevant document of this kind.
+
+**Out-of-scope context and entity attribution (closest to our second
+finding).** MisleadQA (arXiv 2610.24851) shows that true context about a
+different entity, time or place misleads six open models in 29.3% of cases,
+and that adding the gold context nearly removes the effect; it uses no source
+labels. Deceptive Grounding (arXiv 2607.09349) names entity-attribution
+failure in clinical RAG (evidence about drug Y presented for drug X, 8-87%
+across 13 models) and shows that checking that evidence applies to the
+queried entity detects it; it uses no credibility or provenance labels. Both
+were checked against the arXiv API and their full text on 2026-12-08.
+Toponym ambiguity is an established problem in crisis geoparsing (e.g.
+DisasterTD, arXiv 2607.24856). Our plain arm agrees with MisleadQA (with the
+on-topic report present, the off-topic one is set aside: 60/60); what is new
+is that a platform trust label on the off-topic report undoes this.
 
 **Source preference and authority cues.** Schuster et al. (arXiv 2601.03746)
 show that 13 open models follow a source-credibility hierarchy and that

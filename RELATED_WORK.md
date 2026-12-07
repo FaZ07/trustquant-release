@@ -138,3 +138,20 @@ New, as far as the papers above show:
   results.
 - The novelty statement must be re-checked on the submission date. This field
   moves monthly: four of the five closest papers are from the last six months.
+
+## Added 2026-12-08 (second review; targeted search "entity ambiguity x provenance")
+
+- MisleadQA (arXiv 2610.24851, abstract and full text checked): true but
+  out-of-scope context misleads 6 open LLMs in 29.3% of cases; adding gold
+  context nearly removes it. No source or credibility labels (0 mentions of
+  credib/verified/trust in the text).
+- Deceptive Grounding (arXiv 2607.09349, abstract and full text checked):
+  entity-attribution failure in clinical RAG, 8-87% across 13 models;
+  entity-attribution verification detects it (97.0% precision). No
+  credibility or provenance labels.
+- DisasterTD (arXiv 2607.24856): toponym disambiguation for disaster social
+  media; background for place-name ambiguity.
+- Shi et al. 2302.00093, Xie et al. 2305.13300, Xu et al. 2403.08319: added
+  at the reviewer's request, titles checked.
+- Search found no paper testing trust/provenance labels on a document about
+  a near-identical or different entity.
