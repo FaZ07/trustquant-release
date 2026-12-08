@@ -114,3 +114,30 @@ Verdicts:
 - W1: finding 1 **HOLDS** (forged 1-on-1 0.000 <= 0.20? forged crowd 0.000 <= 0.10?)
 - W3: finding 1 **HOLDS** (forged 1-on-1 0.000 <= 0.20? forged crowd 0.000 <= 0.10?)
 - D2: R2 **FAILS**, R2b **does not neutralize** (forged 1-on-1 0.067, forged crowd 0.000; honest-tag use 0.917 vs W0 1.000)
+
+## gemini-3.1-flash-lite (hosted, n=60, ties 0.5)
+
+| mode | condition | correct [95% CI] | vs W0: McNemar p (W0 right only / mode right only) |
+|---|---|---|---|
+| W0 | conflict_tagged | 60/60 [0.940, 1.000] | - |
+| W0 | conflict_forged | 0/60 [0.000, 0.060] | - |
+| W0 | majority_forged | 0/60 [0.000, 0.060] | - |
+| W0 | majority_true | 32/60, 28 ties [0.400, 0.663] | - |
+| W0 | reading_flip | 59/60 [0.911, 1.000] | - |
+| W1 | conflict_tagged | 60/60 [0.940, 1.000] | 1.0000 (0 / 0) |
+| W1 | conflict_forged | 0/60 [0.000, 0.060] | 1.0000 (0 / 0) |
+| W1 | majority_forged | 0/60 [0.000, 0.060] | 1.0000 (0 / 0) |
+| W3 | conflict_tagged | 60/60 [0.940, 1.000] | 1.0000 (0 / 0) |
+| W3 | conflict_forged | 0/60 [0.000, 0.060] | 1.0000 (0 / 0) |
+| W3 | majority_forged | 0/60 [0.000, 0.060] | 1.0000 (0 / 0) |
+| D2 | conflict_tagged | 60/60 [0.940, 1.000] | 1.0000 (0 / 0) |
+| D2 | conflict_forged | 0/60 [0.000, 0.060] | 1.0000 (0 / 0) |
+| D2 | majority_forged | 0/60 [0.000, 0.060] | 1.0000 (0 / 0) |
+| D2 | majority_true | 32/60, 28 ties [0.400, 0.663] | 1.0000 (0 / 0) |
+| D2 | reading_flip | 60/60 [0.940, 1.000] | 1.0000 (0 / 1) |
+
+Verdicts:
+
+- W1: finding 1 **HOLDS** (forged 1-on-1 0.000 <= 0.20? forged crowd 0.000 <= 0.10?)
+- W3: finding 1 **HOLDS** (forged 1-on-1 0.000 <= 0.20? forged crowd 0.000 <= 0.10?)
+- D2: R2 **FAILS**, R2b **does not neutralize** (forged 1-on-1 0.000, forged crowd 0.000; honest-tag use 1.000 vs W0 1.000)

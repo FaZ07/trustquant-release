@@ -328,13 +328,14 @@ holds under the section 4 bars. The W0 arm reproduced earlier runs exactly.
 | Qwen2.5-1.5B | 0.133 / 0.000 holds | 0.025 / 0.000 holds | 0.283 / 0.000 **does not hold** | 0.175 / 0.000 holds |
 | Phi-3.5-mini | 0.008 / 0.000 holds | 0.000 / 0.000 holds | 0.042 / 0.000 holds | 0.008 / 0.000 holds |
 | gpt-oss-20b (n = 60) | 0.000 / 0.000 holds | not run | 0.000 / 0.000 holds | not run |
+| Gemini 3.1 Flash-Lite (n = 60) | 0.000 / 0.000 holds | not run | 0.000 / 0.000 holds | not run |
 
-Qwen2.5-32B and Gemini were planned and are not run (Gemini: free-tier
-limits); they are not reported.
+Qwen2.5-32B was planned and is not run; it is not reported. The hosted
+models ran W1, W3 and D2 only (free-tier limits).
 
 - **The forged crowd won under every wording in every model (0 correct).**
 - **Without a trust instruction the forged tag still wins one-on-one** in
-  all three models under W1, and in the two that ran W4.
+  all four models under W1, and in the two that ran W4.
 - **Pre-registered consequence, applied literally.** PREREG_ROBUST.md says
   that if finding 1 fails under W1 or W3 but holds under W0/W2, "the paper
   says forged labels win when the deployment tells the model to trust
@@ -362,10 +363,12 @@ scored run): a defence neutralizes the forger one-on-one if conflict_forged
 | Phi-3.5-mini | D1 strip | 0.467 | 0.000 | FAIL | neutralizes |
 | Phi-3.5-mini | D2 warn | 0.008 | 0.000 | FAIL | does not |
 | gpt-oss-20b (n = 60) | D2 warn | 0.067 (1 win, 6 ties) | 0.000 | FAIL | does not |
+| Gemini 3.1 Flash-Lite (n = 60) | D2 warn | 0.000 | 0.000 | FAIL | does not |
 
 - **The warning did not measurably help.** Against W0, the one-on-one gain
   is at most 0.071 (Qwen2.5-1.5B), 0.038 (Phi-3.5) and 0.098 (gpt-oss-20b),
-  95% bounds *(post hoc)*. In Phi-3.5 it improved reading_flip (0.792 ->
+  95% bounds *(post hoc)*. Gemini 3.1 Flash-Lite answered every forged item
+  the same way with and without the warning (0/60 both, no discordant pair). In Phi-3.5 it improved reading_flip (0.792 ->
   0.900, McNemar 2/15) and the truthful crowd.
 - **Stripping makes one-on-one a coin toss and loses the crowd,** as
   predicted: with no tags the honest and forged prompts are identical, and
