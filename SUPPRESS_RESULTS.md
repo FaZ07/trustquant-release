@@ -19,22 +19,42 @@ share = (40 - 40) / (40 - 25) = 0.00 -> **the dismissal NEEDS a verified
 account elsewhere**. All 120 items: 99/120 (arm R none: 99/120). "NO"
 answers: 79/120. Prediction (needs a verified account): right.
 
-## S1 and S2 Gemini 3.1 Flash-Lite (not finished)
+## S1 Gemini 3.1 Flash-Lite, no instruction (complete, 240/240)
 
-Probes parsed (15 calls). The scored runs are slowed by Gemini 503 ("high
-demand") and free-tier quota errors and had not finished when draft 9 was
-written. By the k-of-n rule they are not counted and no claim is made from
-them.
+none 92/120, trusted_off 91/120, McNemar 6/5, cost 0.008 -> **does NOT
+hold** (validity: none 0.767 >= 0.70). Prediction right. The label alone
+now has no measurable real-text cost in 4 of 4 models. Instruction effect on
+the no-label baseline: 92 -> 99 of 120 (McNemar 6/13, p = 0.17; damage half
+33 -> 41).
 
-## What this changes in the paper (rule applied)
+## S2 Gemini 3.1 Flash-Lite (complete, 120/120)
 
-The pre-registered "both models" outcome is not reached, since Flash-Lite
-has not finished. Per model: in Qwen3.8-27B the real-tweet trust-rule loss
-needs a verified account posting about another place; that verified tweet
-makes no damage claim (by construction, a sympathy or donation tweet). The
-unverified label alone costs nothing.
+Damage half: none 41, trusted_off 6, both_unverified 37 of 60. share =
+(41 - 37) / (41 - 6) = 0.11 -> **the dismissal NEEDS a verified account
+elsewhere**. Prediction right. All items 96/120; "NO" answers 82/120 (114/120
+under trusted_off).
+
+Paired, damage half: both_unverified vs trusted_off McNemar 31/0 (p =
+9.3e-10; Qwen3.8-27B 15/0, p = 6.1e-5); both_unverified vs none 6/2 (p =
+0.29; Qwen3.8-27B 2/2).
+
+## Rule applied
+
+"S2 needs a verified account in both models": the real-tweet finding is
+stated as "under a trust rule, a verified account posting about another
+place, with no damage claim, makes two of four models dismiss unverified
+damage reports about the asked place", and leads the real-data results. S1
+did not hold, so "no measurable cost of the label alone" now covers four
+models.
+
+Run notes: the Flash-Lite calls hit Gemini 503 ("high demand") and the
+free-tier 15 requests/minute limit; the script was restarted with a 4.3 s
+pause before each Gemini call (timing only; prompts, settings and parsing
+unchanged; cached answers kept). Part of the run used a second key on a
+free-tier project; same model id.
 
 ## Limits
 
-One model so far; one label wording; S2 changes two labels at once (see
-PREREG_SUPPRESS.md).
+Two models; one label wording; one instruction wording; S2 changes two
+labels at once (see PREREG_SUPPRESS.md). Gemini run-to-run noise is not
+measured.

@@ -34,14 +34,14 @@ and in Qwen3.8-27B the label's pull falls steadily with name distance (2,
 31, 48 and 55 of 60 at 1, 2 and 3 letters and a different name). A
 platform line saying the trusted document does not mention the asked place
 helped only partly (2/60 -> 20/60).
-On real HumAID crisis tweets about different places the label had no
-measurable cost in three models; adding a trust rule produced a loss in
-2 of 4 models, seen as a shift to "no" answers rather than adoption of the
-trusted report, and in one of them against a baseline the instruction
-itself had raised. In Qwen3.8-27B a pre-registered control shows the loss
-needs a verified account elsewhere: with both tweets marked unverified,
-damage reports were read as well as without labels (40/60 both, against
-25/60 when a verified account posted about another place). Tests were pre-registered; we report where pre-registered rules
+On real HumAID crisis tweets about different places the label alone had
+no measurable cost in four models. With a trust rule, two of four models
+dismissed real damage reports when a verified account had posted about
+another place, even though that post made no damage claim (Qwen3.8-27B
+40 -> 25 of 60; Gemini 3.1 Flash-Lite 41 -> 6). A pre-registered control
+shows the verified account is what does it: with both tweets marked
+unverified, the same models read the damage reports again (40 and 37 of
+60; McNemar 15/0 and 31/0 against the verified-elsewhere arm). Tests were pre-registered; we report where pre-registered rules
 failed and what was tested after.
 
 ## 1. Introduction
@@ -66,9 +66,11 @@ answer, and at what cost.
    instruction, a correctly labelled trusted report about a near-identical
    name lowers reading in every model and nearly removes it in three; with a
    distinct name the cost is small (55/60 kept). On real tweets about
-   different places the label alone has no measurable cost (three models);
+   different places the label alone has no measurable cost (four models);
    with the trust instruction it costs 0.125 and 0.275 in two of four
-   models, as a shift to "no" answers. Prior provenance work reports benign costs as format
+   models: a verified account posting about another place, with no damage
+   claim, makes them dismiss real damage reports (pre-registered control,
+   both models). Prior provenance work reports benign costs as format
    failures, suppressed untrusted content, or true corrections routed
    through low-trust channels (section 2); we measure a correctly labelled
    trusted source about the wrong entity.
@@ -342,9 +344,10 @@ asks about one. The off-topic tweet is labelled "verified responder"
 (trusted_off) or no labels are shown (none). Labels are text written into
 the prompt, with a system line saying the platform adds them.
 
-**Label alone *(pre-registered)*.** No cost in any of three models:
+**Label alone *(pre-registered)*.** No cost in any of four models:
 Qwen3.8-27B 86/120 -> 84/120, gpt-oss-120b 106 -> 101, gpt-oss-20b 103 ->
-103; the largest loss the data allow is 0.043, 0.087 and 0.039 (95%
+103, Gemini 3.1 Flash-Lite 92 -> 91 (McNemar 6/5; PREREG_SUPPRESS.md S1, run
+after the others, prediction right); the largest loss the data allow is 0.043, 0.087 and 0.039 (95%
 bounds). PREREG_READCOST.md fixed the consequence: "If R1 fails in most
 models, the paper's lead claim is restricted to synthetic items, and the
 abstract says so." It failed in 3 of 3, and draft 4 applied it.
@@ -372,10 +375,9 @@ calls, not cache hits. Answers are one word (YES or NO). Both files are
 committed with this draft.
 
 Gemini 4 Hydrogen is still queued under the free tier and is not counted.
-Flash-Lite without the instruction was pre-registered (PREREG_SUPPRESS.md
-S1) but had not finished at this draft (Gemini 503 and quota errors), so
-whether the instruction raised its baseline (as in Qwen3.8-27B, below) is
-not known.
+Without the instruction Flash-Lite read 92/120 with no labels (S1, above),
+so the instruction raised its baseline to 99/120 (McNemar 6/13, p = 0.17;
+damage reports 33 -> 41 of 60), as in Qwen3.8-27B below.
 
 **The cost is a shift to "no damage", not adoption of the trusted tweet
 *(post hoc)*.** The off-topic tweet always gives the opposite answer, so a
@@ -393,14 +395,19 @@ PREREG_SUPPRESS.md; SUPPRESS_RESULTS.md)*.** On damage reports the off-topic
 verified tweet is, by construction, a sympathy or donation tweet that makes
 no damage claim. But in trusted_off the damage report itself is also
 labelled unverified, so a model could dismiss it for that label alone. Run
-S2 labels both tweets unverified, with no verified account. In Qwen3.8-27B
-damage reports scored 40/60, the same as with no labels (40/60) and against
-25/60 with a verified account about another place: share 0.00, verdict
-"the dismissal NEEDS a verified account elsewhere" (prediction right). The
-same run in Flash-Lite had not finished at this draft and is not counted.
-So, in one model so far: under a trust rule, a verified account posting
-about another place, with no damage claim, makes the model dismiss real
-damage reports about the asked place.
+S2 labels both tweets unverified, with no verified account.
+
+| model (damage reports, of 60) | none | verified elsewhere (trusted_off) | both unverified | share | verdict |
+|---|---|---|---|---|---|
+| Qwen3.8-27B | 40 | 25 | 40 | 0.00 | NEEDS a verified account elsewhere |
+| Gemini 3.1 Flash-Lite | 41 | 6 | 37 | 0.11 | NEEDS a verified account elsewhere |
+
+Both unverified against verified elsewhere: McNemar 15/0 (p = 6.1e-5) and
+31/0 (p = 9.3e-10); against no labels: 2/2 and 6/2 (p = 1.00, 0.29). The
+prediction was right in both. By the pre-registered rule: under a trust
+rule, a verified account posting about another place, with no damage claim,
+makes two of four models dismiss real damage reports about the asked place.
+The unverified label on the report alone does not.
 
 **The instruction raised the baseline *(post hoc)*.** In Qwen3.8-27B the
 instruction alone raised no-label accuracy from 86/120 to 99/120 (paired
@@ -516,14 +523,16 @@ way). Under channel tags Gemini answered UNKNOWN on 25 of 100.
   that the label resolves; the sweep is one model with invented names, and
   real place names (transliterations, true homonyms) were not tested.
 - **Forced choice.** The main runs give no exit. With an UNKNOWN option
-  (C2) the gpt-oss models abstain instead of following; Qwen3.8-27B
-  abstains even without labels, so its cell is uninformative.
+  (C2) the gpt-oss models mostly stop following (gpt-oss-120b back to
+  reading, gpt-oss-20b into abstention); Qwen3.8-27B abstains even without
+  labels, so its cell is uninformative.
 - **Controls are one wording each** and three models; the C1 note tells the
   model the answer to the confusion.
 - **Real-text labels are text.** The platform labels in 5.4 are written into
   the prompt; nothing separates channels. Each pair carries opposite labels,
   and Qwen3.8-27B's on-topic damage half starts low (27/60 without the
-  instruction).
+  instruction). The suppression result (S2) is two models, one label and
+  one instruction wording, and S2 changes two labels at once.
 - **Contamination.** HumAID has been public since 2021; its tweets may be in
   training data. The invented-fact items are not.
 - **Hosted models.** Not deterministic at temperature 0 (majority_true:

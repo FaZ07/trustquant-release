@@ -127,3 +127,10 @@ arXiv 1810.12368) and the paper says it does not study resolving ambiguity.
 - **Flash-Lite without the instruction.** PREREG_SUPPRESS.md run S1.
 - Both were pre-registered and pushed before any scored call (trustquant
   51079ed, spatiotruth d70c49f). Results: section 5.4 and SUPPRESS_RESULTS.md.
+
+Results (SUPPRESS_RESULTS.md): S1 does not hold (Flash-Lite 92 -> 91, the
+label alone costs nothing in 4 of 4 models). S2: with both tweets
+unverified, damage reports were read again (Qwen3.8-27B 40/60, Flash-Lite
+37/60, against 25 and 6 with a verified account elsewhere): the dismissal
+needs a verified account in both models. Both predictions were right. This
+now leads the real-data results in the abstract.
