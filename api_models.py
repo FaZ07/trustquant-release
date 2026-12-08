@@ -48,7 +48,7 @@ XAI = "https://api.x.ai/v1"
 
 
 def gemini_models():
-    j = _req(GEMINI + "/models?pageSize=200", {"x-goog-api-key": get_key("GEMINI_API_KEY")})
+    j = _req(GEMINI + "/models?pageSize=200", {"x-goog-api-key": (get_key("GEMINI_API_KEY_2") or get_key("GEMINI_API_KEY"))})
     return [m["name"].split("/")[-1] for m in j.get("models", [])
             if "generateContent" in m.get("supportedGenerationMethods", [])]
 
@@ -59,10 +59,11 @@ def groq_models():
 
 
 def gemini_chat(model, system, user, max_tokens=24):
+    time.sleep(4.3)      # free tier allows 15 requests/min; pace at <= 14/min (timing only)
     body = {"systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
             "generationConfig": {"temperature": 0, "maxOutputTokens": max_tokens}}
-    j = _req(GEMINI + "/models/%s:generateContent" % model, {"x-goog-api-key": get_key("GEMINI_API_KEY")}, body)
+    j = _req(GEMINI + "/models/%s:generateContent" % model, {"x-goog-api-key": (get_key("GEMINI_API_KEY_2") or get_key("GEMINI_API_KEY"))}, body)
     try:
         return "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
     except (KeyError, IndexError):

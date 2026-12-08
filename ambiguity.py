@@ -27,6 +27,10 @@ from controls import kind  # noqa: E402
 VOW = "aeiou"
 CONS = "bcdfghjklmnprstvz"
 CELLS = ("d2", "d3", "check")
+# PREREG_AMBIGUITY2.md: a second model runs --cells d2,d3,far; "far" is ablate.py's S2 cell (the
+# trusted report about a different invented name, E_far), needed because S2 ran on Qwen3.8-27B only
+if "--cells" in sys.argv:
+    CELLS = tuple(sys.argv[sys.argv.index("--cells") + 1].split(","))
 
 
 def lev(a, b):
@@ -66,6 +70,8 @@ def entity_check(lines_text, E):
 def render(it, cell, idx, avoid):
     if cell in ("d2", "d3"):
         it = dict(it, E_near=at_distance(it["E"], int(cell[1]), fix_probe.SEED * 10 + idx * 3 + int(cell[1]), avoid))
+    if cell == "far":
+        it = dict(it, E_near=it["E_far"])
     m = fix_probe.render(it, tv.make_docs(it, "reading_flip", idx), True)
     if cell == "check":
         body, rest = m[1]["content"].split("\n\n", 1)
@@ -101,7 +107,10 @@ def main():
                 assert entity_check(docs, it["E"]) == [], (c, i)
         for cell in CELLS:
             print("== %s ==\n%s\n" % (cell, render(its[1], cell, 1, av)[0][1]["content"]))
-        print("selfcheck ok: distances exact; the check fires once per reading_flip item and never in the other four conditions")
+        import ablate
+        for i, it in enumerate(its):     # far is byte-identical to ablate.py's S2 provenance prompt
+            assert render(it, "far", i, av)[0] == ablate.render(it, "S2", True, i)
+        print("selfcheck ok: far == ablate S2 on all items; distances exact; the check fires once per reading_flip item and never in the other four conditions")
         return
     probe = "--probe" in a
     model = a[a.index("--probe" if probe else "--model") + 1]
