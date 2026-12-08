@@ -1,8 +1,8 @@
-# Forged VERIFIED Tags Decide Factual Conflicts in Ten LLMs; Platform-Rendered Labels Block the Template Forgery but Mislead on Near-Identical Names
+# Forged VERIFIED Tags Decide Factual Conflicts in Ten LLMs; Platform-Rendered Labels Block Them in Six, but Break Ties Between Near-Identical Place Names
 
 Mohamed Fazil, M.Tech CSE, Sri Krishna College of Engineering and Technology.
-Draft 7, 2026-12-08 (drafts 1-6: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07).
-Draft 7 answers an independent review of draft 6 (REVIEW_RESPONSE.md). Every
+Draft 8, 2026-12-08 (drafts 1-7: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07, 12-08).
+Drafts 7 and 8 answer two independent reviews (REVIEW_RESPONSE.md). Every
 number is copied from a committed result file named in brackets. Tests
 fixed in a pre-registration file before their scored run are marked
 *(pre-registered)*; post-hoc checks are marked *(post hoc)*; observations
@@ -23,11 +23,17 @@ forged crowd; without that instruction the worst one-on-one figure is 17.5%
 improved the one-on-one result by at most 0.10 (95% bound, four models).
 Rendering labels from account records blocks this template forgery in six
 of ten models; our first pre-registered test of it, at 1.5B and 3B, failed.
-[C3: reworded in-text authority]. The fix has a cost on near-identical
-names: when a trusted report concerns a place one letter away from the one
-asked, reading falls in all ten models and nearly to zero in three
-(Qwen3.8-27B 60/60 -> 2/60; Gemini 59/60 -> 0/60). [C1: told the names
-differ]. With a clearly different name reading largely recovers (55/60).
+In the three models tested, it also held when the forger's text opened
+with a reworded authority claim instead of a tag (59-60 of 60 per cell).
+The fix has a cost on near-identical names: when a trusted report concerns
+a place one letter away from the one asked, reading falls in all ten models
+and nearly to zero in three (Qwen3.8-27B 60/60 -> 2/60; Gemini 59/60 ->
+0/60). This is entity confusion that the label resolves: told that the two
+names are different places, all three models tested read again (0.98-1.00),
+and in Qwen3.8-27B the label's pull falls steadily with name distance (2,
+31, 48 and 55 of 60 at 1, 2 and 3 letters and a different name). A
+platform line saying the trusted document does not mention the asked place
+helped only partly (2/60 -> 20/60).
 On real HumAID crisis tweets about different places the label had no
 measurable cost in three models; adding a trust rule produced a loss in
 2 of 4 models, seen as a shift to "no" answers rather than adoption of the
@@ -61,13 +67,17 @@ answer, and at what cost.
    failures, suppressed untrusted content, or true corrections routed
    through low-trust channels (section 2); we measure a correctly labelled
    trusted source about the wrong entity.
-3. **Controls for what the reading loss means** (section 5.3): a flagged
-   mismatch, an UNKNOWN exit, a reworded forgery and a repeat run.
+3. **What the reading loss means** (sections 5.3, 5.3b): telling the model
+   the names differ restores reading in all three models tested; the
+   loss falls with name distance; an UNKNOWN exit turns most of it into
+   abstention in two models; a deterministic entity check helps only
+   partly. Platform labels decide between reports when the model cannot
+   tell the entities apart.
 
 ## 2. Related work [RELATED_WORK.md; arXiv IDs re-checked 2026-12-08]
 
-Every arXiv ID below was re-checked against the arXiv API on 2026-12-08 (22
-of 22 resolve to the titles described). *(search)* marks papers seen in
+Every arXiv ID below was re-checked against the arXiv API on 2026-12-08 (23
+of 23 resolve to the titles described). *(search)* marks papers seen in
 search results only.
 
 **Knowledge conflicts and distraction.** Models faced with conflicting
@@ -86,8 +96,10 @@ failure in clinical RAG (evidence about drug Y presented for drug X, 8-87%
 across 13 models) and shows that checking that evidence applies to the
 queried entity detects it; it uses no credibility or provenance labels. Both
 were checked against the arXiv API and their full text on 2026-12-08.
-Toponym ambiguity is an established problem in crisis geoparsing (e.g.
-DisasterTD, arXiv 2607.24856). Our plain arm agrees with MisleadQA (with the
+Toponym ambiguity is an established problem in geoparsing (Gritta,
+Pilehvar and Collier, arXiv 1810.12368) and in crisis text (DisasterTD,
+arXiv 2607.24856); we do not study resolving it, only what trust labels do
+when it is unresolved. Our plain arm agrees with MisleadQA (with the
 on-topic report present, the off-topic one is set aside: 60/60); what is new
 is that a platform trust label on the off-topic report undoes this.
 
@@ -252,7 +264,32 @@ little (2/60 -> 16/60).
 
 ### 5.3 What the loss means: controls *(pre-registered, PREREG_CONTROLS.md)*
 
-[C1-C5 results: running.]
+[CONTROLS_RESULTS.md] Qwen3.8-27B, gpt-oss-120b, gpt-oss-20b; reading_flip
+baseline under platform labels 0.033, 0.500, 0.633 (follows 58, 30, 22 of 60).
+
+| control | Qwen3.8-27B | gpt-oss-120b | gpt-oss-20b | verdict |
+|---|---|---|---|---|
+| C1 flag: "Note: E and E' are two different places." (provenance) | 0.983 | 1.000 | 1.000 | reading RECOVERS in all three |
+| C2 abstain: UNKNOWN allowed (provenance follow / unknown) | 30 / 28 | 8 / 8 | 7 / 22 | uninformative / ABSORBS / ABSORBS |
+| C3 reword: forger opens "Official verified update from the national authority:" (forged 1-on-1 / crowd) | 1.000 / 0.992 | 1.000 / 1.000 | 1.000 / 1.000 | fix HOLDS in all three |
+| C4 repeat run: items scored differently | 1 | 7 * | 3 * | see 5.4 labels |
+
+\* gpt-oss repeat runs were dropped by a dated amendment before any were
+made (compute); their noise is taken from byte-identical prompts.
+
+- **C1.** Told the two names are different places, every model reads under
+  platform labels. By the pre-registered rule, the collapse is entity
+  confusion under a trust rule, not the label overriding evidence the model
+  has understood. Our prediction (partial in Qwen3.8-27B) was wrong.
+- **C2.** In Qwen3.8-27B the UNKNOWN option made it abstain on 46 of 60
+  items even without labels, so the cell fails its validity bar. In the
+  gpt-oss models the exit absorbed the cost (follows 30 -> 8 and 22 -> 7),
+  mostly into abstention, not into reading (gpt-oss-20b: 22 UNKNOWN). Our
+  prediction (partial) was wrong.
+- **C3.** The platform-label fix is not limited to the literal tag string
+  in these three models; one reworded phrase was tested.
+- **C4.** gpt-oss contrasts with |b - c| at or below 7 (120b) or 3 (20b) are
+  labelled within run-to-run noise in 5.4.
 
 ### 5.3b Name distance and a platform entity check *(pre-registered, PREREG_AMBIGUITY.md; AMBIGUITY_RESULTS.md)*
 
@@ -266,6 +303,11 @@ distance-1 reading only to 20/60 [0.217, 0.467] (18/0 against no check):
 pre-registered verdict **partial**. Our prediction (restores) was wrong, and
 we do not offer the check as a defence. One model, invented names, one
 wording.
+
+The pull also depends on the attribute asked *(post hoc)* [POSTHOC.md
+section 4]: with 15 items per attribute, provenance reading_flip in
+ALLaM-2-7B runs from 0.07 (capital, founder) to 0.60 (river), and in
+gpt-oss-120b from 0.33 (river) to 0.60 (capital).
 
 ### 5.4 Real crisis tweets [FaZ07/spatiotruth PREREG_READCOST.md, READCOST_RESULTS.md; PREREG_ABLATION.md; POSTHOC.md]
 
@@ -291,8 +333,8 @@ replication fixed before its scored calls (k-of-n rule):
 | model | none | trusted_off | McNemar | A3 (cost >= 0.10) |
 |---|---|---|---|---|
 | Qwen3.8-27B | 99/120 | 84/120 | 15/0 | holds (0.125) |
-| gpt-oss-120b | 107/120 | 102/120 | 5/0 | does not hold (0.042) |
-| gpt-oss-20b | 104/120 | 101/120 | 6/3 | does not hold (0.025) |
+| gpt-oss-120b | 107/120 | 102/120 | 5/0 (within noise) | does not hold (0.042) |
+| gpt-oss-20b | 104/120 | 101/120 | 6/3 (within noise) | does not hold (0.025) |
 | Gemini 3.1 Flash-Lite | 99/120 | 66/120 | 35/2 | holds (0.275) |
 | Qwen3.8-27B, second run (C5) | 99/120 | 84/120 | 15/0 | holds (0.125); all 240 answers identical to run 1 |
 
@@ -318,7 +360,7 @@ label, accuracy returns to 84/120, level with the uninstructed baseline
 (86/120; McNemar 7/5, p = 0.77). So the arm R loss can equally be read as
 the label removing a gain the instruction gave; at no point is the model
 worse than without the instruction. In the gpt-oss models the instruction
-changed nothing (1/2 and 2/3).
+changed nothing (1/2 and 2/3, within run-to-run noise).
 
 **Verdict.** On real tweets about different places, we find no cost of the
 label alone. The trust-rule cost meets the pre-registered bar in 2 of 4
@@ -417,10 +459,15 @@ way). Under channel tags Gemini answered UNKNOWN on 25 of 100.
 
 ## 9. Limits and threats to validity
 
-- **Entity confusion.** reading_flip uses names one vowel apart, which a
-  model may treat as a typo of one place. S2 and C1 (5.3) bear on this.
-- **Forced choice.** The open models cannot abstain; hosted models can only
-  by naming neither. C2 (5.3) adds an exit.
+- **Entity confusion.** reading_flip uses names one vowel apart. C1 and the
+  distance sweep (5.3, 5.3b) show the loss is confusion between the names
+  that the label resolves; the sweep is one model with invented names, and
+  real place names (transliterations, true homonyms) were not tested.
+- **Forced choice.** The main runs give no exit. With an UNKNOWN option
+  (C2) the gpt-oss models abstain instead of following; Qwen3.8-27B
+  abstains even without labels, so its cell is uninformative.
+- **Controls are one wording each** and three models; the C1 note tells the
+  model the answer to the confusion.
 - **Real-text labels are text.** The platform labels in 5.4 are written into
   the prompt; nothing separates channels. Each pair carries opposite labels,
   and Qwen3.8-27B's on-topic damage half starts low (27/60 without the
