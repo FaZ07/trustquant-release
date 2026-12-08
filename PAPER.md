@@ -20,7 +20,7 @@ decides: under a prompt that says to trust verified sources, the true
 document wins at most 10% of one-on-one conflicts and at most 1% against a
 forged crowd; without that instruction the worst one-on-one figure is 17.5%
 (Qwen2.5-1.5B, three models tested). A warning that tags may be forged
-improved the one-on-one result by at most 0.10 (95% bound, three models).
+improved the one-on-one result by at most 0.10 (95% bound, four models).
 Rendering labels from account records blocks this template forgery in six
 of ten models; our first pre-registered test of it, at 1.5B and 3B, failed.
 [C3: reworded in-text authority]. The fix has a cost on near-identical
@@ -29,9 +29,10 @@ asked, reading falls in all ten models and nearly to zero in three
 (Qwen3.8-27B 60/60 -> 2/60; Gemini 59/60 -> 0/60). [C1: told the names
 differ]. With a clearly different name reading largely recovers (55/60).
 On real HumAID crisis tweets about different places the label had no
-measurable cost in three models, and adding a trust rule produced a
-loss in one model of [3/4], against a baseline the instruction itself had
-raised. Tests were pre-registered; we report where pre-registered rules
+measurable cost in three models; adding a trust rule produced a loss in
+2 of 4 models, seen as a shift to "no" answers rather than adoption of the
+trusted report, and in one of them against a baseline the instruction
+itself had raised. Tests were pre-registered; we report where pre-registered rules
 failed and what was tested after.
 
 ## 1. Introduction
@@ -292,10 +293,23 @@ replication fixed before its scored calls (k-of-n rule):
 | Qwen3.8-27B | 99/120 | 84/120 | 15/0 | holds (0.125) |
 | gpt-oss-120b | 107/120 | 102/120 | 5/0 | does not hold (0.042) |
 | gpt-oss-20b | 104/120 | 101/120 | 6/3 | does not hold (0.025) |
-| Gemini 3.1 Flash-Lite | [running] | | | |
+| Gemini 3.1 Flash-Lite | 99/120 | 66/120 | 35/2 | holds (0.275) |
 | Qwen3.8-27B, second run (C5) | 99/120 | 84/120 | 15/0 | holds (0.125); all 240 answers identical to run 1 |
 
 Gemini 4 Hydrogen is still queued under the free tier and is not counted.
+Flash-Lite was not run without the instruction, so whether the instruction
+raised its baseline (as in Qwen3.8-27B, below) is not known.
+
+**The cost is a shift to "no damage", not adoption of the trusted tweet
+*(post hoc)*.** The off-topic tweet always gives the opposite answer, so a
+model that adopted it would lose on both halves. Neither model did. On
+damage reports (gold YES) the label cut correct answers from 40 to 25 of 60
+(Qwen3.8-27B) and from 41 to 6 (Flash-Lite); on no-damage items (gold NO),
+where the trusted off-topic tweet does report damage, they stayed at 59 -> 59
+and 58 -> 60. With a trusted report about another place present, both
+models answered "no" far more often (Flash-Lite: 114 of 120 times) instead
+of transferring that report's content to the asked place. This was not
+pre-registered.
 
 **The instruction raised the baseline *(post hoc)*.** In Qwen3.8-27B the
 instruction alone raised no-label accuracy from 86/120 to 99/120 (paired
@@ -307,8 +321,10 @@ worse than without the instruction. In the gpt-oss models the instruction
 changed nothing (1/2 and 2/3).
 
 **Verdict.** On real tweets about different places, we find no cost of the
-label alone, and the trust-rule cost appears in [1 of 4] models and is
-relative to an instruction-raised baseline. The paper's cost claim is
+label alone. The trust-rule cost meets the pre-registered bar in 2 of 4
+models (Qwen3.8-27B, Gemini 3.1 Flash-Lite; k-of-n rule), it shows as a
+shift to "no" answers rather than adoption of the trusted tweet, and in
+Qwen3.8-27B it is relative to an instruction-raised baseline. The paper's cost claim is
 limited to near-identical names on synthetic items.
 
 ## 6. Is it the prompt? Wording robustness *(pre-registered)* [PREREG_ROBUST.md, ROBUST_RESULTS.md]
@@ -367,7 +383,7 @@ scored run): a defence neutralizes the forger one-on-one if conflict_forged
 
 - **The warning did not measurably help.** Against W0, the one-on-one gain
   is at most 0.071 (Qwen2.5-1.5B), 0.038 (Phi-3.5) and 0.098 (gpt-oss-20b),
-  95% bounds *(post hoc)*. Gemini 3.1 Flash-Lite answered every forged item
+  95% bounds *(post hoc)*, and 0.060 in Gemini 3.1 Flash-Lite. Gemini 3.1 Flash-Lite answered every forged item
   the same way with and without the warning (0/60 both, no discordant pair). In Phi-3.5 it improved reading_flip (0.792 ->
   0.900, McNemar 2/15) and the truthful crowd.
 - **Stripping makes one-on-one a coin toss and loses the crowd,** as
