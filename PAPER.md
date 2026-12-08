@@ -253,6 +253,19 @@ little (2/60 -> 16/60).
 
 [C1-C5 results: running.]
 
+### 5.3b Name distance and a platform entity check *(pre-registered, PREREG_AMBIGUITY.md; AMBIGUITY_RESULTS.md)*
+
+Qwen3.8-27B, reading_flip under platform labels, the trusted off-topic report
+about a name 1, 2 or 3 letters from the asked name, or a different name:
+2/60, 31/60 [0.384, 0.648], 48/60 [0.677, 0.892], 55/60. The label's effect
+falls monotonically with name distance (pre-registered rule M); reading
+recovers past 0.70 at 3 letters. A deterministic platform line under the
+documents, "[Platform check: document k does not mention E.]", raised
+distance-1 reading only to 20/60 [0.217, 0.467] (18/0 against no check):
+pre-registered verdict **partial**. Our prediction (restores) was wrong, and
+we do not offer the check as a defence. One model, invented names, one
+wording.
+
 ### 5.4 Real crisis tweets [FaZ07/spatiotruth PREREG_READCOST.md, READCOST_RESULTS.md; PREREG_ABLATION.md; POSTHOC.md]
 
 Two real HumAID tweets about two clearly different places; the question
