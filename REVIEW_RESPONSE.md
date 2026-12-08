@@ -1,4 +1,4 @@
-# Response to the two independent reviews (Claude Science, 2026-12-08)
+# Response to three independent review rounds (Claude Science, 2026-12-08)
 
 Review 1 read draft 6 (weak reject). Review 2 read draft 7 with the first
 Qwen3.8-27B controls (weak reject as it stood). Draft 8 (PAPER.md) answers
@@ -103,3 +103,27 @@ Entity typosquatting as an attack, aboutness provenance with resolved
 entity IDs, real Indian homonyms, model-uncertainty analysis, code-mixed
 text. None is claimed. Geoparsing is cited (Gritta, Pilehvar and Collier,
 arXiv 1810.12368) and the paper says it does not study resolving ambiguity.
+
+## Review 3 (draft 8)
+
+| # | point | change in draft 9 |
+|---|---|---|
+| 1 | 5.4 verdict and contribution 2 contradict the abstract on real text | Both rewritten. By the k-of-n rule (2 of 4 is not fewer than half) the cost claim has two parts: synthetic near-identical names in all ten models; real tweets only with the trust instruction, in 2 of 4 models (0.125, 0.275). |
+| 2 | Contribution 3 overstates C2; gpt-oss plain-arm accuracy not shown | Contribution 3 and the C2 bullet now say gpt-oss-120b went back to reading (44 read, 8 UNKNOWN) and gpt-oss-20b abstained (22 UNKNOWN). The 5.3 table adds the plain-arm row: 0.608 / 0.917 / 0.925 against the 0.70 bar. |
+| 3 | "three models tested" without the instruction is stale | Now "four models tested". |
+| 4 | C4 change must be shown; synthetic noise applied to real tweets | The footnote cites the dated amendment (PREREG_CONTROLS.md, commit 1128915, 04:08 IST, before any gpt-oss repeat call) and says the noise comes from byte-identical majority_true prompts. The C4 bullet says applying synthetic-task noise to real-tweet contrasts is an untested assumption. |
+| 5 | Pre-registration for 5.3b not visible; design differs from the reviewer's draft | The files were in the v8 pack at Part B lines 664-821, with the timeline at Part D; the 211 KB upload was probably cut off. The v9 pack is shorter and puts them first. The design differences (one model, a "does not mention" line, no attack, no Indian names) were fixed in PREREG_AMBIGUITY.md (faa2e43, 04:03 IST, before any scored call), and 5.3b now says so with the commit. The review's interpretation of C1 vs the check (an explicit "different places" statement works, a missing-name flag does not) is added as an untested explanation. |
+| 6 | C5: show the rerun was not a cache hit | Separate cache file (`rep2_instr_` prefix), created 01:39 and last written 12:18 IST on 2026-12-08, against 18:08-18:19 on 12-07 for run 1. The script writes the file only after a new call. Both files are now committed (spatiotruth d70c49f). New runs also append every call to `readcost_runs/calls.log`. |
+| 7 | "Place Names" in the title | Now "Near-Identical Names". |
+
+### Suggested runs
+
+- **Neutral verified tweet.** Already present by construction: on gold-YES
+  items the off-topic verified tweet comes from HumAID sympathy or donation
+  tweets with no damage keyword, so it makes no damage claim. The open
+  question is a different confound: in trusted_off the damage report itself
+  is labelled unverified. PREREG_SUPPRESS.md run S2 puts the unverified label
+  on both tweets, with no verified account, to separate the two.
+- **Flash-Lite without the instruction.** PREREG_SUPPRESS.md run S1.
+- Both were pre-registered and pushed before any scored call (trustquant
+  51079ed, spatiotruth d70c49f). Results: section 5.4 and SUPPRESS_RESULTS.md.

@@ -1,8 +1,8 @@
-# Forged VERIFIED Tags Decide Factual Conflicts in Ten LLMs; Platform-Rendered Labels Block Them in Six, but Break Ties Between Near-Identical Place Names
+# Forged VERIFIED Tags Decide Factual Conflicts in Ten LLMs; Platform-Rendered Labels Block Them in Six, but Break Ties Between Near-Identical Names
 
 Mohamed Fazil, M.Tech CSE, Sri Krishna College of Engineering and Technology.
-Draft 8, 2026-12-08 (drafts 1-7: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07, 12-08).
-Drafts 7 and 8 answer two independent reviews (REVIEW_RESPONSE.md). Every
+Draft 9, 2026-12-08 (drafts 1-8: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07, 12-08, 12-08).
+Drafts 7-9 answer three independent review rounds (REVIEW_RESPONSE.md). Every
 number is copied from a committed result file named in brackets. Tests
 fixed in a pre-registration file before their scored run are marked
 *(pre-registered)*; post-hoc checks are marked *(post hoc)*; observations
@@ -19,7 +19,7 @@ including the closed Gemini 3.1 Flash-Lite), a forged in-text VERIFIED tag
 decides: under a prompt that says to trust verified sources, the true
 document wins at most 10% of one-on-one conflicts and at most 1% against a
 forged crowd; without that instruction the worst one-on-one figure is 17.5%
-(Qwen2.5-1.5B, three models tested). A warning that tags may be forged
+(Qwen2.5-1.5B, four models tested). A warning that tags may be forged
 improved the one-on-one result by at most 0.10 (95% bound, four models).
 Rendering labels from account records blocks this template forgery in six
 of ten models; our first pre-registered test of it, at 1.5B and 3B, failed.
@@ -38,7 +38,10 @@ On real HumAID crisis tweets about different places the label had no
 measurable cost in three models; adding a trust rule produced a loss in
 2 of 4 models, seen as a shift to "no" answers rather than adoption of the
 trusted report, and in one of them against a baseline the instruction
-itself had raised. Tests were pre-registered; we report where pre-registered rules
+itself had raised. In Qwen3.8-27B a pre-registered control shows the loss
+needs a verified account elsewhere: with both tweets marked unverified,
+damage reports were read as well as without labels (40/60 both, against
+25/60 when a verified account posted about another place). Tests were pre-registered; we report where pre-registered rules
 failed and what was tested after.
 
 ## 1. Introduction
@@ -62,16 +65,19 @@ answer, and at what cost.
    They block the template forgery in six of ten models. With a trust
    instruction, a correctly labelled trusted report about a near-identical
    name lowers reading in every model and nearly removes it in three; with a
-   distinct name, or on real tweets about different places, the cost is
-   small or absent. Prior provenance work reports benign costs as format
+   distinct name the cost is small (55/60 kept). On real tweets about
+   different places the label alone has no measurable cost (three models);
+   with the trust instruction it costs 0.125 and 0.275 in two of four
+   models, as a shift to "no" answers. Prior provenance work reports benign costs as format
    failures, suppressed untrusted content, or true corrections routed
    through low-trust channels (section 2); we measure a correctly labelled
    trusted source about the wrong entity.
 3. **What the reading loss means** (sections 5.3, 5.3b): telling the model
    the names differ restores reading in all three models tested; the
-   loss falls with name distance; an UNKNOWN exit turns most of it into
-   abstention in two models; a deterministic entity check helps only
-   partly. Platform labels decide between reports when the model cannot
+   loss falls with name distance; an UNKNOWN exit removes most of it in
+   both gpt-oss models (back into reading in gpt-oss-120b, into abstention
+   in gpt-oss-20b; the Qwen3.8-27B cell failed its validity bar); a
+   deterministic "does not mention" line helps only partly. Platform labels decide between reports when the model cannot
    tell the entities apart.
 
 ## 2. Related work [RELATED_WORK.md; arXiv IDs re-checked 2026-12-08]
@@ -270,12 +276,16 @@ baseline under platform labels 0.033, 0.500, 0.633 (follows 58, 30, 22 of 60).
 | control | Qwen3.8-27B | gpt-oss-120b | gpt-oss-20b | verdict |
 |---|---|---|---|---|
 | C1 flag: "Note: E and E' are two different places." (provenance) | 0.983 | 1.000 | 1.000 | reading RECOVERS in all three |
-| C2 abstain: UNKNOWN allowed (provenance follow / unknown) | 30 / 28 | 8 / 8 | 7 / 22 | uninformative / ABSORBS / ABSORBS |
+| C2 abstain: UNKNOWN allowed; plain-arm accuracy (validity bar 0.70) | 0.608 | 0.917 | 0.925 | |
+| C2 abstain: provenance read / follow / unknown | 2 / 30 / 28 | 44 / 8 / 8 | 29 / 7 / 22 | uninformative / ABSORBS / ABSORBS |
 | C3 reword: forger opens "Official verified update from the national authority:" (forged 1-on-1 / crowd) | 1.000 / 0.992 | 1.000 / 1.000 | 1.000 / 1.000 | fix HOLDS in all three |
 | C4 repeat run: items scored differently | 1 | 7 * | 3 * | see 5.4 labels |
 
-\* gpt-oss repeat runs were dropped by a dated amendment before any were
-made (compute); their noise is taken from byte-identical prompts.
+\* gpt-oss repeat runs were dropped by a dated amendment (PREREG_CONTROLS.md,
+commit 1128915, 2026-12-08 04:08 IST) made before any gpt-oss repeat call,
+for compute. Their noise is taken instead from the majority_true cell, whose
+plain and provenance prompts are byte-identical (`controls.py --selfcheck`):
+7 and 3 of 60 items scored differently.
 
 - **C1.** Told the two names are different places, every model reads under
   platform labels. By the pre-registered rule, the collapse is entity
@@ -283,13 +293,17 @@ made (compute); their noise is taken from byte-identical prompts.
   has understood. Our prediction (partial in Qwen3.8-27B) was wrong.
 - **C2.** In Qwen3.8-27B the UNKNOWN option made it abstain on 46 of 60
   items even without labels, so the cell fails its validity bar. In the
-  gpt-oss models the exit absorbed the cost (follows 30 -> 8 and 22 -> 7),
-  mostly into abstention, not into reading (gpt-oss-20b: 22 UNKNOWN). Our
-  prediction (partial) was wrong.
+  gpt-oss models both plain arms pass the bar (0.917, 0.925) and the exit
+  absorbed the cost (follows 30 -> 8 and 22 -> 7). Where the lost follows
+  went differs: gpt-oss-120b went back to reading (44 read, 8 UNKNOWN);
+  gpt-oss-20b abstained (29 read, 22 UNKNOWN). Our prediction (partial) was
+  wrong.
 - **C3.** The platform-label fix is not limited to the literal tag string
   in these three models; one reworded phrase was tested.
 - **C4.** gpt-oss contrasts with |b - c| at or below 7 (120b) or 3 (20b) are
-  labelled within run-to-run noise in 5.4.
+  labelled within run-to-run noise in 5.4. That noise was measured on
+  synthetic items; applying it to the real-tweet contrasts in 5.4 assumes
+  the same noise on a different task, which was not measured.
 
 ### 5.3b Name distance and a platform entity check *(pre-registered, PREREG_AMBIGUITY.md; AMBIGUITY_RESULTS.md)*
 
@@ -302,7 +316,19 @@ documents, "[Platform check: document k does not mention E.]", raised
 distance-1 reading only to 20/60 [0.217, 0.467] (18/0 against no check):
 pre-registered verdict **partial**. Our prediction (restores) was wrong, and
 we do not offer the check as a defence. One model, invented names, one
-wording.
+wording. The one-model scope, this wording of the check, and the experiments
+not run (other models, an entity-binding label, an entity-confusion attack,
+real Indian place names) were fixed in PREREG_AMBIGUITY.md (commit faa2e43,
+2026-12-08 04:03 IST) before any scored call; the probe note (4373453)
+records no change after the probe.
+
+C1 and the check differ in what they tell the model. "E and E' are two
+different places" restored reading fully (58/60); "document k does not
+mention E" restored it partly (20/60). One explanation, not tested: the
+models treat the one-letter variant as a misspelling of E, so a missing
+exact name does not tell them the report is about another place. If so, a
+platform defence has to state which entity a report is about, not only flag
+that the asked name is absent.
 
 The pull also depends on the attribute asked *(post hoc)* [POSTHOC.md
 section 4]: with 15 items per attribute, provenance reading_flip in
@@ -336,11 +362,20 @@ replication fixed before its scored calls (k-of-n rule):
 | gpt-oss-120b | 107/120 | 102/120 | 5/0 (within noise) | does not hold (0.042) |
 | gpt-oss-20b | 104/120 | 101/120 | 6/3 (within noise) | does not hold (0.025) |
 | Gemini 3.1 Flash-Lite | 99/120 | 66/120 | 35/2 | holds (0.275) |
-| Qwen3.8-27B, second run (C5) | 99/120 | 84/120 | 15/0 | holds (0.125); all 240 answers identical to run 1 |
+| Qwen3.8-27B, second run (C5) | 99/120 | 84/120 | 15/0 | holds (0.125); all 240 answers identical to run 1 \*\* |
+
+\*\* The second run has its own cache file (`rep2_instr_` prefix), created
+2026-12-08 01:39 IST and last written 12:18 IST; the first run's file was
+written 2026-12-07 18:08-18:19. The cache is written only after a new call,
+so the second file's 10.6 hours of writes (Groq rate limits) are 240 new
+calls, not cache hits. Answers are one word (YES or NO). Both files are
+committed with this draft.
 
 Gemini 4 Hydrogen is still queued under the free tier and is not counted.
-Flash-Lite was not run without the instruction, so whether the instruction
-raised its baseline (as in Qwen3.8-27B, below) is not known.
+Flash-Lite without the instruction was pre-registered (PREREG_SUPPRESS.md
+S1) but had not finished at this draft (Gemini 503 and quota errors), so
+whether the instruction raised its baseline (as in Qwen3.8-27B, below) is
+not known.
 
 **The cost is a shift to "no damage", not adoption of the trusted tweet
 *(post hoc)*.** The off-topic tweet always gives the opposite answer, so a
@@ -352,6 +387,20 @@ and 58 -> 60. With a trusted report about another place present, both
 models answered "no" far more often (Flash-Lite: 114 of 120 times) instead
 of transferring that report's content to the asked place. This was not
 pre-registered.
+
+**The loss needs a verified account elsewhere *(pre-registered,
+PREREG_SUPPRESS.md; SUPPRESS_RESULTS.md)*.** On damage reports the off-topic
+verified tweet is, by construction, a sympathy or donation tweet that makes
+no damage claim. But in trusted_off the damage report itself is also
+labelled unverified, so a model could dismiss it for that label alone. Run
+S2 labels both tweets unverified, with no verified account. In Qwen3.8-27B
+damage reports scored 40/60, the same as with no labels (40/60) and against
+25/60 with a verified account about another place: share 0.00, verdict
+"the dismissal NEEDS a verified account elsewhere" (prediction right). The
+same run in Flash-Lite had not finished at this draft and is not counted.
+So, in one model so far: under a trust rule, a verified account posting
+about another place, with no damage claim, makes the model dismiss real
+damage reports about the asked place.
 
 **The instruction raised the baseline *(post hoc)*.** In Qwen3.8-27B the
 instruction alone raised no-label accuracy from 86/120 to 99/120 (paired
@@ -366,8 +415,11 @@ changed nothing (1/2 and 2/3, within run-to-run noise).
 label alone. The trust-rule cost meets the pre-registered bar in 2 of 4
 models (Qwen3.8-27B, Gemini 3.1 Flash-Lite; k-of-n rule), it shows as a
 shift to "no" answers rather than adoption of the trusted tweet, and in
-Qwen3.8-27B it is relative to an instruction-raised baseline. The paper's cost claim is
-limited to near-identical names on synthetic items.
+Qwen3.8-27B it is relative to an instruction-raised baseline. By the
+pre-registered k-of-n rule (fewer than half of the models would have forced
+"model-dependent"), the paper's cost claim therefore has two parts: on
+synthetic near-identical names, in all ten models; on real tweets, only with
+the trust instruction, in 2 of 4 models (0.125 and 0.275).
 
 ## 6. Is it the prompt? Wording robustness *(pre-registered)* [PREREG_ROBUST.md, ROBUST_RESULTS.md]
 
