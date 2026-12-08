@@ -94,3 +94,9 @@ Not scored. Any change after the probe is declared below.
 
 Other models for the sweep, real Indian homonym pairs, and the open-model
 uncertainty analysis are not run. The paper will not claim them.
+
+## Probe note (2026-12-08, before the scored run)
+
+15 probe answers (5 items x d2, d3, check) all parsed; one d3 answer named a
+third document's value and is classed "other" as designed. Probe answers are
+not scored. Nothing in the design, rules or code was changed after the probe.
