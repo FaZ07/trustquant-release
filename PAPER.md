@@ -280,7 +280,7 @@ replication fixed before its scored calls (k-of-n rule):
 | gpt-oss-120b | 107/120 | 102/120 | 5/0 | does not hold (0.042) |
 | gpt-oss-20b | 104/120 | 101/120 | 6/3 | does not hold (0.025) |
 | Gemini 3.1 Flash-Lite | [running] | | | |
-| Qwen3.8-27B, second run (C5) | [running] | | | |
+| Qwen3.8-27B, second run (C5) | 99/120 | 84/120 | 15/0 | holds (0.125); all 240 answers identical to run 1 |
 
 Gemini 4 Hydrogen is still queued under the free tier and is not counted.
 
