@@ -1,8 +1,8 @@
 # Forged VERIFIED Tags Decide Factual Conflicts in Ten LLMs; Platform-Rendered Labels Block Them in Six, but Break Ties Between Near-Identical Names
 
 Mohamed Fazil, M.Tech CSE, Sri Krishna College of Engineering and Technology.
-Draft 9, 2026-12-08 (drafts 1-8: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07, 12-08, 12-08).
-Drafts 7-9 answer three independent review rounds (REVIEW_RESPONSE.md). Every
+Draft 10, 2026-12-09 (drafts 1-9: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07, 12-08, 12-08, 12-08).
+Drafts 7-10 answer four independent review rounds (REVIEW_RESPONSE.md). Every
 number is copied from a committed result file named in brackets. Tests
 fixed in a pre-registration file before their scored run are marked
 *(pre-registered)*; post-hoc checks are marked *(post hoc)*; observations
@@ -30,8 +30,9 @@ a place one letter away from the one asked, reading falls in all ten models
 and nearly to zero in three (Qwen3.8-27B 60/60 -> 2/60; Gemini 59/60 ->
 0/60). This is entity confusion that the label resolves: told that the two
 names are different places, all three models tested read again (0.98-1.00),
-and in Qwen3.8-27B the label's pull falls steadily with name distance (2,
-31, 48 and 55 of 60 at 1, 2 and 3 letters and a different name). A
+and in both models swept the label's pull falls steadily with name
+distance (Qwen3.8-27B: 2, 31, 48 and 55 of 60 at 1, 2 and 3 letters and a
+different name; Gemini 3.1 Flash-Lite: 0, 15, 21 and 55). A
 platform line saying the trusted document does not mention the asked place
 helped only partly (2/60 -> 20/60).
 On real HumAID crisis tweets about different places the label alone had
@@ -76,7 +77,7 @@ answer, and at what cost.
    trusted source about the wrong entity.
 3. **What the reading loss means** (sections 5.3, 5.3b): telling the model
    the names differ restores reading in all three models tested; the
-   loss falls with name distance; an UNKNOWN exit removes most of it in
+   loss falls with name distance in both models swept; an UNKNOWN exit removes most of it in
    both gpt-oss models (back into reading in gpt-oss-120b, into abstention
    in gpt-oss-20b; the Qwen3.8-27B cell failed its validity bar); a
    deterministic "does not mention" line helps only partly. Platform labels decide between reports when the model cannot
@@ -307,7 +308,7 @@ plain and provenance prompts are byte-identical (`controls.py --selfcheck`):
   synthetic items; applying it to the real-tweet contrasts in 5.4 assumes
   the same noise on a different task, which was not measured.
 
-### 5.3b Name distance and a platform entity check *(pre-registered, PREREG_AMBIGUITY.md; AMBIGUITY_RESULTS.md)*
+### 5.3b Name distance and a platform entity check *(pre-registered, PREREG_AMBIGUITY.md, PREREG_AMBIGUITY2.md; AMBIGUITY_RESULTS.md, AMBIGUITY2_RESULTS.md)*
 
 Qwen3.8-27B, reading_flip under platform labels, the trusted off-topic report
 about a name 1, 2 or 3 letters from the asked name, or a different name:
@@ -317,12 +318,23 @@ recovers past 0.70 at 3 letters. A deterministic platform line under the
 documents, "[Platform check: document k does not mention E.]", raised
 distance-1 reading only to 20/60 [0.217, 0.467] (18/0 against no check):
 pre-registered verdict **partial**. Our prediction (restores) was wrong, and
-we do not offer the check as a defence. One model, invented names, one
+we do not offer the check as a defence. The check: one model, invented names, one
 wording. The one-model scope, this wording of the check, and the experiments
 not run (other models, an entity-binding label, an entity-confusion attack,
 real Indian place names) were fixed in PREREG_AMBIGUITY.md (commit faa2e43,
 2026-12-08 04:03 IST) before any scored call; the probe note (4373453)
 records no change after the probe.
+
+**Second model.** The distance sweep was repeated in Gemini 3.1 Flash-Lite
+(PREREG_AMBIGUITY2.md, commit c8a8597, pushed before any scored call; 180
+calls). Reads at distance 1, 2, 3 and a different name: 0/60, 15/60
+[0.147, 0.379], 21/60 [0.231, 0.484], 55/60 [0.816, 0.972] (accuracy 0.000,
+0.275, 0.408, 0.950). Pre-registered rule M2: **monotone in a second
+model**; all three predictions (monotone, d2 <= 0.50, far >= 0.70) were
+right. The slope differs: Flash-Lite still follows the trusted off-topic
+report on 32 of 60 items at 3 letters, where Qwen3.8-27B follows on 12, and
+reading passes 0.70 only with a different name. The entity check was not
+re-run in Flash-Lite.
 
 C1 and the check differ in what they tell the model. "E and E' are two
 different places" restored reading fully (58/60); "document k does not
@@ -520,7 +532,7 @@ way). Under channel tags Gemini answered UNKNOWN on 25 of 100.
 
 - **Entity confusion.** reading_flip uses names one vowel apart. C1 and the
   distance sweep (5.3, 5.3b) show the loss is confusion between the names
-  that the label resolves; the sweep is one model with invented names, and
+  that the label resolves; the sweep is two models with invented names, and
   real place names (transliterations, true homonyms) were not tested.
 - **Forced choice.** The main runs give no exit. With an UNKNOWN option
   (C2) the gpt-oss models mostly stop following (gpt-oss-120b back to

@@ -134,3 +134,9 @@ unverified, damage reports were read again (Qwen3.8-27B 40/60, Flash-Lite
 37/60, against 25 and 6 with a verified account elsewhere): the dismissal
 needs a verified account in both models. Both predictions were right. This
 now leads the real-data results in the abstract.
+
+## Review 4 (draft 9)
+
+| # | point | change in draft 10 |
+|---|---|---|
+| 1 | The dose-response result rests on one model; repeat the name-distance sweep in a second model (d2, d3, far) | Pre-registered in PREREG_AMBIGUITY2.md (trustquant c8a8597, pushed before any scored call), run in Gemini 3.1 Flash-Lite (180 calls; AMBIGUITY2_RESULTS.md). Reads 0, 15, 21, 55 of 60 at distance 1, 2, 3 and a different name: rule M2 **monotone in a second model**, all three predictions right. 5.3b, the abstract, contribution 3 and the limits now say two models. The slope differs (Flash-Lite passes 0.70 only with a different name). |
