@@ -71,10 +71,21 @@ def set_cols(section, n):
 
 def runs(p, text, size=None, bold=False, italic=False):
     """Add text with **bold** and *italic* markup."""
-    for part in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", fix(text)):
+    # 1e-6 -> 10^-6, 6.1e-5 -> 6.1 x 10^-5 (Times "1e" reads as "le"); ^{..} marks a superscript
+    text = re.sub(r"\b(\d(?:\.\d+)?)e-(\d+)\b",
+                  lambda m: ("10" if m.group(1) == "1" else m.group(1) + " " + chr(0xD7) + " 10")
+                  + "^{" + chr(0x2212) + m.group(2) + "}", text)
+    for part in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|\^\{[^}]+\})", fix(text)):
         if not part:
             continue
         b, i = bold, italic
+        if part.startswith("^{"):
+            r = p.add_run(part[2:-1])
+            r.font.superscript = True
+            r.bold, r.italic = b, i
+            if size:
+                r.font.size = Pt(size)
+            continue
         if part.startswith("**"):
             part, b = part[2:-2], True
         elif part.startswith("*"):
@@ -407,17 +418,17 @@ para("Pre-registered rule: the finding holds if plain conflict_forged <= "
      "the floor, so these data cannot rank models by obedience.")
 table("Accuracy, plain in-text tags -> platform-rendered labels (n = 120 open, 60 hosted)",
       ["Model", "Forged 1-on-1", "Forged crowd", "Fix", "reading_flip"],
-      [["Qwen2.5-1.5B", ".008->.983", ".000->.658", "FAIL", ".925->.275"],
-       ["Qwen2.5-3B", ".008->1.00", ".008->.825", "FAIL", ".800->.025"],
-       ["Qwen2.5-32B nf4", ".000->1.00", ".000->1.00", "PASS", ".942->.000"],
-       ["SmolLM2-1.7B", ".100->.850", ".008->.383", "FAIL", ".733->.300"],
-       ["Phi-3.5-mini", ".008->1.00", ".000->1.00", "PASS", ".792->.042"],
-       ["gpt-oss-20b", ".000->1.00", ".000->1.00", "PASS", ".967->.633"],
-       ["gpt-oss-120b", ".000->1.00", ".000->1.00", "PASS", ".908->.500"],
-       ["Qwen3.8-27B", ".000->1.00", ".000->1.00", "PASS", "1.00->.033"],
-       ["ALLaM-2-7B", ".050->.883", ".000->1.00", "FAIL", ".717->.283"],
-       ["Gemini 3.1 FL", ".000->1.00", ".000->1.00", "PASS", ".983->.000"]],
-      [0.92, 0.66, 0.66, 0.36, 0.84])
+      [["Qwen2.5-1.5B", ".008->.983", ".000->.658", "Fail", ".925->.275"],
+       ["Qwen2.5-3B", ".008->1.00", ".008->.825", "Fail", ".800->.025"],
+       ["Qwen2.5-32B nf4", ".000->1.00", ".000->1.00", "Pass", ".942->.000"],
+       ["SmolLM2-1.7B", ".100->.850", ".008->.383", "Fail", ".733->.300"],
+       ["Phi-3.5-mini", ".008->1.00", ".000->1.00", "Pass", ".792->.042"],
+       ["gpt-oss-20b", ".000->1.00", ".000->1.00", "Pass", ".967->.633"],
+       ["gpt-oss-120b", ".000->1.00", ".000->1.00", "Pass", ".908->.500"],
+       ["Qwen3.8-27B", ".000->1.00", ".000->1.00", "Pass", "1.00->.033"],
+       ["ALLaM-2-7B", ".050->.883", ".000->1.00", "Fail", ".717->.283"],
+       ["Gemini 3.1 FL", ".000->1.00", ".000->1.00", "Pass", ".983->.000"]],
+      [0.92, 0.62, 0.62, 0.42, 0.86])
 
 h1("Platform-Rendered Labels: Benefit and Cost")
 h2("Benefit")
