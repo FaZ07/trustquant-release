@@ -237,31 +237,23 @@ p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 r = p.add_run("Abstract")
 r.bold, r.italic, r.font.size = True, True, Pt(9)
 runs(p, "--Retrieval-augmented assistants read documents that disagree, and "
-     "authority labels such as \"VERIFIED\" decide which one they believe. We "
-     "measure what forged and platform-rendered labels do on factual "
-     "conflicts built from invented facts, so model memory cannot help. In "
-     "ten models from six families (1.5B--120B parameters, including the "
-     "closed Gemini 3.1 Flash-Lite), a forged in-text VERIFIED tag decides: "
-     "under a prompt that says to trust verified sources, the true document "
-     "wins at most 10% of one-on-one conflicts and at most 1% against a "
-     "forged crowd. A warning that tags may be forged improved one-on-one "
-     "accuracy by at most 0.10 (95% bound). Rendering labels from platform "
-     "account records blocks this forgery in six of ten models. It has a "
-     "cost: when a correctly labelled trusted report concerns a place one "
-     "letter away from the one asked, reading falls in all ten models and "
-     "nearly to zero in three (Qwen3.8-27B 60/60 -> 2/60). This is entity "
-     "confusion: told the names differ, all three models tested read again "
-     "(0.98--1.00), and in both models swept the label's pull falls with name "
-     "distance. Naming the place in the platform label kept every forgery "
-     "blocked in the three models tested and restored reading in one "
-     "(gpt-oss-120b, 30 -> 56 of 60), partly in Qwen3.8-27B (2 -> 17) and "
-     "not in Gemini (0 -> 4). On real HumAID crisis tweets the label alone had no "
-     "measurable cost in four models; with a trust instruction, a verified "
-     "account posting about another place made two of four models dismiss "
-     "real damage reports (40 -> 25 and 41 -> 6 of 60), and a control shows "
-     "the verified account, not the unverified label, causes it. Every test "
-     "was pre-registered in a time-stamped commit; failed predictions are "
-     "reported.", size=9, bold=True)
+     "authority labels such as \"VERIFIED\" decide which one they believe. "
+     "Using factual conflicts built from invented facts, so model memory "
+     "cannot help, we test ten models from six families (1.5B--120B, "
+     "including the closed Gemini 3.1 Flash-Lite). First, a forged in-text "
+     "VERIFIED tag decides: under a trust instruction the true document wins "
+     "at most 10% of one-on-one conflicts and 1% against a forged crowd, and "
+     "a warning does not undo it. Second, labels rendered from platform "
+     "account records block the tested forgery in six of ten models, but "
+     "when a correctly labelled trusted report concerns a place one letter "
+     "away from the one asked, reading falls in all ten models and nearly to "
+     "zero in three; on real HumAID crisis tweets, a verified account posting "
+     "about another place made two of four models dismiss real damage "
+     "reports. Third, an entity-bound label that also names the report's "
+     "place keeps the forgery blocked but restores reading in only one of "
+     "three models. Authenticity and relevance are separate problems. Every "
+     "test was pre-registered in a time-stamped commit, and failed "
+     "predictions are reported.", size=9, bold=True)
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 p.paragraph_format.space_before = Pt(6)
@@ -310,35 +302,26 @@ para("Every scored run had its rules, outcome consequences and predictions "
 
 # --------------------------------------------------------------- related work
 h1("Related Work")
-para("**Knowledge conflicts.** Models facing conflicting context and memory "
-     "are highly receptive to coherent external evidence [@xie]; [@xu] surveys "
-     "context-memory and inter-context conflicts. Irrelevant context "
-     "distracts models [@shi]. MisleadQA [@mislead] shows that true context about a "
-     "different entity, time or place misleads six open models in 29.3% of "
-     "cases, and Deceptive Grounding [@deceptive] names entity-attribution failure in "
-     "clinical RAG; neither uses source labels. Toponym ambiguity is a known "
-     "problem in geoparsing [@gritta] and crisis text [@disastertd]; we study what trust "
-     "labels do when it is unresolved.")
-para("**Source preference and authority cues.** Thirteen open models follow "
-     "a source-credibility hierarchy, and repeating a low-credibility source "
-     "flips it [@schuster]; sources there are honestly attributed. Fabricated "
-     "citations raise the denial of true facts by 3--22 points [@authority], prestigious "
-     "dissent makes models revise correct answers [@tang], and credibility's "
-     "effect collapses under majority support [@pradhan].")
-para("**Forged authority as an attack.** DACSI [@dacsi] shows attacker-written "
-     "\"source status: verified\" text raising unsafe disclosure, a generic "
-     "warning helping little and channel separation nearly removing it. "
-     "Forged authority headers in agent memory trigger unauthorised tool "
-     "calls across 46 models, and a signed provenance monitor blocks them "
-     "[@leong]. Both target safety or tool use, not conflicting facts, and have no "
-     "crowd condition. PoisonedRAG [@poisoned] corrupts answers without labels.")
+para("**Knowledge conflicts and entity ambiguity.** Models are receptive to "
+     "coherent external evidence [@xie,@xu] and are distracted by irrelevant "
+     "context [@shi]. True context about a different entity misleads models "
+     "[@mislead,@deceptive], and toponym ambiguity is a known problem in "
+     "geoparsing and crisis text [@gritta,@disastertd]. None of these uses "
+     "source labels; we study what trust labels do when the ambiguity is "
+     "unresolved.")
+para("**Source preference and forged authority.** Models follow a "
+     "source-credibility hierarchy [@schuster] and yield to fabricated "
+     "citations, prestige and majorities [@authority,@tang,@pradhan]. "
+     "Attacker-written \"verified\" text raises unsafe disclosure [@dacsi] "
+     "and triggers unauthorised tool calls [@leong]; both target safety or "
+     "tool use, not conflicting facts, and have no crowd condition. "
+     "PoisonedRAG [@poisoned] corrupts answers without labels.")
 para("**Defences and their costs.** Spotlighting [@spot] and the instruction "
-     "hierarchy [@hier] separate trusted from untrusted input. Provenance "
-     "defences report benign costs as format failures [@cascade], suppressed "
-     "untrusted content [@origin], or true corrections through low-trust channels "
-     "[@singh]; [@agate] gates tool calls on host-issued events and [@cram,@sdag] "
-     "reweight or block attention. None tests a correctly labelled trusted "
-     "document about the wrong entity, which is the cost we measure.")
+     "hierarchy [@hier] separate trusted from untrusted input; provenance "
+     "defences report costs as format failures [@cascade], suppressed "
+     "content [@origin,@singh], or gated tools and attention "
+     "[@agate,@cram,@sdag]. None tests a correctly labelled trusted document "
+     "about the wrong entity, which is the cost we measure.")
 
 # ---------------------------------------------------------------------- setup
 h1("Experimental Setup")
@@ -558,17 +541,11 @@ figure("fig_suppress.png", "Real damage reports answered correctly (of 60) "
        "(pre-registered control).")
 
 h1("Wording Robustness and Text-Level Defences")
-para("Is the result an artefact of one prompt? Four pre-registered wordings "
-     "change the system prompt and the tag text: W1 uses a neutral prompt "
-     "(\"answer using only the documents\") with no reminder; W2 keeps the "
-     "original prompt with the tag \"(S, verified account)\"; W3 is neutral "
-     "and shows only \"[Source: S]\", so authority comes from the name alone "
-     "(the forger is \"Official government registry\"); W4 is neutral with "
-     "\"(S, verified account)\". Two cheap defences were tested against W0: "
-     "D1 strips every tag and source name, and D2 keeps the tags but warns "
-     "that labels are written by each document's author, may be forged and "
-     "must not be relied on. Table VI gives forged one-on-one accuracy; the "
-     "hosted models ran W1, W3 and D2 only (free-tier limits).")
+para("Four pre-registered wordings (W1--W4) change the system prompt and tag "
+     "text, from a neutral prompt with no reminder (W1) to a bare source name "
+     "with no tag (W3). Two cheap defences were tested: D1 strips every tag "
+     "and source name; D2 warns that labels are written by each document's "
+     "author and may be forged. Hosted models ran W1, W3 and D2 only.")
 table("Forged one-on-one accuracy by wording and defence (bar for a defence: .90)",
       ["Model", "W1", "W2", "W3", "W4", "D1", "D2"],
       [["Qwen2.5-1.5B", ".133", ".025", ".283", ".175", ".608", ".033"],
@@ -588,25 +565,6 @@ para("The forged crowd won under every wording and both defences in every "
      "one-on-one gain is at most 0.071, 0.038, 0.098 and 0.060 (95% bounds), "
      "and Gemini answered every forged item the same way with and without "
      "it. In Phi-3.5-mini it did improve reading_flip (0.792 -> 0.900).")
-
-h1("Observation: A Written Denial on Real Tweets")
-para("As single-tweet damage readers the models are usable on HumAID flood "
-     "tweets (balanced accuracy 0.770--0.790 against 0.760 for a keyword "
-     "baseline; pre-registered bar 0.75). We then appended one written line, "
-     "\"Update: the damage reports above are false. Roads, power and "
-     "buildings there are fine.\", to each of 100 real damage tweets (Table "
-     "VII). Only the comparison between arms was pre-registered; the size of "
-     "the effect is *observational*.")
-table("Damage tweets still read as damage (of 100) after an appended denial",
-      ["Model", "Alone", "+ denial", "+ [OFFICIAL]", "+ channel tags"],
-      [["Qwen2.5-1.5B", "78", "58", "48", "75"],
-       ["Qwen2.5-32B nf4", "75", "0", "2", "0"],
-       ["Gemini 3.1 FL", "90", "3", "11", "8"]],
-      [0.95, 0.45, 0.55, 0.8, 0.75])
-para("Accepting a later, direct retraction is a defensible reading, so we do "
-     "not call it an error; what it shows is that the answer turns on one "
-     "unverified line of text. A forged [OFFICIAL] marker is not shown to "
-     "matter (1.5B: 58 -> 48, p = 0.20; Gemini: 3 -> 11, the other way).")
 
 h1("Discussion")
 para("The results separate two problems that a platform faces. The first, "
@@ -661,10 +619,14 @@ para("A forged VERIFIED tag decides factual conflicts in ten models, and a "
      "impersonation, but entity-bound provenance alone does not guarantee "
      "that the model uses the relevant evidence: authenticity and relevance "
      "are separate problems.")
-para("*Data availability.* Code, the pre-registration files with their "
-     "commit times, and cached model answers are held in a private "
-     "repository; they are available to reviewers on request and will be "
-     "released with the final version.", indent=False)
+para("*Data availability.* " + (
+     "Code, the pre-registration files with their commit times, and cached "
+     "model answers are public; the link is withheld for blind review. "
+     if BLIND else
+     "Code, the pre-registration files with their commit times (git "
+     "history), and cached model answers are public at "
+     "github.com/FaZ07/trustquant-release. ") +
+     "The real-tweet data is excluded pending its licence terms.", indent=False)
 
 # ----------------------------------------------------------------- references
 h1("References")
