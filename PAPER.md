@@ -363,9 +363,9 @@ byte. The platform is assumed to know each report's place.
 
 | model | forgery cells (1v1 / crowd) | majority_true | reading_flip: platform -> entity | McNemar | verdict |
 |---|---|---|---|---|---|
-| Qwen3.8-27B | 1.000 / 1.000 | 1.000 | .033 -> .283 | 15/0, p = 6.1e-5 | reduces the cost |
-| gpt-oss-120b | 1.000 / 1.000 | 1.000 | .500 -> .933 | 27/1, p = 2.2e-7 | **works** |
-| Gemini 3.1 Flash-Lite | 1.000 / 1.000 | .925 | .000 -> .075 | 4/0, p = 0.12 | fails |
+| Qwen3.8-27B | 1.000 / 1.000 | 1.000 | .033 -> .283 [.18, .41] | 15/0, p = 6.1e-5 | reduces the cost |
+| gpt-oss-120b | 1.000 / 1.000 | 1.000 | .500 -> .933 [.84, .98] | 27/1, p = 2.2e-7 | **works** |
+| Gemini 3.1 Flash-Lite | 1.000 / 1.000 | .925 | .000 -> .075 [.02, .16] | 4/0, p = 0.12 | fails |
 
 By the pre-registered rule the result is **model-dependent**. Prediction 1
 (forgery resistance kept) was right; predictions 2 (reading restored in all
@@ -376,6 +376,10 @@ to a confused one. *Post hoc:* C1's prompt line moved Qwen3.8-27B to 0.983,
 the same fact as label metadata to 0.283, close to the platform check's
 20/60 (5.3b). Printing the entity is necessary but not sufficient; a platform
 may need to withhold or flag trusted reports about another place (untested).
+Intervals are 95% Clopper-Pearson. Platform provenance stops document-authored
+authority impersonation (in the tested forgeries), but entity-bound provenance
+alone does not guarantee that the model uses the relevant evidence:
+authenticity and relevance are separate problems.
 
 ### 5.4 Real crisis tweets [FaZ07/spatiotruth PREREG_READCOST.md, READCOST_RESULTS.md; PREREG_ABLATION.md; POSTHOC.md]
 
