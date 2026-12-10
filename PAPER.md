@@ -1,7 +1,7 @@
 # Forged VERIFIED Tags Decide Factual Conflicts in Ten LLMs; Platform-Rendered Labels Block Them in Six, but Break Ties Between Near-Identical Names
 
 Mohamed Fazil, M.Tech CSE, Sri Krishna College of Engineering and Technology.
-Draft 10, 2026-12-09 (drafts 1-9: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07, 12-08, 12-08, 12-08).
+Draft 11, 2026-12-11 (drafts 1-10: 2026-11-26, 12-02, 12-03, 12-07, 12-07, 12-07, 12-08, 12-08, 12-08, 12-09).
 Drafts 7-10 answer four independent review rounds (REVIEW_RESPONSE.md). Every
 number is copied from a committed result file named in brackets. Tests
 fixed in a pre-registration file before their scored run are marked
@@ -35,6 +35,9 @@ distance (Qwen3.8-27B: 2, 31, 48 and 55 of 60 at 1, 2 and 3 letters and a
 different name; Gemini 3.1 Flash-Lite: 0, 15, 21 and 55). A
 platform line saying the trusted document does not mention the asked place
 helped only partly (2/60 -> 20/60).
+A pre-registered entity-bound label, which names the place each report is
+about, kept every forgery blocked in three models but restored reading only
+in gpt-oss-120b (30 -> 56 of 60); Qwen3.8-27B rose 2 -> 17 and Gemini 0 -> 4.
 On real HumAID crisis tweets about different places the label alone had
 no measurable cost in four models. With a trust rule, two of four models
 dismissed real damage reports when a verified account had posted about
@@ -320,7 +323,7 @@ distance-1 reading only to 20/60 [0.217, 0.467] (18/0 against no check):
 pre-registered verdict **partial**. Our prediction (restores) was wrong, and
 we do not offer the check as a defence. The check: one model, invented names, one
 wording. The one-model scope, this wording of the check, and the experiments
-not run (other models, an entity-binding label, an entity-confusion attack,
+not run (other models, an entity-binding label [since run, 5.3c], an entity-confusion attack,
 real Indian place names) were fixed in PREREG_AMBIGUITY.md (commit faa2e43,
 2026-12-08 04:03 IST) before any scored call; the probe note (4373453)
 records no change after the probe.
@@ -348,6 +351,31 @@ The pull also depends on the attribute asked *(post hoc)* [POSTHOC.md
 section 4]: with 15 items per attribute, provenance reading_flip in
 ALLaM-2-7B runs from 0.07 (capital, founder) to 0.60 (river), and in
 gpt-oss-120b from 0.33 (river) to 0.60 (capital).
+
+### 5.3c Entity-bound platform labels *(pre-registered, PREREG_ENTITY.md; ENTITY_RESULTS.md)*
+
+Every review round asked for the label the Discussion proposes: one that binds
+trust to the place a report is about. The test adds the place to every
+platform label as platform metadata (`[VERIFIED source: Field team 2 | about:
+Stakun]`) and changes nothing else; `entity.py --selfcheck` asserts on all 300
+prompts that deleting the addition gives the platform-label prompt byte for
+byte. The platform is assumed to know each report's place.
+
+| model | forgery cells (1v1 / crowd) | majority_true | reading_flip: platform -> entity | McNemar | verdict |
+|---|---|---|---|---|---|
+| Qwen3.8-27B | 1.000 / 1.000 | 1.000 | .033 -> .283 | 15/0, p = 6.1e-5 | reduces the cost |
+| gpt-oss-120b | 1.000 / 1.000 | 1.000 | .500 -> .933 | 27/1, p = 2.2e-7 | **works** |
+| Gemini 3.1 Flash-Lite | 1.000 / 1.000 | .925 | .000 -> .075 | 4/0, p = 0.12 | fails |
+
+By the pre-registered rule the result is **model-dependent**. Prediction 1
+(forgery resistance kept) was right; predictions 2 (reading restored in all
+three) and 3 (only Qwen might fail) were wrong. Qwen3.8-27B and Gemini still
+follow a report the label marks as about another place (43 and 55 of 60), so
+in these models the trust rule is applied to an off-topic report, not only
+to a confused one. *Post hoc:* C1's prompt line moved Qwen3.8-27B to 0.983,
+the same fact as label metadata to 0.283, close to the platform check's
+20/60 (5.3b). Printing the entity is necessary but not sufficient; a platform
+may need to withhold or flag trusted reports about another place (untested).
 
 ### 5.4 Real crisis tweets [FaZ07/spatiotruth PREREG_READCOST.md, READCOST_RESULTS.md; PREREG_ABLATION.md; POSTHOC.md]
 
