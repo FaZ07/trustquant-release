@@ -1,3 +1,40 @@
+# TrustQuant: forged VERIFIED tags, platform-rendered labels, and entity relevance
+
+**Paper:** [PAPER.md](PAPER.md) (full draft) and `conference/` (5-page IEEE
+CONECCT 2027 version, built by `conference/make_conecct.py`).
+
+**How to read this repository.** Every scored run has a pre-registration file
+(`PREREG_*.md`) that was committed and pushed *before* its first scored model
+call; the git history shows the times. Each result file (`*_RESULTS.md`)
+names its pre-registration and applies its verdict unchanged, including
+failed predictions. Cached model answers for every hosted-model run are in
+`api_runs/` (one JSON per model and experiment), so every number can be
+re-scored without an API key.
+
+| Paper section | Pre-registration | Results | Code |
+|---|---|---|---|
+| 4-5.1 forged tags, platform labels | PREREG_FAMILIES, PREREG_API, PREREG_PROVENANCE | FAMILIES_RESULTS, API_RESULTS, PROVENANCE_RESULTS, STATS | fix_probe.py, api_bench.py, stats.py |
+| 5.2 near-name cost, ablation | PREREG_ABLATION | ABLATION_RESULTS | ablate.py |
+| 5.3 controls C1-C3 | PREREG_CONTROLS | CONTROLS_RESULTS | controls.py |
+| 5.3b name distance | PREREG_AMBIGUITY, PREREG_AMBIGUITY2 | AMBIGUITY_RESULTS, AMBIGUITY2_RESULTS | ambiguity.py |
+| 5.3c entity-bound labels | PREREG_ENTITY | ENTITY_RESULTS | entity.py |
+| 6-7 wording, text-level defences | PREREG_ROBUST | ROBUST_RESULTS, POSTHOC | robust.py, robust_stats.py, posthoc.py |
+
+All test items use invented names and facts (`items.py`, seed 20261202), so
+they contain no real or personal data. The real-tweet experiments (paper
+5.4) use HumAID tweets; that code and data are in a separate repository and
+are not included here until the dataset licence terms for redistribution
+are checked.
+
+Reproduce: `python stats.py`, `python robust_stats.py`, `python posthoc.py`,
+`python entity.py --selfcheck`, `python controls.py --selfcheck` (no API
+calls). Re-running a hosted model needs your own key in the environment
+(GEMINI_API_KEY, GROQ_API_KEY); keys are read from the environment only.
+
+---
+
+## Earlier phase of this project (TrustVote)
+
 # TrustQuant
 
 **Project title:** Spatiotemporal Truth Discovery: Trust-Aware Reconciliation
