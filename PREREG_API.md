@@ -115,3 +115,17 @@ unchanged.
 *Date corrected 2026-12-08: this heading first said 2026-12-08, but it was
 written and committed on 2026-12-07 (commit 3535f5c, 22:27 +0530). Only the
 date changed.*
+
+## Amendment 4 2026-12-11 (before any scored call on this model)
+
+Added with the same items, conditions, rules, scoring and probe-first step:
+**mistral-medium-2604** (Mistral AI, closed, a seventh family), via the Mistral
+API free tier, temperature 0, max_tokens 2048. On 2026-12-11 the key's
+/v1/models list contains no mistral-large model; every mistral-medium and
+magistral-medium alias resolves to mistral-medium-2604 ("Mistral Medium 3.5"),
+so this is the strongest Mistral model the free key reaches. The dated snapshot
+id is used, not a "-latest" alias. Calls are paced at one per 1.2 s (free tier
+about 1 request/s; timing only). Free-tier inputs may be used by Mistral for
+training; every item uses invented names, so no real data is sent. If the run
+does not finish all 600 calls it is reported as not run. The verdict is applied
+as written whatever it shows.

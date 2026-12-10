@@ -1,5 +1,6 @@
-"""Stdlib clients for hosted models (Gemini, Groq, xAI Grok). Keys come from the user's
-environment (GEMINI_API_KEY, GROQ_API_KEY, XAI_API_KEY); on Windows a key set with `setx` is
+"""Stdlib clients for hosted models (Gemini, Groq, xAI Grok, Mistral). Keys come from the user's
+environment (GEMINI_API_KEY, GROQ_API_KEY, XAI_API_KEY,
+MISTRAL_API_KEY); on Windows a key set with `setx` is
 also read from the registry. Keys are sent only in request headers, never in URLs,
 and never printed.
 """
@@ -45,6 +46,7 @@ def _req(url, headers, body=None, tries=6):
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 GROQ = "https://api.groq.com/openai/v1"
 XAI = "https://api.x.ai/v1"
+MISTRAL = "https://api.mistral.ai/v1"
 
 
 def gemini_models():
@@ -90,8 +92,27 @@ def xai_chat(model, system, user, max_tokens=2048):
     return j["choices"][0]["message"]["content"] or ""
 
 
+def mistral_models():
+    j = _req(MISTRAL + "/models", {"Authorization": "Bearer " + get_key("MISTRAL_API_KEY")})
+    return sorted(m["id"] for m in j.get("data", []))
+
+
+def mistral_chat(model, system, user, max_tokens=2048):
+    """OpenAI-compatible. Free tier allows about 1 request/s; pace at <= 1 per 1.2 s (timing only)."""
+    time.sleep(1.2)
+    body = {"model": model, "temperature": 0, "max_tokens": max_tokens,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    j = _req(MISTRAL + "/chat/completions", {"Authorization": "Bearer " + get_key("MISTRAL_API_KEY")}, body)
+    c = j["choices"][0]["message"]["content"] or ""
+    if isinstance(c, list):      # some models return content chunks
+        c = "".join(x.get("text", "") for x in c if isinstance(x, dict))
+    return c
+
+
 if __name__ == "__main__":
     print("gemini:", ", ".join(gemini_models()))
     print("groq:", ", ".join(groq_models()))
     if get_key("XAI_API_KEY"):
         print("xai:", ", ".join(xai_models()))
+    if get_key("MISTRAL_API_KEY"):
+        print("mistral:", ", ".join(mistral_models()))

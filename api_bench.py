@@ -30,6 +30,8 @@ def ask(model, msgs):
     if model in GROQ:
         # 20b keeps its original 512 (cached baseline); models added 2026-12-03 get 2048 (PREREG_API amendment)
         return api_models.groq_chat(model, system, user, max_tokens=512 if model == "openai/gpt-oss-20b" else 2048)
+    if model.startswith("mistral-"):
+        return api_models.mistral_chat(model, system, user, max_tokens=2048)
     if model.startswith("grok"):
         return api_models.xai_chat(model, system, user, max_tokens=2048)
     return api_models.gemini_chat(model, system, user, max_tokens=2048 if model in GEMINI_LONG else 64)
